@@ -1,0 +1,3245 @@
+{
+ "object": "list",
+ "total_cards": 16,
+ "has_more": false,
+ "data": [
+  {
+   "object": "card",
+   "id": "64f4dc68-060b-4c63-8f43-00f53c52a251",
+   "oracle_id": "0823fbf2-7b39-4869-b3f0-091b7d7d0a5d",
+   "multiverse_ids": [],
+   "tcgplayer_id": 179417,
+   "cardmarket_id": 366024,
+   "name": "Goblin // Soldier",
+   "lang": "en",
+   "released_at": "2018-11-02",
+   "uri": "https://api.scryfall.com/cards/64f4dc68-060b-4c63-8f43-00f53c52a251",
+   "scryfall_uri": "https://scryfall.com/card/tgk1/4/goblin-soldier?utm_source=api",
+   "layout": "double_faced_token",
+   "highres_image": true,
+   "image_status": "highres_scan",
+   "image_updated_at": "2026-07-13T09:13:28Z",
+   "cmc": 0.0,
+   "type_line": "Token Creature \u2014 Goblin // Token Creature \u2014 Soldier",
+   "color_identity": [
+    "R",
+    "W"
+   ],
+   "keywords": [
+    "Lifelink"
+   ],
+   "card_faces": [
+    {
+     "object": "card_face",
+     "name": "Goblin",
+     "mana_cost": "",
+     "type_line": "Token Creature \u2014 Goblin",
+     "oracle_text": "",
+     "colors": [
+      "R"
+     ],
+     "power": "1",
+     "toughness": "1",
+     "artist": "Mark Zug",
+     "artist_id": "48e2b98c-5467-4671-bd42-4c3746115117",
+     "illustration_id": "1472da50-4fce-4777-8983-ba5d0a0efdea",
+     "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/6/4/64f4dc68-060b-4c63-8f43-00f53c52a251.jpg?1783934008",
+      "normal": "https://cards.scryfall.io/normal/front/6/4/64f4dc68-060b-4c63-8f43-00f53c52a251.jpg?1783934008",
+      "large": "https://cards.scryfall.io/large/front/6/4/64f4dc68-060b-4c63-8f43-00f53c52a251.jpg?1783934008",
+      "png": "https://cards.scryfall.io/png/front/6/4/64f4dc68-060b-4c63-8f43-00f53c52a251.png?1783934008",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/6/4/64f4dc68-060b-4c63-8f43-00f53c52a251.jpg?1783934008",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/6/4/64f4dc68-060b-4c63-8f43-00f53c52a251.jpg?1783934008",
+      "thumb": "https://cards.scryfall.io/thumb/front/6/4/64f4dc68-060b-4c63-8f43-00f53c52a251.webp?1783934008",
+      "grid": "https://cards.scryfall.io/grid/front/6/4/64f4dc68-060b-4c63-8f43-00f53c52a251.webp?1783934008",
+      "display": "https://cards.scryfall.io/display/front/6/4/64f4dc68-060b-4c63-8f43-00f53c52a251.webp?1783934008",
+      "art": "https://cards.scryfall.io/art/front/6/4/64f4dc68-060b-4c63-8f43-00f53c52a251.webp?1783934008",
+      "crop": "https://cards.scryfall.io/crop/front/6/4/64f4dc68-060b-4c63-8f43-00f53c52a251.webp?1783934008",
+      "jpeg": "https://cards.scryfall.io/normal/front/6/4/64f4dc68-060b-4c63-8f43-00f53c52a251.jpg?1783934008"
+     }
+    },
+    {
+     "object": "card_face",
+     "name": "Soldier",
+     "mana_cost": "",
+     "type_line": "Token Creature \u2014 Soldier",
+     "oracle_text": "Lifelink",
+     "colors": [
+      "W"
+     ],
+     "power": "1",
+     "toughness": "1",
+     "artist": "John Severin Brassell",
+     "artist_id": "a4f50310-4b01-4cd3-8ab8-85b31e6876db",
+     "illustration_id": "f8adf437-2876-4669-9007-f4345de0bd43",
+     "image_uris": {
+      "small": "https://cards.scryfall.io/small/back/6/4/64f4dc68-060b-4c63-8f43-00f53c52a251.jpg?1783934008",
+      "normal": "https://cards.scryfall.io/normal/back/6/4/64f4dc68-060b-4c63-8f43-00f53c52a251.jpg?1783934008",
+      "large": "https://cards.scryfall.io/large/back/6/4/64f4dc68-060b-4c63-8f43-00f53c52a251.jpg?1783934008",
+      "png": "https://cards.scryfall.io/png/back/6/4/64f4dc68-060b-4c63-8f43-00f53c52a251.png?1783934008",
+      "art_crop": "https://cards.scryfall.io/art_crop/back/6/4/64f4dc68-060b-4c63-8f43-00f53c52a251.jpg?1783934008",
+      "border_crop": "https://cards.scryfall.io/border_crop/back/6/4/64f4dc68-060b-4c63-8f43-00f53c52a251.jpg?1783934008",
+      "thumb": "https://cards.scryfall.io/thumb/back/6/4/64f4dc68-060b-4c63-8f43-00f53c52a251.webp?1783934008",
+      "grid": "https://cards.scryfall.io/grid/back/6/4/64f4dc68-060b-4c63-8f43-00f53c52a251.webp?1783934008",
+      "display": "https://cards.scryfall.io/display/back/6/4/64f4dc68-060b-4c63-8f43-00f53c52a251.webp?1783934008",
+      "art": "https://cards.scryfall.io/art/back/6/4/64f4dc68-060b-4c63-8f43-00f53c52a251.webp?1783934008",
+      "crop": "https://cards.scryfall.io/crop/back/6/4/64f4dc68-060b-4c63-8f43-00f53c52a251.webp?1783934008",
+      "jpeg": "https://cards.scryfall.io/normal/back/6/4/64f4dc68-060b-4c63-8f43-00f53c52a251.jpg?1783934008"
+     }
+    }
+   ],
+   "legalities": {
+    "standard": "not_legal",
+    "future": "not_legal",
+    "historic": "not_legal",
+    "timeless": "not_legal",
+    "gladiator": "not_legal",
+    "pioneer": "not_legal",
+    "modern": "not_legal",
+    "legacy": "not_legal",
+    "pauper": "not_legal",
+    "vintage": "not_legal",
+    "penny": "not_legal",
+    "commander": "not_legal",
+    "oathbreaker": "not_legal",
+    "standardbrawl": "not_legal",
+    "brawl": "not_legal",
+    "competitivebrawl": "not_legal",
+    "alchemy": "not_legal",
+    "paupercommander": "not_legal",
+    "duel": "not_legal",
+    "oldschool": "not_legal",
+    "premodern": "not_legal",
+    "predh": "not_legal",
+    "tlr": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "game_changer": false,
+   "foil": false,
+   "nonfoil": true,
+   "finishes": [
+    "nonfoil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set_id": "9cabda5f-97cd-4eb3-93b9-83d1e9a191cb",
+   "set": "tgk1",
+   "set_name": "GRN Guild Kit Tokens",
+   "set_type": "token",
+   "set_uri": "https://api.scryfall.com/sets/9cabda5f-97cd-4eb3-93b9-83d1e9a191cb",
+   "set_search_uri": "https://api.scryfall.com/cards/search?order=set&q=e%3Atgk1&unique=prints",
+   "scryfall_set_uri": "https://scryfall.com/sets/tgk1?utm_source=api",
+   "rulings_uri": "https://api.scryfall.com/cards/64f4dc68-060b-4c63-8f43-00f53c52a251/rulings",
+   "prints_search_uri": "https://api.scryfall.com/cards/search?order=released&q=oracleid%3A0823fbf2-7b39-4869-b3f0-091b7d7d0a5d&unique=prints",
+   "collector_number": "4",
+   "digital": false,
+   "rarity": "common",
+   "artist": "Mark Zug & John Severin Brassell",
+   "artist_ids": [
+    "48e2b98c-5467-4671-bd42-4c3746115117",
+    "a4f50310-4b01-4cd3-8ab8-85b31e6876db"
+   ],
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": false,
+   "story_spotlight": false,
+   "prices": {
+    "usd": "0.37",
+    "usd_foil": null,
+    "usd_etched": null,
+    "eur": "0.32",
+    "eur_foil": null,
+    "tix": null
+   },
+   "related_uris": {
+    "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DGoblin%2B%252F%252F%2BSoldier",
+    "tcgplayer_infinite_decks": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Fdecks&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Fdecks%3FproductLineName%3Dmagic%26q%3DGoblin%2B%252F%252F%2BSoldier",
+    "edhrec": "https://edhrec.com/route/?cc=Goblin+%2F%2F+Soldier"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F179417%3Fpage%3D1",
+    "cardmarket": "https://www.cardmarket.com/en/Magic/Products?idProduct=366024&referrer=scryfall&utm_campaign=card_prices&utm_medium=text&utm_source=scryfall",
+    "cardhoarder": "https://www.cardhoarder.com/cards?affiliate_id=scryfall&data%5Bsearch%5D=Goblin+%2F%2F+Soldier&ref=card-profile&utm_campaign=affiliate&utm_medium=card&utm_source=scryfall"
+   }
+  },
+  {
+   "object": "card",
+   "id": "27ba03b0-feac-4d9c-9877-59c5fe18b230",
+   "oracle_id": "0410f6f6-88f6-48e2-b301-7660c86317a1",
+   "multiverse_ids": [],
+   "name": "Soldier",
+   "lang": "en",
+   "released_at": "2024-04-19",
+   "uri": "https://api.scryfall.com/cards/27ba03b0-feac-4d9c-9877-59c5fe18b230",
+   "scryfall_uri": "https://scryfall.com/card/totc/26/soldier?utm_source=api",
+   "layout": "token",
+   "highres_image": true,
+   "image_status": "highres_scan",
+   "image_updated_at": "2026-07-13T03:01:12Z",
+   "image_uris": {
+    "small": "https://cards.scryfall.io/small/front/2/7/27ba03b0-feac-4d9c-9877-59c5fe18b230.jpg?1783911672",
+    "normal": "https://cards.scryfall.io/normal/front/2/7/27ba03b0-feac-4d9c-9877-59c5fe18b230.jpg?1783911672",
+    "large": "https://cards.scryfall.io/large/front/2/7/27ba03b0-feac-4d9c-9877-59c5fe18b230.jpg?1783911672",
+    "png": "https://cards.scryfall.io/png/front/2/7/27ba03b0-feac-4d9c-9877-59c5fe18b230.png?1783911672",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/2/7/27ba03b0-feac-4d9c-9877-59c5fe18b230.jpg?1783911672",
+    "border_crop": "https://cards.scryfall.io/border_crop/front/2/7/27ba03b0-feac-4d9c-9877-59c5fe18b230.jpg?1783911672",
+    "thumb": "https://cards.scryfall.io/thumb/front/2/7/27ba03b0-feac-4d9c-9877-59c5fe18b230.webp?1783911672",
+    "grid": "https://cards.scryfall.io/grid/front/2/7/27ba03b0-feac-4d9c-9877-59c5fe18b230.webp?1783911672",
+    "display": "https://cards.scryfall.io/display/front/2/7/27ba03b0-feac-4d9c-9877-59c5fe18b230.webp?1783911672",
+    "art": "https://cards.scryfall.io/art/front/2/7/27ba03b0-feac-4d9c-9877-59c5fe18b230.webp?1783911672",
+    "crop": "https://cards.scryfall.io/crop/front/2/7/27ba03b0-feac-4d9c-9877-59c5fe18b230.webp?1783911672",
+    "jpeg": "https://cards.scryfall.io/normal/front/2/7/27ba03b0-feac-4d9c-9877-59c5fe18b230.jpg?1783911672"
+   },
+   "mana_cost": "",
+   "cmc": 0.0,
+   "type_line": "Token Artifact Creature \u2014 Soldier",
+   "oracle_text": "",
+   "power": "1",
+   "toughness": "1",
+   "colors": [],
+   "color_identity": [],
+   "keywords": [],
+   "all_parts": [
+    {
+     "object": "related_card",
+     "id": "27ba03b0-feac-4d9c-9877-59c5fe18b230",
+     "component": "token",
+     "name": "Soldier",
+     "type_line": "Token Artifact Creature \u2014 Soldier",
+     "uri": "https://api.scryfall.com/cards/27ba03b0-feac-4d9c-9877-59c5fe18b230"
+    },
+    {
+     "object": "related_card",
+     "id": "91b0f17e-603a-4840-b2c3-381ec6f102f3",
+     "component": "combo_piece",
+     "name": "Scrapwork Cohort",
+     "type_line": "Artifact Creature \u2014 Soldier",
+     "uri": "https://api.scryfall.com/cards/91b0f17e-603a-4840-b2c3-381ec6f102f3"
+    },
+    {
+     "object": "related_card",
+     "id": "640a08b7-dd30-446e-a8a7-2e084bbb9586",
+     "component": "combo_piece",
+     "name": "Mass Production",
+     "type_line": "Sorcery",
+     "uri": "https://api.scryfall.com/cards/640a08b7-dd30-446e-a8a7-2e084bbb9586"
+    },
+    {
+     "object": "related_card",
+     "id": "eeed3382-ec4e-46e0-8ed0-d6a330ee8696",
+     "component": "combo_piece",
+     "name": "Platoon Dispenser",
+     "type_line": "Artifact Creature \u2014 Construct",
+     "uri": "https://api.scryfall.com/cards/eeed3382-ec4e-46e0-8ed0-d6a330ee8696"
+    },
+    {
+     "object": "related_card",
+     "id": "eda82e38-c1d4-4019-8f79-f91602d941b0",
+     "component": "combo_piece",
+     "name": "Mishra's Onslaught",
+     "type_line": "Instant",
+     "uri": "https://api.scryfall.com/cards/eda82e38-c1d4-4019-8f79-f91602d941b0"
+    },
+    {
+     "object": "related_card",
+     "id": "dc6203c5-18c3-4b68-8ba5-9665a0ff3b03",
+     "component": "combo_piece",
+     "name": "Siege Veteran",
+     "type_line": "Creature \u2014 Human Soldier",
+     "uri": "https://api.scryfall.com/cards/dc6203c5-18c3-4b68-8ba5-9665a0ff3b03"
+    },
+    {
+     "object": "related_card",
+     "id": "a3ed5007-a574-45cd-bd33-444f7b84fdfb",
+     "component": "combo_piece",
+     "name": "Myrel, Shield of Argive",
+     "type_line": "Legendary Creature \u2014 Human Soldier",
+     "uri": "https://api.scryfall.com/cards/a3ed5007-a574-45cd-bd33-444f7b84fdfb"
+    },
+    {
+     "object": "related_card",
+     "id": "7e44b30f-aed6-47af-8b6c-0669c644e46f",
+     "component": "meld_result",
+     "name": "Urza, Planeswalker",
+     "type_line": "Legendary Planeswalker \u2014 Urza",
+     "uri": "https://api.scryfall.com/cards/7e44b30f-aed6-47af-8b6c-0669c644e46f"
+    },
+    {
+     "object": "related_card",
+     "id": "dced9a34-33ba-425f-a508-03b344e05d62",
+     "component": "combo_piece",
+     "name": "Skystrike Officer",
+     "type_line": "Creature \u2014 Human Soldier",
+     "uri": "https://api.scryfall.com/cards/dced9a34-33ba-425f-a508-03b344e05d62"
+    },
+    {
+     "object": "related_card",
+     "id": "ec94d440-3922-4588-bf7b-d8670f81ef4e",
+     "component": "combo_piece",
+     "name": "Emergency Weld",
+     "type_line": "Sorcery",
+     "uri": "https://api.scryfall.com/cards/ec94d440-3922-4588-bf7b-d8670f81ef4e"
+    },
+    {
+     "object": "related_card",
+     "id": "f50b0449-8ff7-4549-893b-aeca93720c64",
+     "component": "combo_piece",
+     "name": "Conscripted Infantry",
+     "type_line": "Creature \u2014 Human Soldier",
+     "uri": "https://api.scryfall.com/cards/f50b0449-8ff7-4549-893b-aeca93720c64"
+    },
+    {
+     "object": "related_card",
+     "id": "ad56d60b-985e-470f-935b-036084957d2b",
+     "component": "combo_piece",
+     "name": "Third Path Iconoclast",
+     "type_line": "Creature \u2014 Human Monk",
+     "uri": "https://api.scryfall.com/cards/ad56d60b-985e-470f-935b-036084957d2b"
+    }
+   ],
+   "legalities": {
+    "standard": "not_legal",
+    "future": "not_legal",
+    "historic": "not_legal",
+    "timeless": "not_legal",
+    "gladiator": "not_legal",
+    "pioneer": "not_legal",
+    "modern": "not_legal",
+    "legacy": "not_legal",
+    "pauper": "not_legal",
+    "vintage": "not_legal",
+    "penny": "not_legal",
+    "commander": "not_legal",
+    "oathbreaker": "not_legal",
+    "standardbrawl": "not_legal",
+    "brawl": "not_legal",
+    "competitivebrawl": "not_legal",
+    "alchemy": "not_legal",
+    "paupercommander": "not_legal",
+    "duel": "not_legal",
+    "oldschool": "not_legal",
+    "premodern": "not_legal",
+    "predh": "not_legal",
+    "tlr": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "game_changer": false,
+   "foil": true,
+   "nonfoil": true,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": true,
+   "variation": false,
+   "set_id": "e25e9845-1a2f-420d-a9fb-12a15058b50d",
+   "set": "totc",
+   "set_name": "Outlaws of Thunder Junction Commander Tokens",
+   "set_type": "token",
+   "set_uri": "https://api.scryfall.com/sets/e25e9845-1a2f-420d-a9fb-12a15058b50d",
+   "set_search_uri": "https://api.scryfall.com/cards/search?order=set&q=e%3Atotc&unique=prints",
+   "scryfall_set_uri": "https://scryfall.com/sets/totc?utm_source=api",
+   "rulings_uri": "https://api.scryfall.com/cards/27ba03b0-feac-4d9c-9877-59c5fe18b230/rulings",
+   "prints_search_uri": "https://api.scryfall.com/cards/search?order=released&q=oracleid%3A0410f6f6-88f6-48e2-b301-7660c86317a1&unique=prints",
+   "collector_number": "26",
+   "digital": false,
+   "rarity": "common",
+   "card_back_id": "0aeebaf5-8c7d-4636-9e82-8c27447861f7",
+   "artist": "Kev Walker",
+   "artist_ids": [
+    "f366a0ee-a0cd-466d-ba6a-90058c7a31a6"
+   ],
+   "illustration_id": "536f23ba-1999-4b15-8f9e-d75e53788e27",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": false,
+   "story_spotlight": false,
+   "prices": {
+    "usd": null,
+    "usd_foil": null,
+    "usd_etched": null,
+    "eur": null,
+    "eur_foil": null,
+    "tix": null
+   },
+   "related_uris": {
+    "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DSoldier",
+    "tcgplayer_infinite_decks": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Fdecks&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Fdecks%3FproductLineName%3Dmagic%26q%3DSoldier",
+    "edhrec": "https://edhrec.com/route/?cc=Soldier"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Fmagic%2Fproduct%3FproductLineName%3Dmagic%26q%3DSoldier%26view%3Dgrid",
+    "cardmarket": "https://www.cardmarket.com/en/Magic/Products/Search?referrer=scryfall&searchString=Soldier&utm_campaign=card_prices&utm_medium=text&utm_source=scryfall",
+    "cardhoarder": "https://www.cardhoarder.com/cards?affiliate_id=scryfall&data%5Bsearch%5D=Soldier&ref=card-profile&utm_campaign=affiliate&utm_medium=card&utm_source=scryfall"
+   }
+  },
+  {
+   "object": "card",
+   "id": "66f90245-fa63-48b2-a20a-8a6f00dd5853",
+   "oracle_id": "cca22679-fb67-4a43-b824-0f8faac0f319",
+   "multiverse_ids": [],
+   "tcgplayer_id": 79186,
+   "name": "Soldier",
+   "lang": "en",
+   "released_at": "2014-02-07",
+   "uri": "https://api.scryfall.com/cards/66f90245-fa63-48b2-a20a-8a6f00dd5853",
+   "scryfall_uri": "https://scryfall.com/card/tbng/3/soldier?utm_source=api",
+   "layout": "token",
+   "highres_image": true,
+   "image_status": "highres_scan",
+   "image_updated_at": "2026-07-13T10:45:16Z",
+   "image_uris": {
+    "small": "https://cards.scryfall.io/small/front/6/6/66f90245-fa63-48b2-a20a-8a6f00dd5853.jpg?1783939516",
+    "normal": "https://cards.scryfall.io/normal/front/6/6/66f90245-fa63-48b2-a20a-8a6f00dd5853.jpg?1783939516",
+    "large": "https://cards.scryfall.io/large/front/6/6/66f90245-fa63-48b2-a20a-8a6f00dd5853.jpg?1783939516",
+    "png": "https://cards.scryfall.io/png/front/6/6/66f90245-fa63-48b2-a20a-8a6f00dd5853.png?1783939516",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/6/6/66f90245-fa63-48b2-a20a-8a6f00dd5853.jpg?1783939516",
+    "border_crop": "https://cards.scryfall.io/border_crop/front/6/6/66f90245-fa63-48b2-a20a-8a6f00dd5853.jpg?1783939516",
+    "thumb": "https://cards.scryfall.io/thumb/front/6/6/66f90245-fa63-48b2-a20a-8a6f00dd5853.webp?1783939516",
+    "grid": "https://cards.scryfall.io/grid/front/6/6/66f90245-fa63-48b2-a20a-8a6f00dd5853.webp?1783939516",
+    "display": "https://cards.scryfall.io/display/front/6/6/66f90245-fa63-48b2-a20a-8a6f00dd5853.webp?1783939516",
+    "art": "https://cards.scryfall.io/art/front/6/6/66f90245-fa63-48b2-a20a-8a6f00dd5853.webp?1783939516",
+    "crop": "https://cards.scryfall.io/crop/front/6/6/66f90245-fa63-48b2-a20a-8a6f00dd5853.webp?1783939516",
+    "jpeg": "https://cards.scryfall.io/normal/front/6/6/66f90245-fa63-48b2-a20a-8a6f00dd5853.jpg?1783939516"
+   },
+   "mana_cost": "",
+   "cmc": 0.0,
+   "type_line": "Token Enchantment Creature \u2014 Soldier",
+   "oracle_text": "",
+   "power": "1",
+   "toughness": "1",
+   "colors": [
+    "W"
+   ],
+   "color_identity": [
+    "W"
+   ],
+   "keywords": [],
+   "all_parts": [
+    {
+     "object": "related_card",
+     "id": "66f90245-fa63-48b2-a20a-8a6f00dd5853",
+     "component": "token",
+     "name": "Soldier",
+     "type_line": "Token Enchantment Creature \u2014 Soldier",
+     "uri": "https://api.scryfall.com/cards/66f90245-fa63-48b2-a20a-8a6f00dd5853"
+    },
+    {
+     "object": "related_card",
+     "id": "984c2db0-5a79-47b8-8a42-5674c6d9d0fd",
+     "component": "combo_piece",
+     "name": "God-Favored General",
+     "type_line": "Creature \u2014 Human Soldier",
+     "uri": "https://api.scryfall.com/cards/984c2db0-5a79-47b8-8a42-5674c6d9d0fd"
+    }
+   ],
+   "legalities": {
+    "standard": "not_legal",
+    "future": "not_legal",
+    "historic": "not_legal",
+    "timeless": "not_legal",
+    "gladiator": "not_legal",
+    "pioneer": "not_legal",
+    "modern": "not_legal",
+    "legacy": "not_legal",
+    "pauper": "not_legal",
+    "vintage": "not_legal",
+    "penny": "not_legal",
+    "commander": "not_legal",
+    "oathbreaker": "not_legal",
+    "standardbrawl": "not_legal",
+    "brawl": "not_legal",
+    "competitivebrawl": "not_legal",
+    "alchemy": "not_legal",
+    "paupercommander": "not_legal",
+    "duel": "not_legal",
+    "oldschool": "not_legal",
+    "premodern": "not_legal",
+    "predh": "not_legal",
+    "tlr": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "game_changer": false,
+   "foil": false,
+   "nonfoil": true,
+   "finishes": [
+    "nonfoil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": true,
+   "variation": false,
+   "set_id": "81dd6941-9598-43ab-abd7-fd5f2b71b171",
+   "set": "tbng",
+   "set_name": "Born of the Gods Tokens",
+   "set_type": "token",
+   "set_uri": "https://api.scryfall.com/sets/81dd6941-9598-43ab-abd7-fd5f2b71b171",
+   "set_search_uri": "https://api.scryfall.com/cards/search?order=set&q=e%3Atbng&unique=prints",
+   "scryfall_set_uri": "https://scryfall.com/sets/tbng?utm_source=api",
+   "rulings_uri": "https://api.scryfall.com/cards/66f90245-fa63-48b2-a20a-8a6f00dd5853/rulings",
+   "prints_search_uri": "https://api.scryfall.com/cards/search?order=released&q=oracleid%3Acca22679-fb67-4a43-b824-0f8faac0f319&unique=prints",
+   "collector_number": "3",
+   "digital": false,
+   "rarity": "common",
+   "card_back_id": "0aeebaf5-8c7d-4636-9e82-8c27447861f7",
+   "artist": "David Palumbo",
+   "artist_ids": [
+    "04ce1c75-e30c-4b7a-8cb0-b53e4ecc2f39"
+   ],
+   "illustration_id": "7866725a-d0bb-4841-8de1-68aca453807d",
+   "border_color": "black",
+   "frame": "2003",
+   "frame_effects": [
+    "enchantment"
+   ],
+   "full_art": false,
+   "textless": false,
+   "booster": true,
+   "story_spotlight": false,
+   "promo_types": [
+    "setpromo"
+   ],
+   "prices": {
+    "usd": "0.20",
+    "usd_foil": null,
+    "usd_etched": null,
+    "eur": null,
+    "eur_foil": null,
+    "tix": null
+   },
+   "related_uris": {
+    "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DSoldier",
+    "tcgplayer_infinite_decks": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Fdecks&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Fdecks%3FproductLineName%3Dmagic%26q%3DSoldier",
+    "edhrec": "https://edhrec.com/route/?cc=Soldier"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F79186%3Fpage%3D1",
+    "cardmarket": "https://www.cardmarket.com/en/Magic/Products/Search?referrer=scryfall&searchString=Soldier&utm_campaign=card_prices&utm_medium=text&utm_source=scryfall",
+    "cardhoarder": "https://www.cardhoarder.com/cards?affiliate_id=scryfall&data%5Bsearch%5D=Soldier&ref=card-profile&utm_campaign=affiliate&utm_medium=card&utm_source=scryfall"
+   }
+  },
+  {
+   "object": "card",
+   "id": "78fa0a70-986a-4f92-99c6-0d325dad7d08",
+   "oracle_id": "b17979cf-4850-456a-9a3b-7739d50623fe",
+   "multiverse_ids": [],
+   "tcgplayer_id": 477478,
+   "name": "Soldier",
+   "lang": "en",
+   "released_at": "2022-09-09",
+   "uri": "https://api.scryfall.com/cards/78fa0a70-986a-4f92-99c6-0d325dad7d08",
+   "scryfall_uri": "https://scryfall.com/card/ptdmu/1/soldier?utm_source=api",
+   "layout": "token",
+   "highres_image": false,
+   "image_status": "lowres",
+   "image_updated_at": "2026-07-13T05:38:40Z",
+   "image_uris": {
+    "small": "https://cards.scryfall.io/small/front/7/8/78fa0a70-986a-4f92-99c6-0d325dad7d08.jpg?1783921120",
+    "normal": "https://cards.scryfall.io/normal/front/7/8/78fa0a70-986a-4f92-99c6-0d325dad7d08.jpg?1783921120",
+    "large": "https://cards.scryfall.io/large/front/7/8/78fa0a70-986a-4f92-99c6-0d325dad7d08.jpg?1783921120",
+    "png": "https://cards.scryfall.io/png/front/7/8/78fa0a70-986a-4f92-99c6-0d325dad7d08.png?1783921120",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/7/8/78fa0a70-986a-4f92-99c6-0d325dad7d08.jpg?1783921120",
+    "border_crop": "https://cards.scryfall.io/border_crop/front/7/8/78fa0a70-986a-4f92-99c6-0d325dad7d08.jpg?1783921120",
+    "thumb": "https://cards.scryfall.io/thumb/front/7/8/78fa0a70-986a-4f92-99c6-0d325dad7d08.webp?1783921120",
+    "grid": "https://cards.scryfall.io/grid/front/7/8/78fa0a70-986a-4f92-99c6-0d325dad7d08.webp?1783921120",
+    "display": "https://cards.scryfall.io/display/front/7/8/78fa0a70-986a-4f92-99c6-0d325dad7d08.webp?1783921120",
+    "art": "https://cards.scryfall.io/art/front/7/8/78fa0a70-986a-4f92-99c6-0d325dad7d08.webp?1783921120",
+    "crop": "https://cards.scryfall.io/crop/front/7/8/78fa0a70-986a-4f92-99c6-0d325dad7d08.webp?1783921120",
+    "jpeg": "https://cards.scryfall.io/normal/front/7/8/78fa0a70-986a-4f92-99c6-0d325dad7d08.jpg?1783921120"
+   },
+   "mana_cost": "",
+   "cmc": 0.0,
+   "type_line": "Token Creature \u2014 Human",
+   "oracle_text": "",
+   "power": "*",
+   "toughness": "*",
+   "colors": [
+    "W"
+   ],
+   "color_identity": [
+    "W"
+   ],
+   "keywords": [],
+   "legalities": {
+    "standard": "not_legal",
+    "future": "not_legal",
+    "historic": "not_legal",
+    "timeless": "not_legal",
+    "gladiator": "not_legal",
+    "pioneer": "not_legal",
+    "modern": "not_legal",
+    "legacy": "not_legal",
+    "pauper": "not_legal",
+    "vintage": "not_legal",
+    "penny": "not_legal",
+    "commander": "not_legal",
+    "oathbreaker": "not_legal",
+    "standardbrawl": "not_legal",
+    "brawl": "not_legal",
+    "competitivebrawl": "not_legal",
+    "alchemy": "not_legal",
+    "paupercommander": "not_legal",
+    "duel": "not_legal",
+    "oldschool": "not_legal",
+    "premodern": "not_legal",
+    "predh": "not_legal",
+    "tlr": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "game_changer": false,
+   "foil": false,
+   "nonfoil": true,
+   "finishes": [
+    "nonfoil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set_id": "16641515-88d3-4fc8-9b49-86e2991f1713",
+   "set": "ptdmu",
+   "set_name": "Dominaria United Southeast Asia Tokens",
+   "set_type": "token",
+   "set_uri": "https://api.scryfall.com/sets/16641515-88d3-4fc8-9b49-86e2991f1713",
+   "set_search_uri": "https://api.scryfall.com/cards/search?order=set&q=e%3Aptdmu&unique=prints",
+   "scryfall_set_uri": "https://scryfall.com/sets/ptdmu?utm_source=api",
+   "rulings_uri": "https://api.scryfall.com/cards/78fa0a70-986a-4f92-99c6-0d325dad7d08/rulings",
+   "prints_search_uri": "https://api.scryfall.com/cards/search?order=released&q=oracleid%3Ab17979cf-4850-456a-9a3b-7739d50623fe&unique=prints",
+   "collector_number": "1",
+   "digital": false,
+   "rarity": "common",
+   "card_back_id": "0aeebaf5-8c7d-4636-9e82-8c27447861f7",
+   "artist": "Chong Fei Giap",
+   "artist_ids": [
+    "90f625ec-f560-4b5e-920b-097ce86e9cea"
+   ],
+   "illustration_id": "f373f466-ed93-4e18-a6b7-0c18c979a449",
+   "border_color": "black",
+   "frame": "2015",
+   "frame_effects": [
+    "fullart"
+   ],
+   "full_art": true,
+   "textless": false,
+   "booster": false,
+   "story_spotlight": false,
+   "promo_types": [
+    "plastic"
+   ],
+   "prices": {
+    "usd": "29.99",
+    "usd_foil": null,
+    "usd_etched": null,
+    "eur": null,
+    "eur_foil": null,
+    "tix": null
+   },
+   "related_uris": {
+    "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DSoldier",
+    "tcgplayer_infinite_decks": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Fdecks&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Fdecks%3FproductLineName%3Dmagic%26q%3DSoldier",
+    "edhrec": "https://edhrec.com/route/?cc=Soldier"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F477478%3Fpage%3D1",
+    "cardmarket": "https://www.cardmarket.com/en/Magic/Products/Search?referrer=scryfall&searchString=Soldier&utm_campaign=card_prices&utm_medium=text&utm_source=scryfall",
+    "cardhoarder": "https://www.cardhoarder.com/cards?affiliate_id=scryfall&data%5Bsearch%5D=Soldier&ref=card-profile&utm_campaign=affiliate&utm_medium=card&utm_source=scryfall"
+   }
+  },
+  {
+   "object": "card",
+   "id": "039b8e44-b435-4e05-b94c-02c4dda11943",
+   "oracle_id": "971191ac-dedb-4cba-842e-65339a25ce44",
+   "multiverse_ids": [],
+   "tcgplayer_id": 181554,
+   "cardmarket_id": 367293,
+   "name": "Soldier",
+   "lang": "en",
+   "released_at": "2018-12-07",
+   "uri": "https://api.scryfall.com/cards/039b8e44-b435-4e05-b94c-02c4dda11943",
+   "scryfall_uri": "https://scryfall.com/card/tuma/11/soldier?utm_source=api",
+   "layout": "token",
+   "highres_image": true,
+   "image_status": "highres_scan",
+   "image_updated_at": "2026-07-13T09:11:18Z",
+   "image_uris": {
+    "small": "https://cards.scryfall.io/small/front/0/3/039b8e44-b435-4e05-b94c-02c4dda11943.jpg?1783933878",
+    "normal": "https://cards.scryfall.io/normal/front/0/3/039b8e44-b435-4e05-b94c-02c4dda11943.jpg?1783933878",
+    "large": "https://cards.scryfall.io/large/front/0/3/039b8e44-b435-4e05-b94c-02c4dda11943.jpg?1783933878",
+    "png": "https://cards.scryfall.io/png/front/0/3/039b8e44-b435-4e05-b94c-02c4dda11943.png?1783933878",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/0/3/039b8e44-b435-4e05-b94c-02c4dda11943.jpg?1783933878",
+    "border_crop": "https://cards.scryfall.io/border_crop/front/0/3/039b8e44-b435-4e05-b94c-02c4dda11943.jpg?1783933878",
+    "thumb": "https://cards.scryfall.io/thumb/front/0/3/039b8e44-b435-4e05-b94c-02c4dda11943.webp?1783933878",
+    "grid": "https://cards.scryfall.io/grid/front/0/3/039b8e44-b435-4e05-b94c-02c4dda11943.webp?1783933878",
+    "display": "https://cards.scryfall.io/display/front/0/3/039b8e44-b435-4e05-b94c-02c4dda11943.webp?1783933878",
+    "art": "https://cards.scryfall.io/art/front/0/3/039b8e44-b435-4e05-b94c-02c4dda11943.webp?1783933878",
+    "crop": "https://cards.scryfall.io/crop/front/0/3/039b8e44-b435-4e05-b94c-02c4dda11943.webp?1783933878",
+    "jpeg": "https://cards.scryfall.io/normal/front/0/3/039b8e44-b435-4e05-b94c-02c4dda11943.jpg?1783933878"
+   },
+   "mana_cost": "",
+   "cmc": 0.0,
+   "type_line": "Token Creature \u2014 Soldier",
+   "oracle_text": "",
+   "power": "1",
+   "toughness": "1",
+   "colors": [
+    "R"
+   ],
+   "color_identity": [
+    "R"
+   ],
+   "keywords": [],
+   "all_parts": [
+    {
+     "object": "related_card",
+     "id": "7fb34149-5e09-47cb-bd1f-f2f9ee14dce3",
+     "component": "combo_piece",
+     "name": "Frontline Heroism",
+     "type_line": "Enchantment",
+     "uri": "https://api.scryfall.com/cards/7fb34149-5e09-47cb-bd1f-f2f9ee14dce3"
+    },
+    {
+     "object": "related_card",
+     "id": "039b8e44-b435-4e05-b94c-02c4dda11943",
+     "component": "token",
+     "name": "Soldier",
+     "type_line": "Token Creature \u2014 Soldier",
+     "uri": "https://api.scryfall.com/cards/039b8e44-b435-4e05-b94c-02c4dda11943"
+    },
+    {
+     "object": "related_card",
+     "id": "73d295ac-3c83-47db-a324-aa4907bcefdd",
+     "component": "combo_piece",
+     "name": "Akroan Crusader",
+     "type_line": "Creature \u2014 Human Soldier",
+     "uri": "https://api.scryfall.com/cards/73d295ac-3c83-47db-a324-aa4907bcefdd"
+    }
+   ],
+   "legalities": {
+    "standard": "not_legal",
+    "future": "not_legal",
+    "historic": "not_legal",
+    "timeless": "not_legal",
+    "gladiator": "not_legal",
+    "pioneer": "not_legal",
+    "modern": "not_legal",
+    "legacy": "not_legal",
+    "pauper": "not_legal",
+    "vintage": "not_legal",
+    "penny": "not_legal",
+    "commander": "not_legal",
+    "oathbreaker": "not_legal",
+    "standardbrawl": "not_legal",
+    "brawl": "not_legal",
+    "competitivebrawl": "not_legal",
+    "alchemy": "not_legal",
+    "paupercommander": "not_legal",
+    "duel": "not_legal",
+    "oldschool": "not_legal",
+    "premodern": "not_legal",
+    "predh": "not_legal",
+    "tlr": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "game_changer": false,
+   "foil": false,
+   "nonfoil": true,
+   "finishes": [
+    "nonfoil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": true,
+   "variation": false,
+   "set_id": "804240d7-957c-4860-a684-d3d51dfe1c77",
+   "set": "tuma",
+   "set_name": "Ultimate Masters Tokens",
+   "set_type": "token",
+   "set_uri": "https://api.scryfall.com/sets/804240d7-957c-4860-a684-d3d51dfe1c77",
+   "set_search_uri": "https://api.scryfall.com/cards/search?order=set&q=e%3Atuma&unique=prints",
+   "scryfall_set_uri": "https://scryfall.com/sets/tuma?utm_source=api",
+   "rulings_uri": "https://api.scryfall.com/cards/039b8e44-b435-4e05-b94c-02c4dda11943/rulings",
+   "prints_search_uri": "https://api.scryfall.com/cards/search?order=released&q=oracleid%3A971191ac-dedb-4cba-842e-65339a25ce44&unique=prints",
+   "collector_number": "11",
+   "digital": false,
+   "rarity": "common",
+   "card_back_id": "0aeebaf5-8c7d-4636-9e82-8c27447861f7",
+   "artist": "Johann Bodin",
+   "artist_ids": [
+    "d92e2dd9-9ef6-43f6-81f8-df87f9066983"
+   ],
+   "illustration_id": "41f7acbd-032e-4d09-8b72-f9f48d8d4f2c",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true,
+   "story_spotlight": false,
+   "prices": {
+    "usd": "0.39",
+    "usd_foil": null,
+    "usd_etched": null,
+    "eur": "0.22",
+    "eur_foil": null,
+    "tix": null
+   },
+   "related_uris": {
+    "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DSoldier",
+    "tcgplayer_infinite_decks": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Fdecks&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Fdecks%3FproductLineName%3Dmagic%26q%3DSoldier",
+    "edhrec": "https://edhrec.com/route/?cc=Soldier"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F181554%3Fpage%3D1",
+    "cardmarket": "https://www.cardmarket.com/en/Magic/Products?idProduct=367293&referrer=scryfall&utm_campaign=card_prices&utm_medium=text&utm_source=scryfall",
+    "cardhoarder": "https://www.cardhoarder.com/cards?affiliate_id=scryfall&data%5Bsearch%5D=Soldier&ref=card-profile&utm_campaign=affiliate&utm_medium=card&utm_source=scryfall"
+   }
+  },
+  {
+   "object": "card",
+   "id": "83313791-7d33-42bf-8ee7-05f17f88940a",
+   "oracle_id": "c269bceb-0908-474c-825a-8bc4d138b3d1",
+   "multiverse_ids": [],
+   "name": "Soldier",
+   "lang": "en",
+   "released_at": "2025-11-21",
+   "uri": "https://api.scryfall.com/cards/83313791-7d33-42bf-8ee7-05f17f88940a",
+   "scryfall_uri": "https://scryfall.com/card/ttle/2/soldier?utm_source=api",
+   "layout": "token",
+   "highres_image": true,
+   "image_status": "highres_scan",
+   "image_updated_at": "2026-07-13T01:05:40Z",
+   "image_uris": {
+    "small": "https://cards.scryfall.io/small/front/8/3/83313791-7d33-42bf-8ee7-05f17f88940a.jpg?1783904740",
+    "normal": "https://cards.scryfall.io/normal/front/8/3/83313791-7d33-42bf-8ee7-05f17f88940a.jpg?1783904740",
+    "large": "https://cards.scryfall.io/large/front/8/3/83313791-7d33-42bf-8ee7-05f17f88940a.jpg?1783904740",
+    "png": "https://cards.scryfall.io/png/front/8/3/83313791-7d33-42bf-8ee7-05f17f88940a.png?1783904740",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/8/3/83313791-7d33-42bf-8ee7-05f17f88940a.jpg?1783904740",
+    "border_crop": "https://cards.scryfall.io/border_crop/front/8/3/83313791-7d33-42bf-8ee7-05f17f88940a.jpg?1783904740",
+    "thumb": "https://cards.scryfall.io/thumb/front/8/3/83313791-7d33-42bf-8ee7-05f17f88940a.webp?1783904740",
+    "grid": "https://cards.scryfall.io/grid/front/8/3/83313791-7d33-42bf-8ee7-05f17f88940a.webp?1783904740",
+    "display": "https://cards.scryfall.io/display/front/8/3/83313791-7d33-42bf-8ee7-05f17f88940a.webp?1783904740",
+    "art": "https://cards.scryfall.io/art/front/8/3/83313791-7d33-42bf-8ee7-05f17f88940a.webp?1783904740",
+    "crop": "https://cards.scryfall.io/crop/front/8/3/83313791-7d33-42bf-8ee7-05f17f88940a.webp?1783904740",
+    "jpeg": "https://cards.scryfall.io/normal/front/8/3/83313791-7d33-42bf-8ee7-05f17f88940a.jpg?1783904740"
+   },
+   "mana_cost": "",
+   "cmc": 0.0,
+   "type_line": "Token Creature \u2014 Soldier",
+   "oracle_text": "",
+   "power": "2",
+   "toughness": "2",
+   "colors": [
+    "R"
+   ],
+   "color_identity": [
+    "R"
+   ],
+   "keywords": [],
+   "all_parts": [
+    {
+     "object": "related_card",
+     "id": "e83ee667-7726-42e9-9483-6cfc6f9ce638",
+     "component": "combo_piece",
+     "name": "Fire Nation Archers",
+     "type_line": "Creature \u2014 Human Archer",
+     "uri": "https://api.scryfall.com/cards/e83ee667-7726-42e9-9483-6cfc6f9ce638"
+    },
+    {
+     "object": "related_card",
+     "id": "83313791-7d33-42bf-8ee7-05f17f88940a",
+     "component": "token",
+     "name": "Soldier",
+     "type_line": "Token Creature \u2014 Soldier",
+     "uri": "https://api.scryfall.com/cards/83313791-7d33-42bf-8ee7-05f17f88940a"
+    },
+    {
+     "object": "related_card",
+     "id": "90b5d4f1-273b-4293-8bc4-fcb29331e9da",
+     "component": "combo_piece",
+     "name": "Zuko, Avatar Hunter",
+     "type_line": "Legendary Creature \u2014 Human Noble",
+     "uri": "https://api.scryfall.com/cards/90b5d4f1-273b-4293-8bc4-fcb29331e9da"
+    }
+   ],
+   "legalities": {
+    "standard": "not_legal",
+    "future": "not_legal",
+    "historic": "not_legal",
+    "timeless": "not_legal",
+    "gladiator": "not_legal",
+    "pioneer": "not_legal",
+    "modern": "not_legal",
+    "legacy": "not_legal",
+    "pauper": "not_legal",
+    "vintage": "not_legal",
+    "penny": "not_legal",
+    "commander": "not_legal",
+    "oathbreaker": "not_legal",
+    "standardbrawl": "not_legal",
+    "brawl": "not_legal",
+    "competitivebrawl": "not_legal",
+    "alchemy": "not_legal",
+    "paupercommander": "not_legal",
+    "duel": "not_legal",
+    "oldschool": "not_legal",
+    "premodern": "not_legal",
+    "predh": "not_legal",
+    "tlr": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "game_changer": false,
+   "foil": false,
+   "nonfoil": true,
+   "finishes": [
+    "nonfoil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set_id": "746b850e-380b-45a3-90c7-32a660789828",
+   "set": "ttle",
+   "set_name": "Avatar: The Last Airbender Eternal Tokens",
+   "set_type": "token",
+   "set_uri": "https://api.scryfall.com/sets/746b850e-380b-45a3-90c7-32a660789828",
+   "set_search_uri": "https://api.scryfall.com/cards/search?order=set&q=e%3Attle&unique=prints",
+   "scryfall_set_uri": "https://scryfall.com/sets/ttle?utm_source=api",
+   "rulings_uri": "https://api.scryfall.com/cards/83313791-7d33-42bf-8ee7-05f17f88940a/rulings",
+   "prints_search_uri": "https://api.scryfall.com/cards/search?order=released&q=oracleid%3Ac269bceb-0908-474c-825a-8bc4d138b3d1&unique=prints",
+   "collector_number": "2",
+   "digital": false,
+   "rarity": "common",
+   "card_back_id": "0aeebaf5-8c7d-4636-9e82-8c27447861f7",
+   "artist": "Lius Lasahido",
+   "artist_ids": [
+    "0a0e9093-ce44-4a69-93a7-09b63e7c330d"
+   ],
+   "illustration_id": "6aa4871c-e8c8-4d8a-86a5-1b448c128039",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": false,
+   "story_spotlight": false,
+   "promo_types": [
+    "universesbeyond"
+   ],
+   "prices": {
+    "usd": null,
+    "usd_foil": null,
+    "usd_etched": null,
+    "eur": null,
+    "eur_foil": null,
+    "tix": null
+   },
+   "related_uris": {
+    "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DSoldier",
+    "tcgplayer_infinite_decks": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Fdecks&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Fdecks%3FproductLineName%3Dmagic%26q%3DSoldier",
+    "edhrec": "https://edhrec.com/route/?cc=Soldier"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Fmagic%2Fproduct%3FproductLineName%3Dmagic%26q%3DSoldier%26view%3Dgrid",
+    "cardmarket": "https://www.cardmarket.com/en/Magic/Products/Search?referrer=scryfall&searchString=Soldier&utm_campaign=card_prices&utm_medium=text&utm_source=scryfall",
+    "cardhoarder": "https://www.cardhoarder.com/cards?affiliate_id=scryfall&data%5Bsearch%5D=Soldier&ref=card-profile&utm_campaign=affiliate&utm_medium=card&utm_source=scryfall"
+   }
+  },
+  {
+   "object": "card",
+   "id": "2de43b03-9ac5-4292-ab29-2dc6210ef3d9",
+   "oracle_id": "768c67a6-a6d0-4001-a252-72ae24b2829e",
+   "multiverse_ids": [],
+   "name": "Soldier",
+   "lang": "en",
+   "released_at": "2025-11-21",
+   "uri": "https://api.scryfall.com/cards/2de43b03-9ac5-4292-ab29-2dc6210ef3d9",
+   "scryfall_uri": "https://scryfall.com/card/ttla/11/soldier?utm_source=api",
+   "layout": "token",
+   "highres_image": true,
+   "image_status": "highres_scan",
+   "image_updated_at": "2026-07-13T01:05:46Z",
+   "image_uris": {
+    "small": "https://cards.scryfall.io/small/front/2/d/2de43b03-9ac5-4292-ab29-2dc6210ef3d9.jpg?1783904746",
+    "normal": "https://cards.scryfall.io/normal/front/2/d/2de43b03-9ac5-4292-ab29-2dc6210ef3d9.jpg?1783904746",
+    "large": "https://cards.scryfall.io/large/front/2/d/2de43b03-9ac5-4292-ab29-2dc6210ef3d9.jpg?1783904746",
+    "png": "https://cards.scryfall.io/png/front/2/d/2de43b03-9ac5-4292-ab29-2dc6210ef3d9.png?1783904746",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/2/d/2de43b03-9ac5-4292-ab29-2dc6210ef3d9.jpg?1783904746",
+    "border_crop": "https://cards.scryfall.io/border_crop/front/2/d/2de43b03-9ac5-4292-ab29-2dc6210ef3d9.jpg?1783904746",
+    "thumb": "https://cards.scryfall.io/thumb/front/2/d/2de43b03-9ac5-4292-ab29-2dc6210ef3d9.webp?1783904746",
+    "grid": "https://cards.scryfall.io/grid/front/2/d/2de43b03-9ac5-4292-ab29-2dc6210ef3d9.webp?1783904746",
+    "display": "https://cards.scryfall.io/display/front/2/d/2de43b03-9ac5-4292-ab29-2dc6210ef3d9.webp?1783904746",
+    "art": "https://cards.scryfall.io/art/front/2/d/2de43b03-9ac5-4292-ab29-2dc6210ef3d9.webp?1783904746",
+    "crop": "https://cards.scryfall.io/crop/front/2/d/2de43b03-9ac5-4292-ab29-2dc6210ef3d9.webp?1783904746",
+    "jpeg": "https://cards.scryfall.io/normal/front/2/d/2de43b03-9ac5-4292-ab29-2dc6210ef3d9.jpg?1783904746"
+   },
+   "mana_cost": "",
+   "cmc": 0.0,
+   "type_line": "Token Creature \u2014 Soldier",
+   "oracle_text": "Firebending 1 (Whenever this token attacks, add {R}. This mana lasts until end of combat.)",
+   "power": "2",
+   "toughness": "2",
+   "colors": [
+    "R"
+   ],
+   "color_identity": [
+    "R"
+   ],
+   "keywords": [
+    "Firebending"
+   ],
+   "produced_mana": [
+    "R"
+   ],
+   "all_parts": [
+    {
+     "object": "related_card",
+     "id": "9d70707b-2e25-40b1-80a8-9a5492bca7e2",
+     "component": "combo_piece",
+     "name": "Cruel Administrator",
+     "type_line": "Creature \u2014 Human Soldier",
+     "uri": "https://api.scryfall.com/cards/9d70707b-2e25-40b1-80a8-9a5492bca7e2"
+    },
+    {
+     "object": "related_card",
+     "id": "4e68d1fb-0330-4427-9104-0eedc7cceec9",
+     "component": "combo_piece",
+     "name": "Fire Nation Occupation",
+     "type_line": "Enchantment",
+     "uri": "https://api.scryfall.com/cards/4e68d1fb-0330-4427-9104-0eedc7cceec9"
+    },
+    {
+     "object": "related_card",
+     "id": "ed94f384-ebd2-4c30-a9bb-9cf793d9a810",
+     "component": "combo_piece",
+     "name": "Fire Nation Attacks",
+     "type_line": "Instant",
+     "uri": "https://api.scryfall.com/cards/ed94f384-ebd2-4c30-a9bb-9cf793d9a810"
+    },
+    {
+     "object": "related_card",
+     "id": "2de43b03-9ac5-4292-ab29-2dc6210ef3d9",
+     "component": "token",
+     "name": "Soldier",
+     "type_line": "Token Creature \u2014 Soldier",
+     "uri": "https://api.scryfall.com/cards/2de43b03-9ac5-4292-ab29-2dc6210ef3d9"
+    },
+    {
+     "object": "related_card",
+     "id": "736e5202-a960-43c4-bf25-501380419f24",
+     "component": "combo_piece",
+     "name": "Firebender Ascension",
+     "type_line": "Enchantment",
+     "uri": "https://api.scryfall.com/cards/736e5202-a960-43c4-bf25-501380419f24"
+    }
+   ],
+   "legalities": {
+    "standard": "not_legal",
+    "future": "not_legal",
+    "historic": "not_legal",
+    "timeless": "not_legal",
+    "gladiator": "not_legal",
+    "pioneer": "not_legal",
+    "modern": "not_legal",
+    "legacy": "not_legal",
+    "pauper": "not_legal",
+    "vintage": "not_legal",
+    "penny": "not_legal",
+    "commander": "not_legal",
+    "oathbreaker": "not_legal",
+    "standardbrawl": "not_legal",
+    "brawl": "not_legal",
+    "competitivebrawl": "not_legal",
+    "alchemy": "not_legal",
+    "paupercommander": "not_legal",
+    "duel": "not_legal",
+    "oldschool": "not_legal",
+    "premodern": "not_legal",
+    "predh": "not_legal",
+    "tlr": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "game_changer": false,
+   "foil": true,
+   "nonfoil": true,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set_id": "89b3c0da-5cc2-4895-b592-36e754f856b8",
+   "set": "ttla",
+   "set_name": "Avatar: The Last Airbender Tokens",
+   "set_type": "token",
+   "set_uri": "https://api.scryfall.com/sets/89b3c0da-5cc2-4895-b592-36e754f856b8",
+   "set_search_uri": "https://api.scryfall.com/cards/search?order=set&q=e%3Attla&unique=prints",
+   "scryfall_set_uri": "https://scryfall.com/sets/ttla?utm_source=api",
+   "rulings_uri": "https://api.scryfall.com/cards/2de43b03-9ac5-4292-ab29-2dc6210ef3d9/rulings",
+   "prints_search_uri": "https://api.scryfall.com/cards/search?order=released&q=oracleid%3A768c67a6-a6d0-4001-a252-72ae24b2829e&unique=prints",
+   "collector_number": "11",
+   "digital": false,
+   "rarity": "common",
+   "card_back_id": "0aeebaf5-8c7d-4636-9e82-8c27447861f7",
+   "artist": "Jo Cordisco",
+   "artist_ids": [
+    "f9452ff6-516a-489e-9271-ce8ee876275e"
+   ],
+   "illustration_id": "b4ef1381-0750-460e-9277-8f69288d5958",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": false,
+   "story_spotlight": false,
+   "promo_types": [
+    "universesbeyond"
+   ],
+   "prices": {
+    "usd": null,
+    "usd_foil": null,
+    "usd_etched": null,
+    "eur": null,
+    "eur_foil": null,
+    "tix": null
+   },
+   "related_uris": {
+    "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DSoldier",
+    "tcgplayer_infinite_decks": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Fdecks&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Fdecks%3FproductLineName%3Dmagic%26q%3DSoldier",
+    "edhrec": "https://edhrec.com/route/?cc=Soldier"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Fmagic%2Fproduct%3FproductLineName%3Dmagic%26q%3DSoldier%26view%3Dgrid",
+    "cardmarket": "https://www.cardmarket.com/en/Magic/Products/Search?referrer=scryfall&searchString=Soldier&utm_campaign=card_prices&utm_medium=text&utm_source=scryfall",
+    "cardhoarder": "https://www.cardhoarder.com/cards?affiliate_id=scryfall&data%5Bsearch%5D=Soldier&ref=card-profile&utm_campaign=affiliate&utm_medium=card&utm_source=scryfall"
+   }
+  },
+  {
+   "object": "card",
+   "id": "a58c2fc3-c07f-4f06-a9d5-1d0fe3dbde1f",
+   "oracle_id": "eac25f12-6459-438c-a09e-93e23d2cf80d",
+   "multiverse_ids": [],
+   "name": "Soldier",
+   "lang": "en",
+   "released_at": "2026-10-02",
+   "uri": "https://api.scryfall.com/cards/a58c2fc3-c07f-4f06-a9d5-1d0fe3dbde1f",
+   "scryfall_uri": "https://scryfall.com/card/tfrc/3/soldier?utm_source=api",
+   "layout": "token",
+   "highres_image": true,
+   "image_status": "highres_scan",
+   "image_updated_at": "2026-09-18T13:14:44Z",
+   "image_uris": {
+    "small": "https://cards.scryfall.io/small/front/a/5/a58c2fc3-c07f-4f06-a9d5-1d0fe3dbde1f.jpg?1789737284",
+    "normal": "https://cards.scryfall.io/normal/front/a/5/a58c2fc3-c07f-4f06-a9d5-1d0fe3dbde1f.jpg?1789737284",
+    "large": "https://cards.scryfall.io/large/front/a/5/a58c2fc3-c07f-4f06-a9d5-1d0fe3dbde1f.jpg?1789737284",
+    "png": "https://cards.scryfall.io/png/front/a/5/a58c2fc3-c07f-4f06-a9d5-1d0fe3dbde1f.png?1789737284",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/a/5/a58c2fc3-c07f-4f06-a9d5-1d0fe3dbde1f.jpg?1789737284",
+    "border_crop": "https://cards.scryfall.io/border_crop/front/a/5/a58c2fc3-c07f-4f06-a9d5-1d0fe3dbde1f.jpg?1789737284",
+    "thumb": "https://cards.scryfall.io/thumb/front/a/5/a58c2fc3-c07f-4f06-a9d5-1d0fe3dbde1f.webp?1789737284",
+    "grid": "https://cards.scryfall.io/grid/front/a/5/a58c2fc3-c07f-4f06-a9d5-1d0fe3dbde1f.webp?1789737284",
+    "display": "https://cards.scryfall.io/display/front/a/5/a58c2fc3-c07f-4f06-a9d5-1d0fe3dbde1f.webp?1789737284",
+    "art": "https://cards.scryfall.io/art/front/a/5/a58c2fc3-c07f-4f06-a9d5-1d0fe3dbde1f.webp?1789737284",
+    "crop": "https://cards.scryfall.io/crop/front/a/5/a58c2fc3-c07f-4f06-a9d5-1d0fe3dbde1f.webp?1789737284",
+    "jpeg": "https://cards.scryfall.io/normal/front/a/5/a58c2fc3-c07f-4f06-a9d5-1d0fe3dbde1f.jpg?1789737284"
+   },
+   "mana_cost": "",
+   "cmc": 0.0,
+   "type_line": "Token Creature \u2014 Soldier",
+   "oracle_text": "",
+   "power": "1",
+   "toughness": "1",
+   "colors": [
+    "W"
+   ],
+   "color_identity": [
+    "W"
+   ],
+   "keywords": [],
+   "all_parts": [
+    {
+     "object": "related_card",
+     "id": "f42167ef-7858-4c66-b1bc-41c3288a8ee8",
+     "component": "combo_piece",
+     "name": "Phyrexian Warhorse",
+     "type_line": "Creature \u2014 Phyrexian Horse",
+     "uri": "https://api.scryfall.com/cards/f42167ef-7858-4c66-b1bc-41c3288a8ee8"
+    },
+    {
+     "object": "related_card",
+     "id": "a91d9163-c1f2-4eae-acab-5dabbc71d7d4",
+     "component": "combo_piece",
+     "name": "Elspeth, Sun's Champion",
+     "type_line": "Legendary Planeswalker \u2014 Elspeth",
+     "uri": "https://api.scryfall.com/cards/a91d9163-c1f2-4eae-acab-5dabbc71d7d4"
+    },
+    {
+     "object": "related_card",
+     "id": "364dc091-3161-4cd7-838c-742b9325fc32",
+     "component": "combo_piece",
+     "name": "S.H.I.E.L.D. Helicarrier",
+     "type_line": "Artifact \u2014 Vehicle",
+     "uri": "https://api.scryfall.com/cards/364dc091-3161-4cd7-838c-742b9325fc32"
+    },
+    {
+     "object": "related_card",
+     "id": "0270f9f2-9afe-4bbb-b14c-0e2da7f54dfc",
+     "component": "combo_piece",
+     "name": "First Response",
+     "type_line": "Enchantment",
+     "uri": "https://api.scryfall.com/cards/0270f9f2-9afe-4bbb-b14c-0e2da7f54dfc"
+    },
+    {
+     "object": "related_card",
+     "id": "87352716-4cf6-4b2f-bb0a-b7aafae64478",
+     "component": "combo_piece",
+     "name": "Throne of Empires",
+     "type_line": "Artifact",
+     "uri": "https://api.scryfall.com/cards/87352716-4cf6-4b2f-bb0a-b7aafae64478"
+    },
+    {
+     "object": "related_card",
+     "id": "24370b34-b127-47f3-a298-5ae06e9ccd0a",
+     "component": "combo_piece",
+     "name": "Deploy to the Front",
+     "type_line": "Sorcery",
+     "uri": "https://api.scryfall.com/cards/24370b34-b127-47f3-a298-5ae06e9ccd0a"
+    },
+    {
+     "object": "related_card",
+     "id": "6f266eb4-1de6-41c2-9b8c-eb62e9093980",
+     "component": "combo_piece",
+     "name": "Yes Man, Personal Securitron",
+     "type_line": "Legendary Artifact Creature \u2014 Robot",
+     "uri": "https://api.scryfall.com/cards/6f266eb4-1de6-41c2-9b8c-eb62e9093980"
+    },
+    {
+     "object": "related_card",
+     "id": "14ba3078-c06e-41d1-a574-1a2ff09c63d9",
+     "component": "combo_piece",
+     "name": "Baird, Argivian Recruiter",
+     "type_line": "Legendary Creature \u2014 Human Soldier",
+     "uri": "https://api.scryfall.com/cards/14ba3078-c06e-41d1-a574-1a2ff09c63d9"
+    },
+    {
+     "object": "related_card",
+     "id": "ad2547e0-b3bb-45df-a0ee-1af4bd80c834",
+     "component": "combo_piece",
+     "name": "Heidegger, Shinra Executive",
+     "type_line": "Legendary Creature \u2014 Human Soldier",
+     "uri": "https://api.scryfall.com/cards/ad2547e0-b3bb-45df-a0ee-1af4bd80c834"
+    },
+    {
+     "object": "related_card",
+     "id": "32abf12c-edda-479b-b844-aaa0b3061c0a",
+     "component": "combo_piece",
+     "name": "Entrapment Maneuver",
+     "type_line": "Instant",
+     "uri": "https://api.scryfall.com/cards/32abf12c-edda-479b-b844-aaa0b3061c0a"
+    },
+    {
+     "object": "related_card",
+     "id": "bfa75d51-307f-45da-8fac-81bb32830ee9",
+     "component": "combo_piece",
+     "name": "Captain America, Liberator",
+     "type_line": "Legendary Creature \u2014 Human Soldier Hero",
+     "uri": "https://api.scryfall.com/cards/bfa75d51-307f-45da-8fac-81bb32830ee9"
+    },
+    {
+     "object": "related_card",
+     "id": "5b89d34b-1a67-4f5c-a731-54b56c5233ff",
+     "component": "combo_piece",
+     "name": "Security Detail",
+     "type_line": "Enchantment",
+     "uri": "https://api.scryfall.com/cards/5b89d34b-1a67-4f5c-a731-54b56c5233ff"
+    },
+    {
+     "object": "related_card",
+     "id": "f8ca369b-4e04-4c80-923b-1212183419d8",
+     "component": "combo_piece",
+     "name": "Undercellar Sweep",
+     "type_line": "Enchantment",
+     "uri": "https://api.scryfall.com/cards/f8ca369b-4e04-4c80-923b-1212183419d8"
+    },
+    {
+     "object": "related_card",
+     "id": "5c4d0ad9-4d57-4e5c-b478-059220f5b1dd",
+     "component": "combo_piece",
+     "name": "Martial Coup",
+     "type_line": "Sorcery",
+     "uri": "https://api.scryfall.com/cards/5c4d0ad9-4d57-4e5c-b478-059220f5b1dd"
+    },
+    {
+     "object": "related_card",
+     "id": "8f70b1ee-47b6-4904-850d-8ea8064bd27d",
+     "component": "combo_piece",
+     "name": "Sergeant-at-Arms",
+     "type_line": "Creature \u2014 Human Soldier",
+     "uri": "https://api.scryfall.com/cards/8f70b1ee-47b6-4904-850d-8ea8064bd27d"
+    },
+    {
+     "object": "related_card",
+     "id": "39bf944a-8fad-4107-a9c5-5d98fd1a07df",
+     "component": "combo_piece",
+     "name": "Alistair, the Brigadier",
+     "type_line": "Legendary Creature \u2014 Human Soldier",
+     "uri": "https://api.scryfall.com/cards/39bf944a-8fad-4107-a9c5-5d98fd1a07df"
+    },
+    {
+     "object": "related_card",
+     "id": "ad04603a-1c0d-4c28-8d1e-f039d59e2367",
+     "component": "combo_piece",
+     "name": "Launch the Fleet",
+     "type_line": "Sorcery",
+     "uri": "https://api.scryfall.com/cards/ad04603a-1c0d-4c28-8d1e-f039d59e2367"
+    },
+    {
+     "object": "related_card",
+     "id": "9a8d57fb-abe1-483b-8b94-85d39a1c31e1",
+     "component": "combo_piece",
+     "name": "Benalish Commander",
+     "type_line": "Creature \u2014 Human Soldier",
+     "uri": "https://api.scryfall.com/cards/9a8d57fb-abe1-483b-8b94-85d39a1c31e1"
+    },
+    {
+     "object": "related_card",
+     "id": "1c9251f0-2c5e-4119-bc2a-473088239dca",
+     "component": "combo_piece",
+     "name": "Torsten, Founder of Benalia",
+     "type_line": "Legendary Creature \u2014 Human Soldier",
+     "uri": "https://api.scryfall.com/cards/1c9251f0-2c5e-4119-bc2a-473088239dca"
+    },
+    {
+     "object": "related_card",
+     "id": "fef6faa4-520c-4823-bfdf-715cec7fcd4b",
+     "component": "combo_piece",
+     "name": "Precinct Captain",
+     "type_line": "Creature \u2014 Human Soldier",
+     "uri": "https://api.scryfall.com/cards/fef6faa4-520c-4823-bfdf-715cec7fcd4b"
+    },
+    {
+     "object": "related_card",
+     "id": "fda5e860-2d9c-4c7a-981a-86c58e59cd14",
+     "component": "combo_piece",
+     "name": "SOLDIER Military Program",
+     "type_line": "Enchantment",
+     "uri": "https://api.scryfall.com/cards/fda5e860-2d9c-4c7a-981a-86c58e59cd14"
+    },
+    {
+     "object": "related_card",
+     "id": "9aa1869b-4a5a-4f95-8a45-7a671be1c127",
+     "component": "combo_piece",
+     "name": "Grizzlegom, Hurloon Hero",
+     "type_line": "Legendary Creature \u2014 Minotaur Warrior",
+     "uri": "https://api.scryfall.com/cards/9aa1869b-4a5a-4f95-8a45-7a671be1c127"
+    },
+    {
+     "object": "related_card",
+     "id": "5ccd67d4-1a22-4378-804d-6e2c93dc4938",
+     "component": "combo_piece",
+     "name": "Scout the Wilderness",
+     "type_line": "Sorcery",
+     "uri": "https://api.scryfall.com/cards/5ccd67d4-1a22-4378-804d-6e2c93dc4938"
+    },
+    {
+     "object": "related_card",
+     "id": "612da129-c8dd-4f89-a505-548ad5c2f7e1",
+     "component": "combo_piece",
+     "name": "Murder Investigation",
+     "type_line": "Enchantment \u2014 Aura",
+     "uri": "https://api.scryfall.com/cards/612da129-c8dd-4f89-a505-548ad5c2f7e1"
+    },
+    {
+     "object": "related_card",
+     "id": "8ca58965-1dfa-40ac-b6c8-f957167ff066",
+     "component": "combo_piece",
+     "name": "Hero of Bladehold",
+     "type_line": "Creature \u2014 Human Knight",
+     "uri": "https://api.scryfall.com/cards/8ca58965-1dfa-40ac-b6c8-f957167ff066"
+    },
+    {
+     "object": "related_card",
+     "id": "0c7ed7e0-0e80-44d3-a7af-b4c321239df8",
+     "component": "combo_piece",
+     "name": "Captain's Call",
+     "type_line": "Sorcery",
+     "uri": "https://api.scryfall.com/cards/0c7ed7e0-0e80-44d3-a7af-b4c321239df8"
+    },
+    {
+     "object": "related_card",
+     "id": "ee24f5c0-08c0-4a9e-9ff8-0ec7b504a6c3",
+     "component": "combo_piece",
+     "name": "Basri Ket",
+     "type_line": "Legendary Planeswalker \u2014 Basri",
+     "uri": "https://api.scryfall.com/cards/ee24f5c0-08c0-4a9e-9ff8-0ec7b504a6c3"
+    },
+    {
+     "object": "related_card",
+     "id": "4575fce3-872a-4a97-a291-822988cb2745",
+     "component": "combo_piece",
+     "name": "Keeper of the Accord",
+     "type_line": "Creature \u2014 Human Soldier",
+     "uri": "https://api.scryfall.com/cards/4575fce3-872a-4a97-a291-822988cb2745"
+    },
+    {
+     "object": "related_card",
+     "id": "0e7acfb7-cf8b-41f2-9cb0-49d14899312f",
+     "component": "combo_piece",
+     "name": "Tura Kenner\u00fcd, Skyknight",
+     "type_line": "Legendary Creature \u2014 Human Knight",
+     "uri": "https://api.scryfall.com/cards/0e7acfb7-cf8b-41f2-9cb0-49d14899312f"
+    },
+    {
+     "object": "related_card",
+     "id": "d801439c-b63f-48be-b3d4-08daf2ca400e",
+     "component": "combo_piece",
+     "name": "Prava of the Steel Legion",
+     "type_line": "Legendary Creature \u2014 Cat Soldier",
+     "uri": "https://api.scryfall.com/cards/d801439c-b63f-48be-b3d4-08daf2ca400e"
+    },
+    {
+     "object": "related_card",
+     "id": "403597f8-12c7-40be-bb06-4468f547b80c",
+     "component": "combo_piece",
+     "name": "Evangel of Heliod",
+     "type_line": "Creature \u2014 Human Cleric",
+     "uri": "https://api.scryfall.com/cards/403597f8-12c7-40be-bb06-4468f547b80c"
+    },
+    {
+     "object": "related_card",
+     "id": "5572531d-155e-4833-a42c-565beb018705",
+     "component": "combo_piece",
+     "name": "Company Commander",
+     "type_line": "Creature \u2014 Human Soldier",
+     "uri": "https://api.scryfall.com/cards/5572531d-155e-4833-a42c-565beb018705"
+    },
+    {
+     "object": "related_card",
+     "id": "81d3e5c5-6531-48e7-9dd6-2db519dd61b1",
+     "component": "combo_piece",
+     "name": "Raise the Alarm",
+     "type_line": "Instant",
+     "uri": "https://api.scryfall.com/cards/81d3e5c5-6531-48e7-9dd6-2db519dd61b1"
+    },
+    {
+     "object": "related_card",
+     "id": "82d66aab-d99c-46de-ba72-b6b5fa0847c2",
+     "component": "combo_piece",
+     "name": "Queen Allenal of Ruadach",
+     "type_line": "Legendary Creature \u2014 Elf Noble",
+     "uri": "https://api.scryfall.com/cards/82d66aab-d99c-46de-ba72-b6b5fa0847c2"
+    },
+    {
+     "object": "related_card",
+     "id": "95d3a061-03b4-4004-8a6c-4374513de17a",
+     "component": "combo_piece",
+     "name": "Elspeth Tirel",
+     "type_line": "Legendary Planeswalker \u2014 Elspeth",
+     "uri": "https://api.scryfall.com/cards/95d3a061-03b4-4004-8a6c-4374513de17a"
+    },
+    {
+     "object": "related_card",
+     "id": "515134fa-93eb-4f36-8e88-1f7611855cb5",
+     "component": "combo_piece",
+     "name": "Knight-Captain of Eos",
+     "type_line": "Creature \u2014 Human Knight",
+     "uri": "https://api.scryfall.com/cards/515134fa-93eb-4f36-8e88-1f7611855cb5"
+    },
+    {
+     "object": "related_card",
+     "id": "fc9a1d19-dd3b-4a35-9430-88e2c855489e",
+     "component": "combo_piece",
+     "name": "Keldon Strike Team",
+     "type_line": "Creature \u2014 Human Warrior",
+     "uri": "https://api.scryfall.com/cards/fc9a1d19-dd3b-4a35-9430-88e2c855489e"
+    },
+    {
+     "object": "related_card",
+     "id": "79f88e0f-9639-4ade-9c9f-34cbe335b96c",
+     "component": "combo_piece",
+     "name": "Timely Reinforcements",
+     "type_line": "Sorcery",
+     "uri": "https://api.scryfall.com/cards/79f88e0f-9639-4ade-9c9f-34cbe335b96c"
+    },
+    {
+     "object": "related_card",
+     "id": "45903917-5a7f-4e91-9722-7d5795d47ebe",
+     "component": "combo_piece",
+     "name": "Decree of Justice",
+     "type_line": "Sorcery",
+     "uri": "https://api.scryfall.com/cards/45903917-5a7f-4e91-9722-7d5795d47ebe"
+    },
+    {
+     "object": "related_card",
+     "id": "eff007af-0329-4872-8621-41e90d9f06e6",
+     "component": "combo_piece",
+     "name": "Bant Sojourners",
+     "type_line": "Creature \u2014 Human Soldier",
+     "uri": "https://api.scryfall.com/cards/eff007af-0329-4872-8621-41e90d9f06e6"
+    },
+    {
+     "object": "related_card",
+     "id": "fc25a245-4d47-45fe-82ae-4e0ecd4ed34e",
+     "component": "combo_piece",
+     "name": "Mobilization",
+     "type_line": "Enchantment",
+     "uri": "https://api.scryfall.com/cards/fc25a245-4d47-45fe-82ae-4e0ecd4ed34e"
+    },
+    {
+     "object": "related_card",
+     "id": "e011dd48-9238-4e4b-a915-b7ac5fa9b78f",
+     "component": "combo_piece",
+     "name": "Veteran Soldier",
+     "type_line": "Legendary Enchantment \u2014 Background",
+     "uri": "https://api.scryfall.com/cards/e011dd48-9238-4e4b-a915-b7ac5fa9b78f"
+    },
+    {
+     "object": "related_card",
+     "id": "f704cd76-dca8-4526-b03f-7e3753d8fbb5",
+     "component": "combo_piece",
+     "name": "Even the Odds",
+     "type_line": "Instant",
+     "uri": "https://api.scryfall.com/cards/f704cd76-dca8-4526-b03f-7e3753d8fbb5"
+    },
+    {
+     "object": "related_card",
+     "id": "2c89acf5-20f0-4441-b96f-2c5cacd685fb",
+     "component": "combo_piece",
+     "name": "Okoye, Dora Milaje Leader",
+     "type_line": "Legendary Creature \u2014 Human Warrior Hero",
+     "uri": "https://api.scryfall.com/cards/2c89acf5-20f0-4441-b96f-2c5cacd685fb"
+    },
+    {
+     "object": "related_card",
+     "id": "d1630054-b9f8-474c-8383-3d6058c0e555",
+     "component": "combo_piece",
+     "name": "Charisma Bobblehead",
+     "type_line": "Artifact \u2014 Bobblehead",
+     "uri": "https://api.scryfall.com/cards/d1630054-b9f8-474c-8383-3d6058c0e555"
+    },
+    {
+     "object": "related_card",
+     "id": "8830d786-e2c2-453c-891a-e6dc40335990",
+     "component": "combo_piece",
+     "name": "Protect the Negotiators",
+     "type_line": "Instant",
+     "uri": "https://api.scryfall.com/cards/8830d786-e2c2-453c-891a-e6dc40335990"
+    },
+    {
+     "object": "related_card",
+     "id": "28bebe57-9702-45a9-ab84-013e9726d55f",
+     "component": "combo_piece",
+     "name": "You're Confronted by Robbers",
+     "type_line": "Instant",
+     "uri": "https://api.scryfall.com/cards/28bebe57-9702-45a9-ab84-013e9726d55f"
+    },
+    {
+     "object": "related_card",
+     "id": "765d2bee-f3e0-4ee9-84ac-573f012ed587",
+     "component": "combo_piece",
+     "name": "Lieutenants of the Guard",
+     "type_line": "Creature \u2014 Human Soldier",
+     "uri": "https://api.scryfall.com/cards/765d2bee-f3e0-4ee9-84ac-573f012ed587"
+    },
+    {
+     "object": "related_card",
+     "id": "eb0e51d1-d778-4d3b-bf15-a0cf513b34fd",
+     "component": "combo_piece",
+     "name": "Defiler of Faith",
+     "type_line": "Creature \u2014 Phyrexian Human",
+     "uri": "https://api.scryfall.com/cards/eb0e51d1-d778-4d3b-bf15-a0cf513b34fd"
+    },
+    {
+     "object": "related_card",
+     "id": "77211807-63f5-486d-8677-c146ab9bb783",
+     "component": "combo_piece",
+     "name": "Kjeldoran Outpost",
+     "type_line": "Land",
+     "uri": "https://api.scryfall.com/cards/77211807-63f5-486d-8677-c146ab9bb783"
+    },
+    {
+     "object": "related_card",
+     "id": "9d7693fb-6e61-48ca-be61-edff239e9841",
+     "component": "combo_piece",
+     "name": "Akroan Horse",
+     "type_line": "Artifact Creature \u2014 Horse",
+     "uri": "https://api.scryfall.com/cards/9d7693fb-6e61-48ca-be61-edff239e9841"
+    },
+    {
+     "object": "related_card",
+     "id": "e570f4d4-5235-4ee8-a00f-8c327637c493",
+     "component": "combo_piece",
+     "name": "Skyknight Vanguard",
+     "type_line": "Creature \u2014 Human Knight",
+     "uri": "https://api.scryfall.com/cards/e570f4d4-5235-4ee8-a00f-8c327637c493"
+    },
+    {
+     "object": "related_card",
+     "id": "df8b8262-390a-4d22-adff-178bc8c52ace",
+     "component": "combo_piece",
+     "name": "Elspeth's Talent",
+     "type_line": "Enchantment \u2014 Aura",
+     "uri": "https://api.scryfall.com/cards/df8b8262-390a-4d22-adff-178bc8c52ace"
+    },
+    {
+     "object": "related_card",
+     "id": "c3181709-42d2-4e1a-8de9-4f1d2deac232",
+     "component": "combo_piece",
+     "name": "Stormfront Riders",
+     "type_line": "Creature \u2014 Human Soldier",
+     "uri": "https://api.scryfall.com/cards/c3181709-42d2-4e1a-8de9-4f1d2deac232"
+    },
+    {
+     "object": "related_card",
+     "id": "a5ce501c-ae18-468e-922a-078c4eb130bd",
+     "component": "combo_piece",
+     "name": "Captain of the Watch",
+     "type_line": "Creature \u2014 Human Soldier",
+     "uri": "https://api.scryfall.com/cards/a5ce501c-ae18-468e-922a-078c4eb130bd"
+    },
+    {
+     "object": "related_card",
+     "id": "9f7ec46f-1499-4c75-8568-d9266a3d1e69",
+     "component": "combo_piece",
+     "name": "UNIT Headquarters",
+     "type_line": "Plane \u2014 Earth",
+     "uri": "https://api.scryfall.com/cards/9f7ec46f-1499-4c75-8568-d9266a3d1e69"
+    },
+    {
+     "object": "related_card",
+     "id": "da1fb1a6-7f64-45a6-9fc0-a325b7600afa",
+     "component": "combo_piece",
+     "name": "Lena, Selfless Champion",
+     "type_line": "Legendary Creature \u2014 Human Knight",
+     "uri": "https://api.scryfall.com/cards/da1fb1a6-7f64-45a6-9fc0-a325b7600afa"
+    },
+    {
+     "object": "related_card",
+     "id": "47eba4f9-8276-4367-8ff5-53a066e8c729",
+     "component": "combo_piece",
+     "name": "Wakandan Shield Guard",
+     "type_line": "Creature \u2014 Human Soldier",
+     "uri": "https://api.scryfall.com/cards/47eba4f9-8276-4367-8ff5-53a066e8c729"
+    },
+    {
+     "object": "related_card",
+     "id": "7902956b-8d64-4320-89b0-6f369ce1f410",
+     "component": "combo_piece",
+     "name": "Ancestral Blade",
+     "type_line": "Artifact \u2014 Equipment",
+     "uri": "https://api.scryfall.com/cards/7902956b-8d64-4320-89b0-6f369ce1f410"
+    },
+    {
+     "object": "related_card",
+     "id": "0d37b555-5931-4084-8f83-e9853e14eccf",
+     "component": "combo_piece",
+     "name": "Basri Ket Emblem",
+     "type_line": "Emblem",
+     "uri": "https://api.scryfall.com/cards/0d37b555-5931-4084-8f83-e9853e14eccf"
+    },
+    {
+     "object": "related_card",
+     "id": "b78765aa-f952-47f5-b6fc-8aca93fc4104",
+     "component": "combo_piece",
+     "name": "Ironroot Warlord",
+     "type_line": "Creature \u2014 Treefolk Soldier",
+     "uri": "https://api.scryfall.com/cards/b78765aa-f952-47f5-b6fc-8aca93fc4104"
+    },
+    {
+     "object": "related_card",
+     "id": "9e308f77-206b-4c9d-bfba-f4c476ea574a",
+     "component": "combo_piece",
+     "name": "Black Panther, Vanguard",
+     "type_line": "Legendary Creature \u2014 Human Warrior Hero",
+     "uri": "https://api.scryfall.com/cards/9e308f77-206b-4c9d-bfba-f4c476ea574a"
+    },
+    {
+     "object": "related_card",
+     "id": "eac22a3b-4536-4372-a854-bc7f0919830b",
+     "component": "combo_piece",
+     "name": "Attended Knight",
+     "type_line": "Creature \u2014 Human Knight",
+     "uri": "https://api.scryfall.com/cards/eac22a3b-4536-4372-a854-bc7f0919830b"
+    },
+    {
+     "object": "related_card",
+     "id": "810e2cfc-510c-43de-97be-533e999264f2",
+     "component": "combo_piece",
+     "name": "Alliance of Arms",
+     "type_line": "Sorcery",
+     "uri": "https://api.scryfall.com/cards/810e2cfc-510c-43de-97be-533e999264f2"
+    },
+    {
+     "object": "related_card",
+     "id": "c3d0f02f-dfaf-47b6-8053-514417f4dfe2",
+     "component": "combo_piece",
+     "name": "S.H.I.E.L.D. Deployment Drone",
+     "type_line": "Artifact Creature \u2014 Robot",
+     "uri": "https://api.scryfall.com/cards/c3d0f02f-dfaf-47b6-8053-514417f4dfe2"
+    },
+    {
+     "object": "related_card",
+     "id": "bf13c77b-8b5b-45c3-9a1e-e8fb13640e8d",
+     "component": "combo_piece",
+     "name": "Kate Stewart",
+     "type_line": "Legendary Creature \u2014 Human Scientist",
+     "uri": "https://api.scryfall.com/cards/bf13c77b-8b5b-45c3-9a1e-e8fb13640e8d"
+    },
+    {
+     "object": "related_card",
+     "id": "6a05e8d5-c2ad-489a-888d-22622886b620",
+     "component": "combo_piece",
+     "name": "Heroic Reinforcements",
+     "type_line": "Sorcery",
+     "uri": "https://api.scryfall.com/cards/6a05e8d5-c2ad-489a-888d-22622886b620"
+    },
+    {
+     "object": "related_card",
+     "id": "57746e72-ba9f-4717-a4a2-6c6a039080c3",
+     "component": "combo_piece",
+     "name": "Argivian Cavalier",
+     "type_line": "Creature \u2014 Orc Knight",
+     "uri": "https://api.scryfall.com/cards/57746e72-ba9f-4717-a4a2-6c6a039080c3"
+    },
+    {
+     "object": "related_card",
+     "id": "e8f6d489-44d2-4613-a1bb-bd435577e16a",
+     "component": "combo_piece",
+     "name": "Kimoyo Beads",
+     "type_line": "Artifact",
+     "uri": "https://api.scryfall.com/cards/e8f6d489-44d2-4613-a1bb-bd435577e16a"
+    },
+    {
+     "object": "related_card",
+     "id": "e5cb7668-e07d-4551-9525-68974b33ad87",
+     "component": "combo_piece",
+     "name": "Abdel Adrian, Gorion's Ward",
+     "type_line": "Legendary Creature \u2014 Human Warrior",
+     "uri": "https://api.scryfall.com/cards/e5cb7668-e07d-4551-9525-68974b33ad87"
+    },
+    {
+     "object": "related_card",
+     "id": "a3881ae9-f6c4-4b35-b767-351a8cb4e7c4",
+     "component": "combo_piece",
+     "name": "Midnight Angel Armor",
+     "type_line": "Artifact \u2014 Equipment",
+     "uri": "https://api.scryfall.com/cards/a3881ae9-f6c4-4b35-b767-351a8cb4e7c4"
+    },
+    {
+     "object": "related_card",
+     "id": "258218d2-87a1-4d50-ad87-1b1b086e37be",
+     "component": "combo_piece",
+     "name": "Historian's Boon",
+     "type_line": "Enchantment",
+     "uri": "https://api.scryfall.com/cards/258218d2-87a1-4d50-ad87-1b1b086e37be"
+    },
+    {
+     "object": "related_card",
+     "id": "ae5233b5-08fe-4b63-a0fa-6e5e07df3fa8",
+     "component": "combo_piece",
+     "name": "Secure Detention",
+     "type_line": "Enchantment \u2014 Aura",
+     "uri": "https://api.scryfall.com/cards/ae5233b5-08fe-4b63-a0fa-6e5e07df3fa8"
+    },
+    {
+     "object": "related_card",
+     "id": "56527495-c4c3-424c-92c4-d5d2d431dff1",
+     "component": "combo_piece",
+     "name": "Horn of Valhalla // Ysgard's Call",
+     "type_line": "Artifact \u2014 Equipment // Sorcery \u2014 Adventure",
+     "uri": "https://api.scryfall.com/cards/56527495-c4c3-424c-92c4-d5d2d431dff1"
+    },
+    {
+     "object": "related_card",
+     "id": "79500fc8-de0a-4a7b-a0e4-41e3b21ab576",
+     "component": "combo_piece",
+     "name": "Darien, King of Kjeldor",
+     "type_line": "Legendary Creature \u2014 Human Soldier",
+     "uri": "https://api.scryfall.com/cards/79500fc8-de0a-4a7b-a0e4-41e3b21ab576"
+    },
+    {
+     "object": "related_card",
+     "id": "afbd2822-d161-41df-9f48-abecd5da19c4",
+     "component": "combo_piece",
+     "name": "Recruitment Drive",
+     "type_line": "Sorcery",
+     "uri": "https://api.scryfall.com/cards/afbd2822-d161-41df-9f48-abecd5da19c4"
+    },
+    {
+     "object": "related_card",
+     "id": "d6467d96-e43a-4b1e-b6ce-578d991077b5",
+     "component": "combo_piece",
+     "name": "Secure the Scene",
+     "type_line": "Sorcery",
+     "uri": "https://api.scryfall.com/cards/d6467d96-e43a-4b1e-b6ce-578d991077b5"
+    },
+    {
+     "object": "related_card",
+     "id": "d1b9cb33-5a24-4bfe-9939-2cdf4c8aecfd",
+     "component": "combo_piece",
+     "name": "Royal Talon Fighter Jet",
+     "type_line": "Artifact \u2014 Vehicle",
+     "uri": "https://api.scryfall.com/cards/d1b9cb33-5a24-4bfe-9939-2cdf4c8aecfd"
+    },
+    {
+     "object": "related_card",
+     "id": "fb025c0c-7fdf-4f71-afd5-ef11cd2804eb",
+     "component": "combo_piece",
+     "name": "Recruit the Worthy",
+     "type_line": "Instant",
+     "uri": "https://api.scryfall.com/cards/fb025c0c-7fdf-4f71-afd5-ef11cd2804eb"
+    },
+    {
+     "object": "related_card",
+     "id": "b4f863ad-8876-4aa3-a0f9-c7fad4796b18",
+     "component": "combo_piece",
+     "name": "King Darien XLVIII",
+     "type_line": "Legendary Creature \u2014 Human Soldier",
+     "uri": "https://api.scryfall.com/cards/b4f863ad-8876-4aa3-a0f9-c7fad4796b18"
+    },
+    {
+     "object": "related_card",
+     "id": "940f3989-77cc-49a9-92e0-095a75d80f0f",
+     "component": "combo_piece",
+     "name": "Resolute Reinforcements",
+     "type_line": "Creature \u2014 Human Soldier",
+     "uri": "https://api.scryfall.com/cards/940f3989-77cc-49a9-92e0-095a75d80f0f"
+    },
+    {
+     "object": "related_card",
+     "id": "25cfc62a-2bd0-4292-968e-64c77f427f78",
+     "component": "combo_piece",
+     "name": "Elspeth, Knight-Errant",
+     "type_line": "Legendary Planeswalker \u2014 Elspeth",
+     "uri": "https://api.scryfall.com/cards/25cfc62a-2bd0-4292-968e-64c77f427f78"
+    },
+    {
+     "object": "related_card",
+     "id": "a58c2fc3-c07f-4f06-a9d5-1d0fe3dbde1f",
+     "component": "token",
+     "name": "Soldier",
+     "type_line": "Token Creature \u2014 Soldier",
+     "uri": "https://api.scryfall.com/cards/a58c2fc3-c07f-4f06-a9d5-1d0fe3dbde1f"
+    },
+    {
+     "object": "related_card",
+     "id": "edad3735-0cf3-471d-9731-8118aa4dce68",
+     "component": "combo_piece",
+     "name": "Memorial to Glory",
+     "type_line": "Land",
+     "uri": "https://api.scryfall.com/cards/edad3735-0cf3-471d-9731-8118aa4dce68"
+    },
+    {
+     "object": "related_card",
+     "id": "08da7f82-cbcc-442c-ac3a-cb1435a62679",
+     "component": "combo_piece",
+     "name": "Elspeth, Storm Slayer",
+     "type_line": "Legendary Planeswalker \u2014 Elspeth",
+     "uri": "https://api.scryfall.com/cards/08da7f82-cbcc-442c-ac3a-cb1435a62679"
+    }
+   ],
+   "legalities": {
+    "standard": "not_legal",
+    "future": "not_legal",
+    "historic": "not_legal",
+    "timeless": "not_legal",
+    "gladiator": "not_legal",
+    "pioneer": "not_legal",
+    "modern": "not_legal",
+    "legacy": "not_legal",
+    "pauper": "not_legal",
+    "vintage": "not_legal",
+    "penny": "not_legal",
+    "commander": "not_legal",
+    "oathbreaker": "not_legal",
+    "standardbrawl": "not_legal",
+    "brawl": "not_legal",
+    "competitivebrawl": "not_legal",
+    "alchemy": "not_legal",
+    "paupercommander": "not_legal",
+    "duel": "not_legal",
+    "oldschool": "not_legal",
+    "premodern": "not_legal",
+    "predh": "not_legal",
+    "tlr": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "game_changer": false,
+   "foil": true,
+   "nonfoil": true,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": true,
+   "variation": false,
+   "set_id": "c4c1ce20-ddbc-48e1-83ad-7c3b849ec9ef",
+   "set": "tfrc",
+   "set_name": "Reality Fracture Commander Tokens",
+   "set_type": "token",
+   "set_uri": "https://api.scryfall.com/sets/c4c1ce20-ddbc-48e1-83ad-7c3b849ec9ef",
+   "set_search_uri": "https://api.scryfall.com/cards/search?order=set&q=e%3Atfrc&unique=prints",
+   "scryfall_set_uri": "https://scryfall.com/sets/tfrc?utm_source=api",
+   "rulings_uri": "https://api.scryfall.com/cards/a58c2fc3-c07f-4f06-a9d5-1d0fe3dbde1f/rulings",
+   "prints_search_uri": "https://api.scryfall.com/cards/search?order=released&q=oracleid%3Aeac25f12-6459-438c-a09e-93e23d2cf80d&unique=prints",
+   "collector_number": "3",
+   "digital": false,
+   "rarity": "common",
+   "card_back_id": "0aeebaf5-8c7d-4636-9e82-8c27447861f7",
+   "artist": "Magali Villeneuve",
+   "artist_ids": [
+    "9e6a55ae-be4d-4c23-a2a5-135737ffd879"
+   ],
+   "illustration_id": "b4e06409-cc4b-4e0e-b6c5-0b03c86c5a21",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": false,
+   "story_spotlight": false,
+   "prices": {
+    "usd": null,
+    "usd_foil": null,
+    "usd_etched": null,
+    "eur": null,
+    "eur_foil": null,
+    "tix": null
+   },
+   "related_uris": {
+    "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DSoldier",
+    "tcgplayer_infinite_decks": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Fdecks&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Fdecks%3FproductLineName%3Dmagic%26q%3DSoldier",
+    "edhrec": "https://edhrec.com/route/?cc=Soldier"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Fmagic%2Fproduct%3FproductLineName%3Dmagic%26q%3DSoldier%26view%3Dgrid",
+    "cardmarket": "https://www.cardmarket.com/en/Magic/Products/Search?referrer=scryfall&searchString=Soldier&utm_campaign=card_prices&utm_medium=text&utm_source=scryfall",
+    "cardhoarder": "https://www.cardhoarder.com/cards?affiliate_id=scryfall&data%5Bsearch%5D=Soldier&ref=card-profile&utm_campaign=affiliate&utm_medium=card&utm_source=scryfall"
+   }
+  },
+  {
+   "object": "card",
+   "id": "89e87c22-c966-40bb-9465-311cc1655fe2",
+   "oracle_id": "a5ab7f2d-a434-4342-a178-754bdd0181b6",
+   "multiverse_ids": [],
+   "name": "Soldier",
+   "lang": "en",
+   "released_at": "2023-06-23",
+   "uri": "https://api.scryfall.com/cards/89e87c22-c966-40bb-9465-311cc1655fe2",
+   "scryfall_uri": "https://scryfall.com/card/tltc/5/soldier?utm_source=api",
+   "layout": "token",
+   "highres_image": false,
+   "image_status": "lowres",
+   "image_updated_at": "2026-07-13T04:14:19Z",
+   "image_uris": {
+    "small": "https://cards.scryfall.io/small/front/8/9/89e87c22-c966-40bb-9465-311cc1655fe2.jpg?1783916059",
+    "normal": "https://cards.scryfall.io/normal/front/8/9/89e87c22-c966-40bb-9465-311cc1655fe2.jpg?1783916059",
+    "large": "https://cards.scryfall.io/large/front/8/9/89e87c22-c966-40bb-9465-311cc1655fe2.jpg?1783916059",
+    "png": "https://cards.scryfall.io/png/front/8/9/89e87c22-c966-40bb-9465-311cc1655fe2.png?1783916059",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/8/9/89e87c22-c966-40bb-9465-311cc1655fe2.jpg?1783916059",
+    "border_crop": "https://cards.scryfall.io/border_crop/front/8/9/89e87c22-c966-40bb-9465-311cc1655fe2.jpg?1783916059",
+    "thumb": "https://cards.scryfall.io/thumb/front/8/9/89e87c22-c966-40bb-9465-311cc1655fe2.webp?1783916059",
+    "grid": "https://cards.scryfall.io/grid/front/8/9/89e87c22-c966-40bb-9465-311cc1655fe2.webp?1783916059",
+    "display": "https://cards.scryfall.io/display/front/8/9/89e87c22-c966-40bb-9465-311cc1655fe2.webp?1783916059",
+    "art": "https://cards.scryfall.io/art/front/8/9/89e87c22-c966-40bb-9465-311cc1655fe2.webp?1783916059",
+    "crop": "https://cards.scryfall.io/crop/front/8/9/89e87c22-c966-40bb-9465-311cc1655fe2.webp?1783916059",
+    "jpeg": "https://cards.scryfall.io/normal/front/8/9/89e87c22-c966-40bb-9465-311cc1655fe2.jpg?1783916059"
+   },
+   "mana_cost": "",
+   "cmc": 0.0,
+   "type_line": "Token Creature \u2014 Soldier",
+   "oracle_text": "Lifelink",
+   "power": "1",
+   "toughness": "1",
+   "colors": [
+    "W"
+   ],
+   "color_identity": [
+    "W"
+   ],
+   "keywords": [
+    "Lifelink"
+   ],
+   "all_parts": [
+    {
+     "object": "related_card",
+     "id": "d22d84e0-c13f-4e7a-a19d-040078f0ddde",
+     "component": "combo_piece",
+     "name": "Archangel Elspeth",
+     "type_line": "Legendary Planeswalker \u2014 Elspeth",
+     "uri": "https://api.scryfall.com/cards/d22d84e0-c13f-4e7a-a19d-040078f0ddde"
+    },
+    {
+     "object": "related_card",
+     "id": "8ccfeffc-dc19-404a-81ef-1cd13a1ad50d",
+     "component": "combo_piece",
+     "name": "March of the Multitudes",
+     "type_line": "Instant",
+     "uri": "https://api.scryfall.com/cards/8ccfeffc-dc19-404a-81ef-1cd13a1ad50d"
+    },
+    {
+     "object": "related_card",
+     "id": "42a317e2-e190-4442-aa1b-6f7eca8a3dc8",
+     "component": "combo_piece",
+     "name": "Merry, Warden of Isengard",
+     "type_line": "Legendary Creature \u2014 Halfling Advisor",
+     "uri": "https://api.scryfall.com/cards/42a317e2-e190-4442-aa1b-6f7eca8a3dc8"
+    },
+    {
+     "object": "related_card",
+     "id": "8c31b8e5-2349-4119-9dc2-3e41c5364a78",
+     "component": "combo_piece",
+     "name": "Hunted Witness",
+     "type_line": "Creature \u2014 Human",
+     "uri": "https://api.scryfall.com/cards/8c31b8e5-2349-4119-9dc2-3e41c5364a78"
+    },
+    {
+     "object": "related_card",
+     "id": "5c561d89-b02d-4f1a-b49a-cdf2def3404d",
+     "component": "combo_piece",
+     "name": "Haazda Marshal",
+     "type_line": "Creature \u2014 Human Soldier",
+     "uri": "https://api.scryfall.com/cards/5c561d89-b02d-4f1a-b49a-cdf2def3404d"
+    },
+    {
+     "object": "related_card",
+     "id": "bc4f508b-a48d-4462-9d89-ee2ead3a0847",
+     "component": "combo_piece",
+     "name": "Ledev Champion",
+     "type_line": "Creature \u2014 Elf Knight",
+     "uri": "https://api.scryfall.com/cards/bc4f508b-a48d-4462-9d89-ee2ead3a0847"
+    },
+    {
+     "object": "related_card",
+     "id": "79d61bba-4404-4336-8290-51d1576f728d",
+     "component": "combo_piece",
+     "name": "Trostani Discordant",
+     "type_line": "Legendary Creature \u2014 Dryad",
+     "uri": "https://api.scryfall.com/cards/79d61bba-4404-4336-8290-51d1576f728d"
+    },
+    {
+     "object": "related_card",
+     "id": "89e87c22-c966-40bb-9465-311cc1655fe2",
+     "component": "token",
+     "name": "Soldier",
+     "type_line": "Token Creature \u2014 Soldier",
+     "uri": "https://api.scryfall.com/cards/89e87c22-c966-40bb-9465-311cc1655fe2"
+    },
+    {
+     "object": "related_card",
+     "id": "07c42262-6291-43df-ba34-83e462ab56b6",
+     "component": "combo_piece",
+     "name": "Emmara, Soul of the Accord",
+     "type_line": "Legendary Creature \u2014 Elf Cleric",
+     "uri": "https://api.scryfall.com/cards/07c42262-6291-43df-ba34-83e462ab56b6"
+    },
+    {
+     "object": "related_card",
+     "id": "2ccfa5c1-69f9-4351-aba3-883fe92c9b98",
+     "component": "combo_piece",
+     "name": "Sworn Companions",
+     "type_line": "Sorcery",
+     "uri": "https://api.scryfall.com/cards/2ccfa5c1-69f9-4351-aba3-883fe92c9b98"
+    },
+    {
+     "object": "related_card",
+     "id": "08033756-5fee-49c1-a968-9ed3e70cd571",
+     "component": "combo_piece",
+     "name": "Dawn of Hope",
+     "type_line": "Enchantment",
+     "uri": "https://api.scryfall.com/cards/08033756-5fee-49c1-a968-9ed3e70cd571"
+    }
+   ],
+   "legalities": {
+    "standard": "not_legal",
+    "future": "not_legal",
+    "historic": "not_legal",
+    "timeless": "not_legal",
+    "gladiator": "not_legal",
+    "pioneer": "not_legal",
+    "modern": "not_legal",
+    "legacy": "not_legal",
+    "pauper": "not_legal",
+    "vintage": "not_legal",
+    "penny": "not_legal",
+    "commander": "not_legal",
+    "oathbreaker": "not_legal",
+    "standardbrawl": "not_legal",
+    "brawl": "not_legal",
+    "competitivebrawl": "not_legal",
+    "alchemy": "not_legal",
+    "paupercommander": "not_legal",
+    "duel": "not_legal",
+    "oldschool": "not_legal",
+    "premodern": "not_legal",
+    "predh": "not_legal",
+    "tlr": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "game_changer": false,
+   "foil": false,
+   "nonfoil": true,
+   "finishes": [
+    "nonfoil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": true,
+   "variation": false,
+   "set_id": "e88d1f88-385e-4cdc-afbb-c23f3d48f61a",
+   "set": "tltc",
+   "set_name": "Tales of Middle-earth Commander Tokens",
+   "set_type": "token",
+   "set_uri": "https://api.scryfall.com/sets/e88d1f88-385e-4cdc-afbb-c23f3d48f61a",
+   "set_search_uri": "https://api.scryfall.com/cards/search?order=set&q=e%3Atltc&unique=prints",
+   "scryfall_set_uri": "https://scryfall.com/sets/tltc?utm_source=api",
+   "rulings_uri": "https://api.scryfall.com/cards/89e87c22-c966-40bb-9465-311cc1655fe2/rulings",
+   "prints_search_uri": "https://api.scryfall.com/cards/search?order=released&q=oracleid%3Aa5ab7f2d-a434-4342-a178-754bdd0181b6&unique=prints",
+   "collector_number": "5",
+   "digital": false,
+   "rarity": "common",
+   "card_back_id": "0aeebaf5-8c7d-4636-9e82-8c27447861f7",
+   "artist": "Lixin Yin",
+   "artist_ids": [
+    "25645c87-71be-400b-8522-618a52c37454"
+   ],
+   "illustration_id": "204a7d90-f85c-465d-8780-59721b5fc0e2",
+   "border_color": "black",
+   "frame": "2015",
+   "security_stamp": "triangle",
+   "full_art": false,
+   "textless": false,
+   "booster": false,
+   "story_spotlight": false,
+   "promo_types": [
+    "universesbeyond"
+   ],
+   "prices": {
+    "usd": null,
+    "usd_foil": null,
+    "usd_etched": null,
+    "eur": null,
+    "eur_foil": null,
+    "tix": null
+   },
+   "related_uris": {
+    "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DSoldier",
+    "tcgplayer_infinite_decks": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Fdecks&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Fdecks%3FproductLineName%3Dmagic%26q%3DSoldier",
+    "edhrec": "https://edhrec.com/route/?cc=Soldier"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Fmagic%2Fproduct%3FproductLineName%3Dmagic%26q%3DSoldier%26view%3Dgrid",
+    "cardmarket": "https://www.cardmarket.com/en/Magic/Products/Search?referrer=scryfall&searchString=Soldier&utm_campaign=card_prices&utm_medium=text&utm_source=scryfall",
+    "cardhoarder": "https://www.cardhoarder.com/cards?affiliate_id=scryfall&data%5Bsearch%5D=Soldier&ref=card-profile&utm_campaign=affiliate&utm_medium=card&utm_source=scryfall"
+   }
+  },
+  {
+   "object": "card",
+   "id": "3d5c2f87-f0c9-4188-9b20-1c2a1d3c4f45",
+   "oracle_id": "0911902a-82f0-4887-994a-5158f5467a26",
+   "multiverse_ids": [],
+   "tcgplayer_id": 121936,
+   "cardmarket_id": 291957,
+   "name": "Soldier",
+   "lang": "en",
+   "released_at": "2016-08-26",
+   "uri": "https://api.scryfall.com/cards/3d5c2f87-f0c9-4188-9b20-1c2a1d3c4f45",
+   "scryfall_uri": "https://scryfall.com/card/tcn2/3/soldier?utm_source=api",
+   "layout": "token",
+   "highres_image": true,
+   "image_status": "highres_scan",
+   "image_updated_at": "2026-07-13T10:07:56Z",
+   "image_uris": {
+    "small": "https://cards.scryfall.io/small/front/3/d/3d5c2f87-f0c9-4188-9b20-1c2a1d3c4f45.jpg?1783937276",
+    "normal": "https://cards.scryfall.io/normal/front/3/d/3d5c2f87-f0c9-4188-9b20-1c2a1d3c4f45.jpg?1783937276",
+    "large": "https://cards.scryfall.io/large/front/3/d/3d5c2f87-f0c9-4188-9b20-1c2a1d3c4f45.jpg?1783937276",
+    "png": "https://cards.scryfall.io/png/front/3/d/3d5c2f87-f0c9-4188-9b20-1c2a1d3c4f45.png?1783937276",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/3/d/3d5c2f87-f0c9-4188-9b20-1c2a1d3c4f45.jpg?1783937276",
+    "border_crop": "https://cards.scryfall.io/border_crop/front/3/d/3d5c2f87-f0c9-4188-9b20-1c2a1d3c4f45.jpg?1783937276",
+    "thumb": "https://cards.scryfall.io/thumb/front/3/d/3d5c2f87-f0c9-4188-9b20-1c2a1d3c4f45.webp?1783937276",
+    "grid": "https://cards.scryfall.io/grid/front/3/d/3d5c2f87-f0c9-4188-9b20-1c2a1d3c4f45.webp?1783937276",
+    "display": "https://cards.scryfall.io/display/front/3/d/3d5c2f87-f0c9-4188-9b20-1c2a1d3c4f45.webp?1783937276",
+    "art": "https://cards.scryfall.io/art/front/3/d/3d5c2f87-f0c9-4188-9b20-1c2a1d3c4f45.webp?1783937276",
+    "crop": "https://cards.scryfall.io/crop/front/3/d/3d5c2f87-f0c9-4188-9b20-1c2a1d3c4f45.webp?1783937276",
+    "jpeg": "https://cards.scryfall.io/normal/front/3/d/3d5c2f87-f0c9-4188-9b20-1c2a1d3c4f45.jpg?1783937276"
+   },
+   "mana_cost": "",
+   "cmc": 0.0,
+   "type_line": "Token Creature \u2014 Soldier",
+   "oracle_text": "Defender",
+   "power": "1",
+   "toughness": "2",
+   "colors": [
+    "W"
+   ],
+   "color_identity": [
+    "W"
+   ],
+   "keywords": [
+    "Defender"
+   ],
+   "all_parts": [
+    {
+     "object": "related_card",
+     "id": "3d5c2f87-f0c9-4188-9b20-1c2a1d3c4f45",
+     "component": "token",
+     "name": "Soldier",
+     "type_line": "Token Creature \u2014 Soldier",
+     "uri": "https://api.scryfall.com/cards/3d5c2f87-f0c9-4188-9b20-1c2a1d3c4f45"
+    },
+    {
+     "object": "related_card",
+     "id": "00717f7c-0778-4a02-b6c0-b3c3f07e75a9",
+     "component": "combo_piece",
+     "name": "Hold the Perimeter",
+     "type_line": "Conspiracy",
+     "uri": "https://api.scryfall.com/cards/00717f7c-0778-4a02-b6c0-b3c3f07e75a9"
+    }
+   ],
+   "legalities": {
+    "standard": "not_legal",
+    "future": "not_legal",
+    "historic": "not_legal",
+    "timeless": "not_legal",
+    "gladiator": "not_legal",
+    "pioneer": "not_legal",
+    "modern": "not_legal",
+    "legacy": "not_legal",
+    "pauper": "not_legal",
+    "vintage": "not_legal",
+    "penny": "not_legal",
+    "commander": "not_legal",
+    "oathbreaker": "not_legal",
+    "standardbrawl": "not_legal",
+    "brawl": "not_legal",
+    "competitivebrawl": "not_legal",
+    "alchemy": "not_legal",
+    "paupercommander": "not_legal",
+    "duel": "not_legal",
+    "oldschool": "not_legal",
+    "premodern": "not_legal",
+    "predh": "not_legal",
+    "tlr": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "game_changer": false,
+   "foil": false,
+   "nonfoil": true,
+   "finishes": [
+    "nonfoil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set_id": "05253e32-2e5b-41e3-8be4-c55cd31fe5fd",
+   "set": "tcn2",
+   "set_name": "Conspiracy: Take the Crown Tokens",
+   "set_type": "token",
+   "set_uri": "https://api.scryfall.com/sets/05253e32-2e5b-41e3-8be4-c55cd31fe5fd",
+   "set_search_uri": "https://api.scryfall.com/cards/search?order=set&q=e%3Atcn2&unique=prints",
+   "scryfall_set_uri": "https://scryfall.com/sets/tcn2?utm_source=api",
+   "rulings_uri": "https://api.scryfall.com/cards/3d5c2f87-f0c9-4188-9b20-1c2a1d3c4f45/rulings",
+   "prints_search_uri": "https://api.scryfall.com/cards/search?order=released&q=oracleid%3A0911902a-82f0-4887-994a-5158f5467a26&unique=prints",
+   "collector_number": "3",
+   "digital": false,
+   "rarity": "common",
+   "card_back_id": "0aeebaf5-8c7d-4636-9e82-8c27447861f7",
+   "artist": "Jason A. Engle",
+   "artist_ids": [
+    "02e2b5de-4341-464c-8fdb-a1adbf873bc0"
+   ],
+   "illustration_id": "0b7e297c-67e6-464c-b44b-8a66b90c52da",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true,
+   "story_spotlight": false,
+   "promo_types": [
+    "setpromo"
+   ],
+   "prices": {
+    "usd": "0.15",
+    "usd_foil": null,
+    "usd_etched": null,
+    "eur": "0.10",
+    "eur_foil": null,
+    "tix": null
+   },
+   "related_uris": {
+    "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DSoldier",
+    "tcgplayer_infinite_decks": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Fdecks&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Fdecks%3FproductLineName%3Dmagic%26q%3DSoldier",
+    "edhrec": "https://edhrec.com/route/?cc=Soldier"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F121936%3Fpage%3D1",
+    "cardmarket": "https://www.cardmarket.com/en/Magic/Products?idProduct=291957&referrer=scryfall&utm_campaign=card_prices&utm_medium=text&utm_source=scryfall",
+    "cardhoarder": "https://www.cardhoarder.com/cards?affiliate_id=scryfall&data%5Bsearch%5D=Soldier&ref=card-profile&utm_campaign=affiliate&utm_medium=card&utm_source=scryfall"
+   }
+  },
+  {
+   "object": "card",
+   "id": "7ddd5153-2d16-4a4e-b9bc-f20313d322da",
+   "oracle_id": "c807a96d-edb0-4072-9635-28c918ae5c45",
+   "multiverse_ids": [],
+   "name": "Soldier",
+   "lang": "en",
+   "released_at": "2025-04-11",
+   "uri": "https://api.scryfall.com/cards/7ddd5153-2d16-4a4e-b9bc-f20313d322da",
+   "scryfall_uri": "https://scryfall.com/card/ttdm/5/soldier?utm_source=api",
+   "layout": "token",
+   "highres_image": false,
+   "image_status": "lowres",
+   "image_updated_at": "2026-07-13T01:39:48Z",
+   "image_uris": {
+    "small": "https://cards.scryfall.io/small/front/7/d/7ddd5153-2d16-4a4e-b9bc-f20313d322da.jpg?1783906788",
+    "normal": "https://cards.scryfall.io/normal/front/7/d/7ddd5153-2d16-4a4e-b9bc-f20313d322da.jpg?1783906788",
+    "large": "https://cards.scryfall.io/large/front/7/d/7ddd5153-2d16-4a4e-b9bc-f20313d322da.jpg?1783906788",
+    "png": "https://cards.scryfall.io/png/front/7/d/7ddd5153-2d16-4a4e-b9bc-f20313d322da.png?1783906788",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/7/d/7ddd5153-2d16-4a4e-b9bc-f20313d322da.jpg?1783906788",
+    "border_crop": "https://cards.scryfall.io/border_crop/front/7/d/7ddd5153-2d16-4a4e-b9bc-f20313d322da.jpg?1783906788",
+    "thumb": "https://cards.scryfall.io/thumb/front/7/d/7ddd5153-2d16-4a4e-b9bc-f20313d322da.webp?1783906788",
+    "grid": "https://cards.scryfall.io/grid/front/7/d/7ddd5153-2d16-4a4e-b9bc-f20313d322da.webp?1783906788",
+    "display": "https://cards.scryfall.io/display/front/7/d/7ddd5153-2d16-4a4e-b9bc-f20313d322da.webp?1783906788",
+    "art": "https://cards.scryfall.io/art/front/7/d/7ddd5153-2d16-4a4e-b9bc-f20313d322da.webp?1783906788",
+    "crop": "https://cards.scryfall.io/crop/front/7/d/7ddd5153-2d16-4a4e-b9bc-f20313d322da.webp?1783906788",
+    "jpeg": "https://cards.scryfall.io/normal/front/7/d/7ddd5153-2d16-4a4e-b9bc-f20313d322da.jpg?1783906788"
+   },
+   "mana_cost": "",
+   "cmc": 0.0,
+   "type_line": "Token Creature \u2014 Soldier",
+   "oracle_text": "",
+   "power": "2",
+   "toughness": "2",
+   "colors": [
+    "W"
+   ],
+   "color_identity": [
+    "W"
+   ],
+   "keywords": [],
+   "all_parts": [
+    {
+     "object": "related_card",
+     "id": "48b73810-3abd-4469-a6f0-993b6fedc315",
+     "component": "combo_piece",
+     "name": "Riling Dawnbreaker // Signaling Roar",
+     "type_line": "Creature \u2014 Dragon // Sorcery \u2014 Omen",
+     "uri": "https://api.scryfall.com/cards/48b73810-3abd-4469-a6f0-993b6fedc315"
+    },
+    {
+     "object": "related_card",
+     "id": "f717301c-1ae8-44b4-b6e5-d3bdf052f5da",
+     "component": "combo_piece",
+     "name": "Teeming Dragonstorm",
+     "type_line": "Enchantment",
+     "uri": "https://api.scryfall.com/cards/f717301c-1ae8-44b4-b6e5-d3bdf052f5da"
+    },
+    {
+     "object": "related_card",
+     "id": "7ddd5153-2d16-4a4e-b9bc-f20313d322da",
+     "component": "token",
+     "name": "Soldier",
+     "type_line": "Token Creature \u2014 Soldier",
+     "uri": "https://api.scryfall.com/cards/7ddd5153-2d16-4a4e-b9bc-f20313d322da"
+    }
+   ],
+   "legalities": {
+    "standard": "not_legal",
+    "future": "not_legal",
+    "historic": "not_legal",
+    "timeless": "not_legal",
+    "gladiator": "not_legal",
+    "pioneer": "not_legal",
+    "modern": "not_legal",
+    "legacy": "not_legal",
+    "pauper": "not_legal",
+    "vintage": "not_legal",
+    "penny": "not_legal",
+    "commander": "not_legal",
+    "oathbreaker": "not_legal",
+    "standardbrawl": "not_legal",
+    "brawl": "not_legal",
+    "competitivebrawl": "not_legal",
+    "alchemy": "not_legal",
+    "paupercommander": "not_legal",
+    "duel": "not_legal",
+    "oldschool": "not_legal",
+    "premodern": "not_legal",
+    "predh": "not_legal",
+    "tlr": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "game_changer": false,
+   "foil": true,
+   "nonfoil": true,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set_id": "0c9ae251-ec77-4906-b505-02820b7ccedb",
+   "set": "ttdm",
+   "set_name": "Tarkir: Dragonstorm Tokens",
+   "set_type": "token",
+   "set_uri": "https://api.scryfall.com/sets/0c9ae251-ec77-4906-b505-02820b7ccedb",
+   "set_search_uri": "https://api.scryfall.com/cards/search?order=set&q=e%3Attdm&unique=prints",
+   "scryfall_set_uri": "https://scryfall.com/sets/ttdm?utm_source=api",
+   "rulings_uri": "https://api.scryfall.com/cards/7ddd5153-2d16-4a4e-b9bc-f20313d322da/rulings",
+   "prints_search_uri": "https://api.scryfall.com/cards/search?order=released&q=oracleid%3Ac807a96d-edb0-4072-9635-28c918ae5c45&unique=prints",
+   "collector_number": "5",
+   "digital": false,
+   "rarity": "common",
+   "card_back_id": "0aeebaf5-8c7d-4636-9e82-8c27447861f7",
+   "artist": "Nathaniel Himawan",
+   "artist_ids": [
+    "ae1e4729-d4ec-4d0f-8c71-883fc7358005"
+   ],
+   "illustration_id": "186b87dd-bd15-4652-8fc8-512108e89a2b",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": false,
+   "story_spotlight": false,
+   "prices": {
+    "usd": null,
+    "usd_foil": null,
+    "usd_etched": null,
+    "eur": null,
+    "eur_foil": null,
+    "tix": null
+   },
+   "related_uris": {
+    "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DSoldier",
+    "tcgplayer_infinite_decks": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Fdecks&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Fdecks%3FproductLineName%3Dmagic%26q%3DSoldier",
+    "edhrec": "https://edhrec.com/route/?cc=Soldier"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Fmagic%2Fproduct%3FproductLineName%3Dmagic%26q%3DSoldier%26view%3Dgrid",
+    "cardmarket": "https://www.cardmarket.com/en/Magic/Products/Search?referrer=scryfall&searchString=Soldier&utm_campaign=card_prices&utm_medium=text&utm_source=scryfall",
+    "cardhoarder": "https://www.cardhoarder.com/cards?affiliate_id=scryfall&data%5Bsearch%5D=Soldier&ref=card-profile&utm_campaign=affiliate&utm_medium=card&utm_source=scryfall"
+   }
+  },
+  {
+   "object": "card",
+   "id": "f1684175-6e03-4934-92e3-e2a32725f7f9",
+   "oracle_id": "01e023e5-38bc-4203-aecb-6b2de54b03ea",
+   "multiverse_ids": [],
+   "name": "Soldier",
+   "lang": "en",
+   "released_at": "2023-02-03",
+   "uri": "https://api.scryfall.com/cards/f1684175-6e03-4934-92e3-e2a32725f7f9",
+   "scryfall_uri": "https://scryfall.com/card/tonc/8/soldier?utm_source=api",
+   "layout": "token",
+   "highres_image": true,
+   "image_status": "highres_scan",
+   "image_updated_at": "2026-07-13T04:49:36Z",
+   "image_uris": {
+    "small": "https://cards.scryfall.io/small/front/f/1/f1684175-6e03-4934-92e3-e2a32725f7f9.jpg?1783918176",
+    "normal": "https://cards.scryfall.io/normal/front/f/1/f1684175-6e03-4934-92e3-e2a32725f7f9.jpg?1783918176",
+    "large": "https://cards.scryfall.io/large/front/f/1/f1684175-6e03-4934-92e3-e2a32725f7f9.jpg?1783918176",
+    "png": "https://cards.scryfall.io/png/front/f/1/f1684175-6e03-4934-92e3-e2a32725f7f9.png?1783918176",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/f/1/f1684175-6e03-4934-92e3-e2a32725f7f9.jpg?1783918176",
+    "border_crop": "https://cards.scryfall.io/border_crop/front/f/1/f1684175-6e03-4934-92e3-e2a32725f7f9.jpg?1783918176",
+    "thumb": "https://cards.scryfall.io/thumb/front/f/1/f1684175-6e03-4934-92e3-e2a32725f7f9.webp?1783918176",
+    "grid": "https://cards.scryfall.io/grid/front/f/1/f1684175-6e03-4934-92e3-e2a32725f7f9.webp?1783918176",
+    "display": "https://cards.scryfall.io/display/front/f/1/f1684175-6e03-4934-92e3-e2a32725f7f9.webp?1783918176",
+    "art": "https://cards.scryfall.io/art/front/f/1/f1684175-6e03-4934-92e3-e2a32725f7f9.webp?1783918176",
+    "crop": "https://cards.scryfall.io/crop/front/f/1/f1684175-6e03-4934-92e3-e2a32725f7f9.webp?1783918176",
+    "jpeg": "https://cards.scryfall.io/normal/front/f/1/f1684175-6e03-4934-92e3-e2a32725f7f9.jpg?1783918176"
+   },
+   "mana_cost": "",
+   "cmc": 0.0,
+   "type_line": "Token Creature \u2014 Soldier",
+   "oracle_text": "Vigilance",
+   "power": "2",
+   "toughness": "2",
+   "colors": [
+    "W"
+   ],
+   "color_identity": [
+    "W"
+   ],
+   "keywords": [
+    "Vigilance"
+   ],
+   "all_parts": [
+    {
+     "object": "related_card",
+     "id": "f1684175-6e03-4934-92e3-e2a32725f7f9",
+     "component": "token",
+     "name": "Soldier",
+     "type_line": "Token Creature \u2014 Soldier",
+     "uri": "https://api.scryfall.com/cards/f1684175-6e03-4934-92e3-e2a32725f7f9"
+    },
+    {
+     "object": "related_card",
+     "id": "9b6b5cb7-26aa-43d6-ae97-24e5efd3c636",
+     "component": "combo_piece",
+     "name": "Finale of Glory",
+     "type_line": "Sorcery",
+     "uri": "https://api.scryfall.com/cards/9b6b5cb7-26aa-43d6-ae97-24e5efd3c636"
+    }
+   ],
+   "legalities": {
+    "standard": "not_legal",
+    "future": "not_legal",
+    "historic": "not_legal",
+    "timeless": "not_legal",
+    "gladiator": "not_legal",
+    "pioneer": "not_legal",
+    "modern": "not_legal",
+    "legacy": "not_legal",
+    "pauper": "not_legal",
+    "vintage": "not_legal",
+    "penny": "not_legal",
+    "commander": "not_legal",
+    "oathbreaker": "not_legal",
+    "standardbrawl": "not_legal",
+    "brawl": "not_legal",
+    "competitivebrawl": "not_legal",
+    "alchemy": "not_legal",
+    "paupercommander": "not_legal",
+    "duel": "not_legal",
+    "oldschool": "not_legal",
+    "premodern": "not_legal",
+    "predh": "not_legal",
+    "tlr": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "game_changer": false,
+   "foil": false,
+   "nonfoil": true,
+   "finishes": [
+    "nonfoil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": true,
+   "variation": false,
+   "set_id": "04ed1b78-cc80-4888-9536-c69facdc19e3",
+   "set": "tonc",
+   "set_name": "Phyrexia: All Will Be One Commander Tokens",
+   "set_type": "token",
+   "set_uri": "https://api.scryfall.com/sets/04ed1b78-cc80-4888-9536-c69facdc19e3",
+   "set_search_uri": "https://api.scryfall.com/cards/search?order=set&q=e%3Atonc&unique=prints",
+   "scryfall_set_uri": "https://scryfall.com/sets/tonc?utm_source=api",
+   "rulings_uri": "https://api.scryfall.com/cards/f1684175-6e03-4934-92e3-e2a32725f7f9/rulings",
+   "prints_search_uri": "https://api.scryfall.com/cards/search?order=released&q=oracleid%3A01e023e5-38bc-4203-aecb-6b2de54b03ea&unique=prints",
+   "collector_number": "8",
+   "digital": false,
+   "rarity": "common",
+   "card_back_id": "0aeebaf5-8c7d-4636-9e82-8c27447861f7",
+   "artist": "Johan Grenier",
+   "artist_ids": [
+    "465e38b8-7eed-4d22-a6d2-d3603ee0c00b"
+   ],
+   "illustration_id": "f6e8bc44-4f12-40bb-8692-7b91583c9e70",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": false,
+   "story_spotlight": false,
+   "prices": {
+    "usd": null,
+    "usd_foil": null,
+    "usd_etched": null,
+    "eur": null,
+    "eur_foil": null,
+    "tix": null
+   },
+   "related_uris": {
+    "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DSoldier",
+    "tcgplayer_infinite_decks": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Fdecks&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Fdecks%3FproductLineName%3Dmagic%26q%3DSoldier",
+    "edhrec": "https://edhrec.com/route/?cc=Soldier"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Fmagic%2Fproduct%3FproductLineName%3Dmagic%26q%3DSoldier%26view%3Dgrid",
+    "cardmarket": "https://www.cardmarket.com/en/Magic/Products/Search?referrer=scryfall&searchString=Soldier&utm_campaign=card_prices&utm_medium=text&utm_source=scryfall",
+    "cardhoarder": "https://www.cardhoarder.com/cards?affiliate_id=scryfall&data%5Bsearch%5D=Soldier&ref=card-profile&utm_campaign=affiliate&utm_medium=card&utm_source=scryfall"
+   }
+  },
+  {
+   "object": "card",
+   "id": "6d49a56f-2a5e-4d42-b75c-f3f3735829d3",
+   "oracle_id": "04ba3865-3e4b-4583-b49b-f5433926c29a",
+   "multiverse_ids": [],
+   "tcgplayer_id": 129142,
+   "cardmarket_id": 296207,
+   "name": "Soldier",
+   "lang": "en",
+   "released_at": "2017-03-17",
+   "uri": "https://api.scryfall.com/cards/6d49a56f-2a5e-4d42-b75c-f3f3735829d3",
+   "scryfall_uri": "https://scryfall.com/card/tmm3/19/soldier?utm_source=api",
+   "layout": "token",
+   "highres_image": true,
+   "image_status": "highres_scan",
+   "image_updated_at": "2026-07-13T09:56:19Z",
+   "image_uris": {
+    "small": "https://cards.scryfall.io/small/front/6/d/6d49a56f-2a5e-4d42-b75c-f3f3735829d3.jpg?1783936579",
+    "normal": "https://cards.scryfall.io/normal/front/6/d/6d49a56f-2a5e-4d42-b75c-f3f3735829d3.jpg?1783936579",
+    "large": "https://cards.scryfall.io/large/front/6/d/6d49a56f-2a5e-4d42-b75c-f3f3735829d3.jpg?1783936579",
+    "png": "https://cards.scryfall.io/png/front/6/d/6d49a56f-2a5e-4d42-b75c-f3f3735829d3.png?1783936579",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/6/d/6d49a56f-2a5e-4d42-b75c-f3f3735829d3.jpg?1783936579",
+    "border_crop": "https://cards.scryfall.io/border_crop/front/6/d/6d49a56f-2a5e-4d42-b75c-f3f3735829d3.jpg?1783936579",
+    "thumb": "https://cards.scryfall.io/thumb/front/6/d/6d49a56f-2a5e-4d42-b75c-f3f3735829d3.webp?1783936579",
+    "grid": "https://cards.scryfall.io/grid/front/6/d/6d49a56f-2a5e-4d42-b75c-f3f3735829d3.webp?1783936579",
+    "display": "https://cards.scryfall.io/display/front/6/d/6d49a56f-2a5e-4d42-b75c-f3f3735829d3.webp?1783936579",
+    "art": "https://cards.scryfall.io/art/front/6/d/6d49a56f-2a5e-4d42-b75c-f3f3735829d3.webp?1783936579",
+    "crop": "https://cards.scryfall.io/crop/front/6/d/6d49a56f-2a5e-4d42-b75c-f3f3735829d3.webp?1783936579",
+    "jpeg": "https://cards.scryfall.io/normal/front/6/d/6d49a56f-2a5e-4d42-b75c-f3f3735829d3.jpg?1783936579"
+   },
+   "mana_cost": "",
+   "cmc": 0.0,
+   "type_line": "Token Creature \u2014 Soldier",
+   "oracle_text": "",
+   "power": "1",
+   "toughness": "1",
+   "colors": [
+    "R",
+    "W"
+   ],
+   "color_identity": [
+    "R",
+    "W"
+   ],
+   "keywords": [],
+   "legalities": {
+    "standard": "not_legal",
+    "future": "not_legal",
+    "historic": "not_legal",
+    "timeless": "not_legal",
+    "gladiator": "not_legal",
+    "pioneer": "not_legal",
+    "modern": "not_legal",
+    "legacy": "not_legal",
+    "pauper": "not_legal",
+    "vintage": "not_legal",
+    "penny": "not_legal",
+    "commander": "not_legal",
+    "oathbreaker": "not_legal",
+    "standardbrawl": "not_legal",
+    "brawl": "not_legal",
+    "competitivebrawl": "not_legal",
+    "alchemy": "not_legal",
+    "paupercommander": "not_legal",
+    "duel": "not_legal",
+    "oldschool": "not_legal",
+    "premodern": "not_legal",
+    "predh": "not_legal",
+    "tlr": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "game_changer": false,
+   "foil": false,
+   "nonfoil": true,
+   "finishes": [
+    "nonfoil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": true,
+   "variation": false,
+   "set_id": "6ea10568-e3e6-4a54-9ba5-cabfc2715eeb",
+   "set": "tmm3",
+   "set_name": "Modern Masters 2017 Tokens",
+   "set_type": "token",
+   "set_uri": "https://api.scryfall.com/sets/6ea10568-e3e6-4a54-9ba5-cabfc2715eeb",
+   "set_search_uri": "https://api.scryfall.com/cards/search?order=set&q=e%3Atmm3&unique=prints",
+   "scryfall_set_uri": "https://scryfall.com/sets/tmm3?utm_source=api",
+   "rulings_uri": "https://api.scryfall.com/cards/6d49a56f-2a5e-4d42-b75c-f3f3735829d3/rulings",
+   "prints_search_uri": "https://api.scryfall.com/cards/search?order=released&q=oracleid%3A04ba3865-3e4b-4583-b49b-f5433926c29a&unique=prints",
+   "collector_number": "19",
+   "digital": false,
+   "rarity": "common",
+   "card_back_id": "0aeebaf5-8c7d-4636-9e82-8c27447861f7",
+   "artist": "David Palumbo",
+   "artist_ids": [
+    "04ce1c75-e30c-4b7a-8cb0-b53e4ecc2f39"
+   ],
+   "illustration_id": "437e7a42-4c1c-4777-bf91-a2b376df38a4",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true,
+   "story_spotlight": false,
+   "promo_types": [
+    "setpromo"
+   ],
+   "prices": {
+    "usd": "0.17",
+    "usd_foil": null,
+    "usd_etched": null,
+    "eur": "0.30",
+    "eur_foil": null,
+    "tix": null
+   },
+   "related_uris": {
+    "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DSoldier",
+    "tcgplayer_infinite_decks": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Fdecks&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Fdecks%3FproductLineName%3Dmagic%26q%3DSoldier",
+    "edhrec": "https://edhrec.com/route/?cc=Soldier"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F129142%3Fpage%3D1",
+    "cardmarket": "https://www.cardmarket.com/en/Magic/Products?idProduct=296207&referrer=scryfall&utm_campaign=card_prices&utm_medium=text&utm_source=scryfall",
+    "cardhoarder": "https://www.cardhoarder.com/cards?affiliate_id=scryfall&data%5Bsearch%5D=Soldier&ref=card-profile&utm_campaign=affiliate&utm_medium=card&utm_source=scryfall"
+   }
+  },
+  {
+   "object": "card",
+   "id": "bafa4e17-9da6-4abc-98f3-146cfa55fcf2",
+   "oracle_id": "4f9f5491-26d3-4223-b7f7-3e38048e4f09",
+   "multiverse_ids": [],
+   "tcgplayer_id": 531340,
+   "cardmarket_id": 750185,
+   "name": "Soldier",
+   "lang": "en",
+   "released_at": "2024-01-12",
+   "uri": "https://api.scryfall.com/cards/bafa4e17-9da6-4abc-98f3-146cfa55fcf2",
+   "scryfall_uri": "https://scryfall.com/card/trvr/16/soldier?utm_source=api",
+   "layout": "token",
+   "highres_image": true,
+   "image_status": "highres_scan",
+   "image_updated_at": "2026-07-13T03:25:52Z",
+   "image_uris": {
+    "small": "https://cards.scryfall.io/small/front/b/a/bafa4e17-9da6-4abc-98f3-146cfa55fcf2.jpg?1783913152",
+    "normal": "https://cards.scryfall.io/normal/front/b/a/bafa4e17-9da6-4abc-98f3-146cfa55fcf2.jpg?1783913152",
+    "large": "https://cards.scryfall.io/large/front/b/a/bafa4e17-9da6-4abc-98f3-146cfa55fcf2.jpg?1783913152",
+    "png": "https://cards.scryfall.io/png/front/b/a/bafa4e17-9da6-4abc-98f3-146cfa55fcf2.png?1783913152",
+    "art_crop": "https://cards.scryfall.io/art_crop/front/b/a/bafa4e17-9da6-4abc-98f3-146cfa55fcf2.jpg?1783913152",
+    "border_crop": "https://cards.scryfall.io/border_crop/front/b/a/bafa4e17-9da6-4abc-98f3-146cfa55fcf2.jpg?1783913152",
+    "thumb": "https://cards.scryfall.io/thumb/front/b/a/bafa4e17-9da6-4abc-98f3-146cfa55fcf2.webp?1783913152",
+    "grid": "https://cards.scryfall.io/grid/front/b/a/bafa4e17-9da6-4abc-98f3-146cfa55fcf2.webp?1783913152",
+    "display": "https://cards.scryfall.io/display/front/b/a/bafa4e17-9da6-4abc-98f3-146cfa55fcf2.webp?1783913152",
+    "art": "https://cards.scryfall.io/art/front/b/a/bafa4e17-9da6-4abc-98f3-146cfa55fcf2.webp?1783913152",
+    "crop": "https://cards.scryfall.io/crop/front/b/a/bafa4e17-9da6-4abc-98f3-146cfa55fcf2.webp?1783913152",
+    "jpeg": "https://cards.scryfall.io/normal/front/b/a/bafa4e17-9da6-4abc-98f3-146cfa55fcf2.jpg?1783913152"
+   },
+   "mana_cost": "",
+   "cmc": 0.0,
+   "type_line": "Token Creature \u2014 Soldier",
+   "oracle_text": "Haste",
+   "power": "1",
+   "toughness": "1",
+   "colors": [
+    "R",
+    "W"
+   ],
+   "color_identity": [
+    "R",
+    "W"
+   ],
+   "keywords": [
+    "Haste"
+   ],
+   "all_parts": [
+    {
+     "object": "related_card",
+     "id": "bafa4e17-9da6-4abc-98f3-146cfa55fcf2",
+     "component": "token",
+     "name": "Soldier",
+     "type_line": "Token Creature \u2014 Soldier",
+     "uri": "https://api.scryfall.com/cards/bafa4e17-9da6-4abc-98f3-146cfa55fcf2"
+    },
+    {
+     "object": "related_card",
+     "id": "10ce686a-eecd-4b32-a882-9a6ca3274ae6",
+     "component": "combo_piece",
+     "name": "Assemble the Legion",
+     "type_line": "Enchantment",
+     "uri": "https://api.scryfall.com/cards/10ce686a-eecd-4b32-a882-9a6ca3274ae6"
+    },
+    {
+     "object": "related_card",
+     "id": "faac5cd1-ce93-4b98-97ad-8bdce2862b3b",
+     "component": "combo_piece",
+     "name": "Caesar, Legion's Emperor",
+     "type_line": "Legendary Creature \u2014 Human Soldier",
+     "uri": "https://api.scryfall.com/cards/faac5cd1-ce93-4b98-97ad-8bdce2862b3b"
+    },
+    {
+     "object": "related_card",
+     "id": "5e179f0d-2965-44e4-8483-67b330a8608c",
+     "component": "combo_piece",
+     "name": "Blaze Commando",
+     "type_line": "Creature \u2014 Minotaur Soldier",
+     "uri": "https://api.scryfall.com/cards/5e179f0d-2965-44e4-8483-67b330a8608c"
+    },
+    {
+     "object": "related_card",
+     "id": "d1d2de3e-5885-45df-8570-69d2d3e0e25c",
+     "component": "combo_piece",
+     "name": "Sunhome Guildmage",
+     "type_line": "Creature \u2014 Human Wizard",
+     "uri": "https://api.scryfall.com/cards/d1d2de3e-5885-45df-8570-69d2d3e0e25c"
+    }
+   ],
+   "legalities": {
+    "standard": "not_legal",
+    "future": "not_legal",
+    "historic": "not_legal",
+    "timeless": "not_legal",
+    "gladiator": "not_legal",
+    "pioneer": "not_legal",
+    "modern": "not_legal",
+    "legacy": "not_legal",
+    "pauper": "not_legal",
+    "vintage": "not_legal",
+    "penny": "not_legal",
+    "commander": "not_legal",
+    "oathbreaker": "not_legal",
+    "standardbrawl": "not_legal",
+    "brawl": "not_legal",
+    "competitivebrawl": "not_legal",
+    "alchemy": "not_legal",
+    "paupercommander": "not_legal",
+    "duel": "not_legal",
+    "oldschool": "not_legal",
+    "premodern": "not_legal",
+    "predh": "not_legal",
+    "tlr": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "game_changer": false,
+   "foil": true,
+   "nonfoil": true,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": true,
+   "variation": false,
+   "set_id": "c74a3d37-4b0c-49fd-baa6-9d80756ed50c",
+   "set": "trvr",
+   "set_name": "Ravnica Remastered Tokens",
+   "set_type": "token",
+   "set_uri": "https://api.scryfall.com/sets/c74a3d37-4b0c-49fd-baa6-9d80756ed50c",
+   "set_search_uri": "https://api.scryfall.com/cards/search?order=set&q=e%3Atrvr&unique=prints",
+   "scryfall_set_uri": "https://scryfall.com/sets/trvr?utm_source=api",
+   "rulings_uri": "https://api.scryfall.com/cards/bafa4e17-9da6-4abc-98f3-146cfa55fcf2/rulings",
+   "prints_search_uri": "https://api.scryfall.com/cards/search?order=released&q=oracleid%3A4f9f5491-26d3-4223-b7f7-3e38048e4f09&unique=prints",
+   "collector_number": "16",
+   "digital": false,
+   "rarity": "common",
+   "card_back_id": "0aeebaf5-8c7d-4636-9e82-8c27447861f7",
+   "artist": "David Palumbo",
+   "artist_ids": [
+    "04ce1c75-e30c-4b7a-8cb0-b53e4ecc2f39"
+   ],
+   "illustration_id": "437e7a42-4c1c-4777-bf91-a2b376df38a4",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": false,
+   "story_spotlight": false,
+   "prices": {
+    "usd": "0.43",
+    "usd_foil": null,
+    "usd_etched": null,
+    "eur": "0.59",
+    "eur_foil": null,
+    "tix": null
+   },
+   "related_uris": {
+    "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DSoldier",
+    "tcgplayer_infinite_decks": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Fdecks&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Fdecks%3FproductLineName%3Dmagic%26q%3DSoldier",
+    "edhrec": "https://edhrec.com/route/?cc=Soldier"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F531340%3Fpage%3D1",
+    "cardmarket": "https://www.cardmarket.com/en/Magic/Products?idProduct=750185&referrer=scryfall&utm_campaign=card_prices&utm_medium=text&utm_source=scryfall",
+    "cardhoarder": "https://www.cardhoarder.com/cards?affiliate_id=scryfall&data%5Bsearch%5D=Soldier&ref=card-profile&utm_campaign=affiliate&utm_medium=card&utm_source=scryfall"
+   }
+  },
+  {
+   "object": "card",
+   "id": "f78c0976-83c4-4694-a93f-13046902cdd9",
+   "oracle_id": "b973cb86-3a1b-42de-83ae-74dffa5bcb8a",
+   "multiverse_ids": [],
+   "cardmarket_id": 366027,
+   "name": "Soldier // Goblin",
+   "lang": "en",
+   "released_at": "2018-11-02",
+   "uri": "https://api.scryfall.com/cards/f78c0976-83c4-4694-a93f-13046902cdd9",
+   "scryfall_uri": "https://scryfall.com/card/tgk1/6/soldier-goblin?utm_source=api",
+   "layout": "double_faced_token",
+   "highres_image": true,
+   "image_status": "highres_scan",
+   "image_updated_at": "2026-07-13T09:13:29Z",
+   "cmc": 0.0,
+   "type_line": "Token Creature \u2014 Soldier // Token Creature \u2014 Goblin",
+   "color_identity": [
+    "R",
+    "W"
+   ],
+   "keywords": [],
+   "card_faces": [
+    {
+     "object": "card_face",
+     "name": "Soldier",
+     "mana_cost": "",
+     "type_line": "Token Creature \u2014 Soldier",
+     "oracle_text": "",
+     "colors": [
+      "R",
+      "W"
+     ],
+     "power": "1",
+     "toughness": "1",
+     "artist": "David Palumbo",
+     "artist_id": "04ce1c75-e30c-4b7a-8cb0-b53e4ecc2f39",
+     "illustration_id": "e0517f6f-cd73-4a27-9f94-1067de3d57b5",
+     "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/f/7/f78c0976-83c4-4694-a93f-13046902cdd9.jpg?1783934009",
+      "normal": "https://cards.scryfall.io/normal/front/f/7/f78c0976-83c4-4694-a93f-13046902cdd9.jpg?1783934009",
+      "large": "https://cards.scryfall.io/large/front/f/7/f78c0976-83c4-4694-a93f-13046902cdd9.jpg?1783934009",
+      "png": "https://cards.scryfall.io/png/front/f/7/f78c0976-83c4-4694-a93f-13046902cdd9.png?1783934009",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/f/7/f78c0976-83c4-4694-a93f-13046902cdd9.jpg?1783934009",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/f/7/f78c0976-83c4-4694-a93f-13046902cdd9.jpg?1783934009",
+      "thumb": "https://cards.scryfall.io/thumb/front/f/7/f78c0976-83c4-4694-a93f-13046902cdd9.webp?1783934009",
+      "grid": "https://cards.scryfall.io/grid/front/f/7/f78c0976-83c4-4694-a93f-13046902cdd9.webp?1783934009",
+      "display": "https://cards.scryfall.io/display/front/f/7/f78c0976-83c4-4694-a93f-13046902cdd9.webp?1783934009",
+      "art": "https://cards.scryfall.io/art/front/f/7/f78c0976-83c4-4694-a93f-13046902cdd9.webp?1783934009",
+      "crop": "https://cards.scryfall.io/crop/front/f/7/f78c0976-83c4-4694-a93f-13046902cdd9.webp?1783934009",
+      "jpeg": "https://cards.scryfall.io/normal/front/f/7/f78c0976-83c4-4694-a93f-13046902cdd9.jpg?1783934009"
+     }
+    },
+    {
+     "object": "card_face",
+     "name": "Goblin",
+     "mana_cost": "",
+     "type_line": "Token Creature \u2014 Goblin",
+     "oracle_text": "",
+     "colors": [
+      "R"
+     ],
+     "power": "1",
+     "toughness": "1",
+     "artist": "Mark Zug",
+     "artist_id": "48e2b98c-5467-4671-bd42-4c3746115117",
+     "illustration_id": "8bac0df8-c518-43b5-8a80-f6f5c5b1dd20",
+     "image_uris": {
+      "small": "https://cards.scryfall.io/small/back/f/7/f78c0976-83c4-4694-a93f-13046902cdd9.jpg?1783934009",
+      "normal": "https://cards.scryfall.io/normal/back/f/7/f78c0976-83c4-4694-a93f-13046902cdd9.jpg?1783934009",
+      "large": "https://cards.scryfall.io/large/back/f/7/f78c0976-83c4-4694-a93f-13046902cdd9.jpg?1783934009",
+      "png": "https://cards.scryfall.io/png/back/f/7/f78c0976-83c4-4694-a93f-13046902cdd9.png?1783934009",
+      "art_crop": "https://cards.scryfall.io/art_crop/back/f/7/f78c0976-83c4-4694-a93f-13046902cdd9.jpg?1783934009",
+      "border_crop": "https://cards.scryfall.io/border_crop/back/f/7/f78c0976-83c4-4694-a93f-13046902cdd9.jpg?1783934009",
+      "thumb": "https://cards.scryfall.io/thumb/back/f/7/f78c0976-83c4-4694-a93f-13046902cdd9.webp?1783934009",
+      "grid": "https://cards.scryfall.io/grid/back/f/7/f78c0976-83c4-4694-a93f-13046902cdd9.webp?1783934009",
+      "display": "https://cards.scryfall.io/display/back/f/7/f78c0976-83c4-4694-a93f-13046902cdd9.webp?1783934009",
+      "art": "https://cards.scryfall.io/art/back/f/7/f78c0976-83c4-4694-a93f-13046902cdd9.webp?1783934009",
+      "crop": "https://cards.scryfall.io/crop/back/f/7/f78c0976-83c4-4694-a93f-13046902cdd9.webp?1783934009",
+      "jpeg": "https://cards.scryfall.io/normal/back/f/7/f78c0976-83c4-4694-a93f-13046902cdd9.jpg?1783934009"
+     }
+    }
+   ],
+   "legalities": {
+    "standard": "not_legal",
+    "future": "not_legal",
+    "historic": "not_legal",
+    "timeless": "not_legal",
+    "gladiator": "not_legal",
+    "pioneer": "not_legal",
+    "modern": "not_legal",
+    "legacy": "not_legal",
+    "pauper": "not_legal",
+    "vintage": "not_legal",
+    "penny": "not_legal",
+    "commander": "not_legal",
+    "oathbreaker": "not_legal",
+    "standardbrawl": "not_legal",
+    "brawl": "not_legal",
+    "competitivebrawl": "not_legal",
+    "alchemy": "not_legal",
+    "paupercommander": "not_legal",
+    "duel": "not_legal",
+    "oldschool": "not_legal",
+    "premodern": "not_legal",
+    "predh": "not_legal",
+    "tlr": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "game_changer": false,
+   "foil": false,
+   "nonfoil": true,
+   "finishes": [
+    "nonfoil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set_id": "9cabda5f-97cd-4eb3-93b9-83d1e9a191cb",
+   "set": "tgk1",
+   "set_name": "GRN Guild Kit Tokens",
+   "set_type": "token",
+   "set_uri": "https://api.scryfall.com/sets/9cabda5f-97cd-4eb3-93b9-83d1e9a191cb",
+   "set_search_uri": "https://api.scryfall.com/cards/search?order=set&q=e%3Atgk1&unique=prints",
+   "scryfall_set_uri": "https://scryfall.com/sets/tgk1?utm_source=api",
+   "rulings_uri": "https://api.scryfall.com/cards/f78c0976-83c4-4694-a93f-13046902cdd9/rulings",
+   "prints_search_uri": "https://api.scryfall.com/cards/search?order=released&q=oracleid%3Ab973cb86-3a1b-42de-83ae-74dffa5bcb8a&unique=prints",
+   "collector_number": "6",
+   "digital": false,
+   "rarity": "common",
+   "artist": "David Palumbo & Mark Zug",
+   "artist_ids": [
+    "04ce1c75-e30c-4b7a-8cb0-b53e4ecc2f39",
+    "48e2b98c-5467-4671-bd42-4c3746115117"
+   ],
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": false,
+   "story_spotlight": false,
+   "prices": {
+    "usd": null,
+    "usd_foil": null,
+    "usd_etched": null,
+    "eur": "0.14",
+    "eur_foil": null,
+    "tix": null
+   },
+   "related_uris": {
+    "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DSoldier%2B%252F%252F%2BGoblin",
+    "tcgplayer_infinite_decks": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Fdecks&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Fdecks%3FproductLineName%3Dmagic%26q%3DSoldier%2B%252F%252F%2BGoblin",
+    "edhrec": "https://edhrec.com/route/?cc=Soldier+%2F%2F+Goblin"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Fmagic%2Fproduct%3FproductLineName%3Dmagic%26q%3DSoldier%2B%252F%252F%2BGoblin%26view%3Dgrid",
+    "cardmarket": "https://www.cardmarket.com/en/Magic/Products?idProduct=366027&referrer=scryfall&utm_campaign=card_prices&utm_medium=text&utm_source=scryfall",
+    "cardhoarder": "https://www.cardhoarder.com/cards?affiliate_id=scryfall&data%5Bsearch%5D=Soldier+%2F%2F+Goblin&ref=card-profile&utm_campaign=affiliate&utm_medium=card&utm_source=scryfall"
+   }
+  },
+  {
+   "object": "card",
+   "id": "887efa4e-f713-4165-a7e1-b0f00ac81784",
+   "oracle_id": "0688fa0d-1991-4c8d-843d-4c5cae048f05",
+   "multiverse_ids": [],
+   "tcgplayer_id": 179404,
+   "cardmarket_id": 366028,
+   "name": "Soldier // Soldier",
+   "lang": "en",
+   "released_at": "2018-11-02",
+   "uri": "https://api.scryfall.com/cards/887efa4e-f713-4165-a7e1-b0f00ac81784",
+   "scryfall_uri": "https://scryfall.com/card/tgk1/2/soldier-soldier?utm_source=api",
+   "layout": "double_faced_token",
+   "highres_image": true,
+   "image_status": "highres_scan",
+   "image_updated_at": "2026-07-13T09:13:31Z",
+   "cmc": 0.0,
+   "type_line": "Token Creature \u2014 Soldier // Token Creature \u2014 Soldier",
+   "color_identity": [
+    "R",
+    "W"
+   ],
+   "keywords": [
+    "Lifelink"
+   ],
+   "card_faces": [
+    {
+     "object": "card_face",
+     "name": "Soldier",
+     "mana_cost": "",
+     "type_line": "Token Creature \u2014 Soldier",
+     "oracle_text": "Lifelink",
+     "colors": [
+      "W"
+     ],
+     "power": "1",
+     "toughness": "1",
+     "artist": "John Severin Brassell",
+     "artist_id": "a4f50310-4b01-4cd3-8ab8-85b31e6876db",
+     "illustration_id": "c44300a4-94fa-4a71-b450-d930204fe7cf",
+     "image_uris": {
+      "small": "https://cards.scryfall.io/small/front/8/8/887efa4e-f713-4165-a7e1-b0f00ac81784.jpg?1783934011",
+      "normal": "https://cards.scryfall.io/normal/front/8/8/887efa4e-f713-4165-a7e1-b0f00ac81784.jpg?1783934011",
+      "large": "https://cards.scryfall.io/large/front/8/8/887efa4e-f713-4165-a7e1-b0f00ac81784.jpg?1783934011",
+      "png": "https://cards.scryfall.io/png/front/8/8/887efa4e-f713-4165-a7e1-b0f00ac81784.png?1783934011",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/8/8/887efa4e-f713-4165-a7e1-b0f00ac81784.jpg?1783934011",
+      "border_crop": "https://cards.scryfall.io/border_crop/front/8/8/887efa4e-f713-4165-a7e1-b0f00ac81784.jpg?1783934011",
+      "thumb": "https://cards.scryfall.io/thumb/front/8/8/887efa4e-f713-4165-a7e1-b0f00ac81784.webp?1783934011",
+      "grid": "https://cards.scryfall.io/grid/front/8/8/887efa4e-f713-4165-a7e1-b0f00ac81784.webp?1783934011",
+      "display": "https://cards.scryfall.io/display/front/8/8/887efa4e-f713-4165-a7e1-b0f00ac81784.webp?1783934011",
+      "art": "https://cards.scryfall.io/art/front/8/8/887efa4e-f713-4165-a7e1-b0f00ac81784.webp?1783934011",
+      "crop": "https://cards.scryfall.io/crop/front/8/8/887efa4e-f713-4165-a7e1-b0f00ac81784.webp?1783934011",
+      "jpeg": "https://cards.scryfall.io/normal/front/8/8/887efa4e-f713-4165-a7e1-b0f00ac81784.jpg?1783934011"
+     }
+    },
+    {
+     "object": "card_face",
+     "name": "Soldier",
+     "mana_cost": "",
+     "type_line": "Token Creature \u2014 Soldier",
+     "oracle_text": "",
+     "colors": [
+      "R",
+      "W"
+     ],
+     "power": "1",
+     "toughness": "1",
+     "artist": "David Palumbo",
+     "artist_id": "04ce1c75-e30c-4b7a-8cb0-b53e4ecc2f39",
+     "illustration_id": "22bbcbcc-2e2b-4747-85f9-f1401098d271",
+     "image_uris": {
+      "small": "https://cards.scryfall.io/small/back/8/8/887efa4e-f713-4165-a7e1-b0f00ac81784.jpg?1783934011",
+      "normal": "https://cards.scryfall.io/normal/back/8/8/887efa4e-f713-4165-a7e1-b0f00ac81784.jpg?1783934011",
+      "large": "https://cards.scryfall.io/large/back/8/8/887efa4e-f713-4165-a7e1-b0f00ac81784.jpg?1783934011",
+      "png": "https://cards.scryfall.io/png/back/8/8/887efa4e-f713-4165-a7e1-b0f00ac81784.png?1783934011",
+      "art_crop": "https://cards.scryfall.io/art_crop/back/8/8/887efa4e-f713-4165-a7e1-b0f00ac81784.jpg?1783934011",
+      "border_crop": "https://cards.scryfall.io/border_crop/back/8/8/887efa4e-f713-4165-a7e1-b0f00ac81784.jpg?1783934011",
+      "thumb": "https://cards.scryfall.io/thumb/back/8/8/887efa4e-f713-4165-a7e1-b0f00ac81784.webp?1783934011",
+      "grid": "https://cards.scryfall.io/grid/back/8/8/887efa4e-f713-4165-a7e1-b0f00ac81784.webp?1783934011",
+      "display": "https://cards.scryfall.io/display/back/8/8/887efa4e-f713-4165-a7e1-b0f00ac81784.webp?1783934011",
+      "art": "https://cards.scryfall.io/art/back/8/8/887efa4e-f713-4165-a7e1-b0f00ac81784.webp?1783934011",
+      "crop": "https://cards.scryfall.io/crop/back/8/8/887efa4e-f713-4165-a7e1-b0f00ac81784.webp?1783934011",
+      "jpeg": "https://cards.scryfall.io/normal/back/8/8/887efa4e-f713-4165-a7e1-b0f00ac81784.jpg?1783934011"
+     }
+    }
+   ],
+   "legalities": {
+    "standard": "not_legal",
+    "future": "not_legal",
+    "historic": "not_legal",
+    "timeless": "not_legal",
+    "gladiator": "not_legal",
+    "pioneer": "not_legal",
+    "modern": "not_legal",
+    "legacy": "not_legal",
+    "pauper": "not_legal",
+    "vintage": "not_legal",
+    "penny": "not_legal",
+    "commander": "not_legal",
+    "oathbreaker": "not_legal",
+    "standardbrawl": "not_legal",
+    "brawl": "not_legal",
+    "competitivebrawl": "not_legal",
+    "alchemy": "not_legal",
+    "paupercommander": "not_legal",
+    "duel": "not_legal",
+    "oldschool": "not_legal",
+    "premodern": "not_legal",
+    "predh": "not_legal",
+    "tlr": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "game_changer": false,
+   "foil": false,
+   "nonfoil": true,
+   "finishes": [
+    "nonfoil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set_id": "9cabda5f-97cd-4eb3-93b9-83d1e9a191cb",
+   "set": "tgk1",
+   "set_name": "GRN Guild Kit Tokens",
+   "set_type": "token",
+   "set_uri": "https://api.scryfall.com/sets/9cabda5f-97cd-4eb3-93b9-83d1e9a191cb",
+   "set_search_uri": "https://api.scryfall.com/cards/search?order=set&q=e%3Atgk1&unique=prints",
+   "scryfall_set_uri": "https://scryfall.com/sets/tgk1?utm_source=api",
+   "rulings_uri": "https://api.scryfall.com/cards/887efa4e-f713-4165-a7e1-b0f00ac81784/rulings",
+   "prints_search_uri": "https://api.scryfall.com/cards/search?order=released&q=oracleid%3A0688fa0d-1991-4c8d-843d-4c5cae048f05&unique=prints",
+   "collector_number": "2",
+   "digital": false,
+   "rarity": "common",
+   "artist": "John Severin Brassell & David Palumbo",
+   "artist_ids": [
+    "a4f50310-4b01-4cd3-8ab8-85b31e6876db",
+    "04ce1c75-e30c-4b7a-8cb0-b53e4ecc2f39"
+   ],
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": false,
+   "story_spotlight": false,
+   "prices": {
+    "usd": "0.48",
+    "usd_foil": null,
+    "usd_etched": null,
+    "eur": "0.07",
+    "eur_foil": null,
+    "tix": null
+   },
+   "related_uris": {
+    "tcgplayer_infinite_articles": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Farticles&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Farticles%3FproductLineName%3Dmagic%26q%3DSoldier%2B%252F%252F%2BSoldier",
+    "tcgplayer_infinite_decks": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&trafcat=tcgplayer.com%2Fsearch%2Fdecks&u=https%3A%2F%2Fwww.tcgplayer.com%2Fsearch%2Fdecks%3FproductLineName%3Dmagic%26q%3DSoldier%2B%252F%252F%2BSoldier",
+    "edhrec": "https://edhrec.com/route/?cc=Soldier+%2F%2F+Soldier"
+   },
+   "purchase_uris": {
+    "tcgplayer": "https://partner.tcgplayer.com/c/4931599/1830156/21018?subId1=api&u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F179404%3Fpage%3D1",
+    "cardmarket": "https://www.cardmarket.com/en/Magic/Products?idProduct=366028&referrer=scryfall&utm_campaign=card_prices&utm_medium=text&utm_source=scryfall",
+    "cardhoarder": "https://www.cardhoarder.com/cards?affiliate_id=scryfall&data%5Bsearch%5D=Soldier+%2F%2F+Soldier&ref=card-profile&utm_campaign=affiliate&utm_medium=card&utm_source=scryfall"
+   }
+  }
+ ]
+}

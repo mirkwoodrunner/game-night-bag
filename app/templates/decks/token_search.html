@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Add token · Game Night Bag{% endblock %}
+{% block content %}
+<h1>Add token to {{ deck.name }}</h1>
+<form method="get" class="inline">
+  <input name="q" value="{{ q }}" aria-label="Token name">
+  <button type="submit">Search</button>
+</form>
+{% if q and not results %}<p class="muted">No tokens named "{{ q }}". Search uses the exact token name, like Soldier or Treasure.</p>{% endif %}
+<ul class="list">
+  {% for t in results %}
+  <li class="token">
+    <div><strong>{{ labels[t.oracle_id] }}</strong><span class="muted">{{ t.type_line }}</span></div>
+    <form method="post" action="{{ url_for('decks.add_token', deck_id=deck.id) }}">
+      <input type="hidden" name="oracle_id" value="{{ t.oracle_id }}">
+      <button type="submit">Add</button>
+    </form>
+  </li>
+  {% endfor %}
+</ul>
+<a class="button secondary" href="{{ url_for('decks.detail', deck_id=deck.id) }}#tokens">Back to deck</a>
+{% endblock %}

@@ -22,10 +22,12 @@ def create_app(overrides=None):
     from . import models  # noqa: F401  register models for migrations
 
     from .auth import bp as auth_bp, require_login
+    from .deck_views import bp as decks_bp
     from .views import bp as views_bp
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(views_bp)
+    app.register_blueprint(decks_bp)
     app.before_request(require_login)
 
     @app.get("/healthz")

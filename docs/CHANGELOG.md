@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-11-30 (Decks)
+- Decks page. Add a deck by pasting a decklist, edit it, see its cards, tokens and record.
+- Scryfall lookup with caching, token extraction from `all_parts`, readable token labels.
+- Hide tokens per deck, add tokens by hand from a Scryfall search, re-lookup tokens.
+- New migration adds `card.lookup_key`.
+- Corrected Scryfall rules in CLAUDE.md after testing real responses (front-face lookups, helper cards matched by name, Experience added).
+- Favicon added.
+
 ## 2026-11-30
 - Set Render region to ohio to match Neon.
 - Base app. Flask app factory, all data models, initial migration (tested on SQLite and Postgres 16), password login with lockout, `/healthz`, placeholder Bag, Decks and Games pages, web app manifest, `render.yaml`, README setup and deploy steps, 19 tests.

@@ -34,7 +34,7 @@ Single user. One login page that checks `APP_PASSWORD` with `hmac.compare_digest
 
 - `Deck` id, name, commander (text), moxfield_id (nullable, unique, Moxfield `publicId`), moxfield_url (nullable), last_synced_at (nullable), decklist_text, created_at, updated_at
 - `DeckCard` id, deck_id, name, quantity, oracle_id (nullable until resolved), is_commander
-- `Card` oracle_id (pk), name, type_line, related_tokens (JSON list of token oracle_ids), fetched_at. Cache of Scryfall lookups.
+- `Card` oracle_id (pk), name, lookup_key (front face, lowercased, accents removed, indexed), type_line, related_tokens (JSON list of token oracle_ids), fetched_at. Cache of Scryfall lookups.
 - `Token` oracle_id (pk), label (readable, like "1/1 white Soldier"), name, type_line, power, toughness, colors, oracle_text, image_url
 - `DeckToken` deck_id, token_oracle_id, source_cards (JSON list of card names), manual (bool), hidden (bool)
 - `BagSession` id, date, notes, is_active. Only one active session at a time.
@@ -47,9 +47,10 @@ Single user. One login page that checks `APP_PASSWORD` with `hmac.compare_digest
 - Base URL `https://api.scryfall.com`. Send `User-Agent: GameNightBag/0.1 ({SCRYFALL_CONTACT})` and `Accept: application/json` on every request.
 - Resolve deck cards with `POST /cards/collection`, at most 75 identifiers per request, and wait at least 100 ms between requests.
 - Cache results in `Card` and `Token`. Only refetch a card older than 30 days.
-- Token extraction comes from each card's `all_parts`. Include a part when `component == "token"`, or when its `type_line` contains "Emblem", or when it is a helper card such as The Monarch, The Initiative, The Ring, Day // Night, or a Dungeon. Verify these rules against real responses saved as test fixtures before relying on them. If a rule is wrong, fix it here and in DECISIONS.md.
-- Group identical tokens by token `oracle_id`. Build the label from power/toughness, colors and name, and include short ability text when two tokens share a label.
-- Users can add manual tokens and hide wrong ones per deck. A re-lookup never removes manual tokens or unhides hidden ones.
+- Look cards up by name using only the front face. Scryfall's collection endpoint does not find `A // B` names, but finds `A` for split and double-faced cards. Name matching is case- and accent-insensitive (`app/names.py`).
+- Token extraction comes from each card's `all_parts`, skipping the card's own entry. Include a part when `component == "token"`, or its `type_line` contains "Emblem" or "Dungeon", or its name is a helper card (`The Monarch`, `Day // Night`, `Experience`). The Initiative comes in as `Undercity // The Initiative` (a Dungeon) and the Ring as `The Ring // The Ring Tempts You` (an Emblem). Helpers must be matched by name because Scryfall gives them the type "Card", the same as checklist cards, which must be excluded. Verified against fixtures in `tests/fixtures/scryfall/`.
+- Group identical tokens by token `oracle_id`. Build the label from power/toughness, colors and name, and include short ability text when two tokens share a label. If the token has no rules text, use its card type instead.
+- Users can add manual tokens (searched by exact name on Scryfall) and hide wrong ones per deck. A re-lookup never removes manual tokens or unhides hidden ones. Auto tokens no card makes any more are removed unless hidden or manual.
 
 ## Decklist parsing
 
@@ -57,8 +58,8 @@ Accept Moxfield plain text and MTGO export. Handle these:
 - `1 Sol Ring`, `1x Sol Ring`
 - Set and collector info, like `1 Sol Ring (CMM) 400 *F*`
 - Split and double-faced names like `Fable of the Mirror-Breaker // Reflection of Kiki-Jiki`
-- Section headers like `Commander`, `COMMANDER:`, `SIDEBOARD:`, and blank lines between sections. Cards under a commander header get `is_commander = true`.
-- Report unresolved names to the user instead of dropping them silently.
+- Section headers like `Commander`, `COMMANDER:`, `SIDEBOARD:`, and blank lines between sections. A blank line ends a section. Cards under a commander header get `is_commander = true`. Sideboard cards count as deck cards. Maybeboard, considering and tokens sections are skipped.
+- Report unresolved names to the user instead of dropping them silently. They stay on the deck with no `oracle_id` and show on the deck page.
 
 ## Moxfield deck sync (critical feature)
 

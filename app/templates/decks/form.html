@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit" if deck else "Add" }} deck · Game Night Bag{% endblock %}
+{% block content %}
+<h1>{{ "Edit " ~ deck.name if deck else "Add deck" }}</h1>
+<form method="post" class="stack">
+  <label for="name">Deck name</label>
+  <input id="name" name="name" value="{{ name }}" required>
+  <label for="decklist">Decklist</label>
+  <textarea id="decklist" name="decklist" rows="14" required placeholder="Commander&#10;1 Toph, the First Metalbender&#10;&#10;Deck&#10;1 Sol Ring&#10;1x Arcane Signet (CMM) 400 *F*">{{ decklist }}</textarea>
+  <p class="muted">Paste a Moxfield or MTGO export. Put the commander under a "Commander" line. Saving looks up every card and its tokens on Scryfall, which takes a few seconds.</p>
+  <button type="submit">Save</button>
+  {% if deck %}<a class="button secondary" href="{{ url_for('decks.detail', deck_id=deck.id) }}">Cancel</a>{% endif %}
+</form>
+{% endblock %}

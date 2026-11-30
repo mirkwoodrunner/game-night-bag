@@ -9,7 +9,7 @@ bp = Blueprint("auth", __name__)
 
 MAX_FAILURES = 10
 WINDOW_SECONDS = 15 * 60
-PUBLIC_ENDPOINTS = {"auth.login", "healthz", "static", "views.manifest"}
+PUBLIC_ENDPOINTS = {"auth.login", "healthz", "static", "views.manifest", "views.favicon"}
 
 # In-memory, so it resets on restart. Fine for one user and one gunicorn worker.
 _failures = deque()

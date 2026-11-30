@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#1b1d23">
   <title>{% block title %}Game Night Bag{% endblock %}</title>
   <link rel="manifest" href="{{ url_for('views.manifest') }}">
+  <link rel="icon" href="{{ url_for('static', filename='icon-192.png') }}">
   <link rel="apple-touch-icon" href="{{ url_for('static', filename='icon-192.png') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
@@ -13,11 +14,16 @@
   {% if session.logged_in %}
   <nav class="tabs">
     <a href="{{ url_for('views.bag') }}">Bag</a>
-    <a href="{{ url_for('views.decks') }}">Decks</a>
+    <a href="{{ url_for('decks.index') }}">Decks</a>
     <a href="{{ url_for('views.games') }}">Games</a>
     <form method="post" action="{{ url_for('auth.logout') }}"><button type="submit">Log out</button></form>
   </nav>
   {% endif %}
-  <main>{% block content %}{% endblock %}</main>
+  <main>
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+    <p class="flash {{ category }}">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
 </body>
 </html>

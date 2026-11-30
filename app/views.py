@@ -1,4 +1,4 @@
-from flask import Blueprint, redirect, render_template, url_for
+from flask import Blueprint, current_app, redirect, render_template, send_from_directory, url_for
 
 bp = Blueprint("views", __name__)
 
@@ -13,14 +13,14 @@ def bag():
     return render_template("placeholder.html", title="Bag")
 
 
-@bp.get("/decks")
-def decks():
-    return render_template("placeholder.html", title="Decks")
-
-
 @bp.get("/games")
 def games():
     return render_template("placeholder.html", title="Games")
+
+
+@bp.get("/favicon.ico")
+def favicon():
+    return send_from_directory(current_app.static_folder, "icon-192.png", mimetype="image/png")
 
 
 @bp.get("/manifest.webmanifest")
