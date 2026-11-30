@@ -2,7 +2,7 @@
 
 A small personal web app for game night. It tracks which Commander decks are packed, which tokens those decks need, and game results per deck.
 
-Status: the base app is in place (login, database, deploy setup). The Bag, Decks and Games pages are placeholders for now.
+Status: login, deploy setup and the Decks page work. The Bag and Games pages are placeholders for now. Moxfield sync is not built yet.
 
 ## Run it on your computer
 
@@ -18,9 +18,12 @@ You need Python 3.12 or newer.
    ```bash
    pip install -r requirements.txt
    ```
-2. Set a password for local login. Leave `DATABASE_URL` unset and the app uses a SQLite file at `instance/local.db`.
+2. Set a password for local login, and an email for Scryfall's request header. Leave `DATABASE_URL` unset and the app uses a SQLite file at `instance/local.db`.
    ```bash
    export APP_PASSWORD=letmein
+   ```
+   ```bash
+   export SCRYFALL_CONTACT=you@example.com
    ```
    `.env.example` lists every setting. Without `SECRET_KEY` the app makes a random one at startup, so you get logged out on each restart. That's fine locally.
 3. Create the database tables.
@@ -38,7 +41,7 @@ You need Python 3.12 or newer.
 pytest
 ```
 
-Tests use a temporary SQLite file and never call the network.
+Tests use a temporary SQLite file and never call the network. Scryfall answers come from saved real responses in `tests/fixtures/scryfall/`.
 
 ## Change the database schema
 

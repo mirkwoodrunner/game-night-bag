@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}{{ deck.name }} · Game Night Bag{% endblock %}
+{% block content %}
+<h1>{{ deck.name }}</h1>
+<p class="muted">{{ deck.commander or "No commander set" }}</p>
+<p>Record {{ record.get('win', 0) }} W · {{ record.get('loss', 0) }} L · {{ record.get('draw', 0) }} D</p>
+<div class="actions">
+  <a class="button secondary" href="{{ url_for('decks.edit', deck_id=deck.id) }}">Edit</a>
+  <form method="post" action="{{ url_for('decks.relookup_tokens', deck_id=deck.id) }}"><button type="submit" class="secondary">Re-lookup tokens</button></form>
+</div>
+
+{% if unresolved %}
+<p class="flash error">Not found on Scryfall. {{ unresolved | join(", ") }}</p>
+{% endif %}
+
+<h2 id="tokens">Tokens</h2>
+{% set visible = rows | rejectattr("0.hidden") | list %}
+{% set hidden = rows | selectattr("0.hidden") | list %}
+{% if not visible %}<p class="muted">No tokens.</p>{% endif %}
+<ul class="list">
+  {% for dt, t in visible %}
+  <li class="token">
+    <div>
+      <strong>{{ labels[t.oracle_id] }}</strong>
+      <span class="muted">{% if dt.source_cards %}{{ dt.source_cards | join(", ") }}{% else %}Added by hand{% endif %}</span>
+    </div>
+    {% if dt.manual and not dt.source_cards %}
+    <form method="post" action="{{ url_for('decks.remove_token', deck_id=deck.id, oracle_id=t.oracle_id) }}"><button type="submit" class="secondary">Remove</button></form>
+    {% else %}
+    <form method="post" action="{{ url_for('decks.hide_token', deck_id=deck.id, oracle_id=t.oracle_id) }}"><button type="submit" class="secondary">Hide</button></form>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
+
+<form method="get" action="{{ url_for('decks.search_tokens', deck_id=deck.id) }}" class="stack">
+  <label for="q">Add a token by name</label>
+  <div class="inline">
+    <input id="q" name="q" placeholder="Soldier, Treasure, The Monarch">
+    <button type="submit">Search</button>
+  </div>
+</form>
+
+{% if hidden %}
+<details>
+  <summary>Hidden tokens ({{ hidden | length }})</summary>
+  <ul class="list">
+    {% for dt, t in hidden %}
+    <li class="token">
+      <div><strong>{{ labels[t.oracle_id] }}</strong><span class="muted">{{ dt.source_cards | join(", ") }}</span></div>
+      <form method="post" action="{{ url_for('decks.unhide_token', deck_id=deck.id, oracle_id=t.oracle_id) }}"><button type="submit" class="secondary">Unhide</button></form>
+    </li>
+    {% endfor %}
+  </ul>
+</details>
+{% endif %}
+
+<h2>Cards ({{ cards | sum(attribute="quantity") }})</h2>
+<ul class="cards">
+  {% for c in cards %}
+  <li{% if not c.oracle_id %} class="error"{% endif %}>{{ c.quantity }} {{ c.name }}{% if c.is_commander %} <span class="tag">Commander</span>{% endif %}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

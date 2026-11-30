@@ -53,6 +53,26 @@ Run in the DevTools console on a moxfield.com page.
 - **`pool_recycle=300` and `pool_pre_ping`.** Neon suspends idle computes, so pooled connections go stale. Pre-ping checks each connection before use.
 - **No CSRF tokens yet.** The session cookie is `SameSite=Lax`, so browsers don't send it on cross-site POSTs. That covers the one-user threat model without a CSRF library. Revisit if the app ever needs cross-site form posts.
 - **Migrations in the start command.** Render's docs couldn't be reached to confirm whether pre-deploy commands work on the free tier. Running `db upgrade` before gunicorn works on any plan. The cost is slightly slower starts.
-- **`render.yaml` is unverified.** Written from memory of Render's Blueprint format, because render.com was unreachable. Check it on the first Blueprint deploy.
+- **`render.yaml`.** Written from memory of Render's Blueprint format, because render.com was unreachable. Confirmed working on the first Blueprint deploy on 2026-11-30.
 - **One gunicorn worker.** The default. The login lockout counter is in memory, so more workers would each keep their own count.
 - **pytest in `requirements.txt`.** Keeps one install command, as CLAUDE.md lists. It adds a few MB to the Render build.
+
+## 2026-11-30 Scryfall rules, checked against real responses
+
+Captured in `tests/fixtures/scryfall/`. These corrected the first draft of the rules in CLAUDE.md.
+
+- **Name lookups use the front face.** `/cards/collection` returned `not_found` for `Fable of the Mirror-Breaker // Reflection of Kiki-Jiki`, `Brutal Cathar // Moonrage Brute` and `Fire // Ice`, but found all three by their first half. Lookups ignored case and accents (`lim-dul's vault` found `Lim-Dûl's Vault`).
+- **Helper cards are matched by name.** The Monarch and Day // Night have `type_line` "Card", the same as `Eldritch Moon Checklist`, which Bruna's `all_parts` also lists. A rule on type would pull in checklists.
+- **Experience added as a helper.** Found in the Toph deck. Toph, Earthbending Master lists an `Experience` card (type "Card", layout "normal"). It's the same kind of reminder card as The Monarch. Other counter helpers (energy, poison, rad) are not added because none were seen in real data yet.
+- **Initiative and the Ring need no special case.** They arrive as `Undercity // The Initiative` (type contains "Dungeon") and `The Ring // The Ring Tempts You` (type contains "Emblem").
+- **Not tokens.** Scryfall links some cards by name, for example Forest to Gilt-Leaf Alchemist and Command Tower to Tower Winder, as `combo_piece` with a creature type. Meld parts are `meld_part` and `meld_result`. None match the rules.
+- **`Copy` tokens are included.** Fable lists a `Copy` token (component `token`). It's kept by the rule and can be hidden per deck.
+- **`Card.lookup_key` column.** Matching pasted names to cached cards needs a case- and accent-insensitive key. Alternatives were matching in Python over all cached cards, which gets slow as the cache grows, or a database-specific case-insensitive collation, which differs between SQLite and Postgres.
+- **Manual tokens come from a Scryfall exact-name search** (`!"name" include:extras`, `unique=cards`). It returns every distinct token with that name, for example 16 different Soldiers, so the user picks one. Alternative was picking only from tokens already cached, which would miss most tokens.
+- **Lookups run during the request.** A 100-card deck took about 3 seconds against real Scryfall. Not worth a background job at this size.
+- **If Scryfall is down,** the deck and its cards are still saved and the page says to re-lookup later.
+- **Toph check.** The app found 9 tokens plus Experience for the Toph deck. Moxfield lists 19 names, but the rest are cards Moxfield shows alongside tokens (Urza's Saga, Castle Doom and similar), not tokens.
+
+## 2026-11-30 Skip sideboard and maybeboard
+
+Chris's choice. Only commander and main deck cards count, in pasted lists and in the Moxfield import. Risk: a list that puts the commander under a `SIDEBOARD:` header would lose it. Moxfield and the usual MTGO exports use a commander header or none, so this hasn't come up.

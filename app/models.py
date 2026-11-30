@@ -34,7 +34,8 @@ class DeckCard(db.Model):
 class Card(db.Model):
     """Cache of Scryfall card lookups."""
     oracle_id: Mapped[str] = mapped_column(String(36), primary_key=True)
-    name: Mapped[str] = mapped_column(String(200), index=True)
+    name: Mapped[str] = mapped_column(String(200))
+    lookup_key: Mapped[str] = mapped_column(String(200), index=True)  # see app/names.py
     type_line: Mapped[str | None] = mapped_column(String(300))
     related_tokens: Mapped[list] = mapped_column(JSON, default=list)
     fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
