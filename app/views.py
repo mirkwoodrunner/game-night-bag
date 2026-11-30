@@ -8,11 +8,6 @@ def home():
     return redirect(url_for("bag.index"))
 
 
-@bp.get("/games")
-def games():
-    return render_template("placeholder.html", title="Games")
-
-
 @bp.get("/favicon.ico")
 def favicon():
     return send_from_directory(current_app.static_folder, "icon-192.png", mimetype="image/png")

@@ -91,6 +91,7 @@ Rules:
 - Pages: Bag (decks in the bag, tokens needed, each with the decks that need it), Decks (list, add, edit, delete, re-lookup tokens), Deck detail (cards, tokens, record, sync status), Sync (bookmarklet, synced and missing decks), Games (log form, history, records per deck).
 - A deck can be deleted only if it has no logged games.
 - Bag. There are no game nights. `/bag` shows the decks in the bag (each with Remove), a link to the picker (`/bag/decks`, checkboxes with a filter box), and the token list. It lists each non-hidden token needed by any deck in the bag once, with the decks that need it, sorted by label. No ticking.
+- Games. `/games` has the log form (deck, with decks in the bag listed first; win, loss or draw as big buttons; pod size 2 to 10, default 4; optional turns 1 to 99; date; who won; notes), a records table per deck (W, L, D, win %, most played first) and the history (newest first, latest 100) with Edit and Delete on each game. After logging, the form keeps that date for the next game.
 - Add a web app manifest so the site can be added to a phone home screen.
 
 ## Commands

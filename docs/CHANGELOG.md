@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-30 (Games)
+- Games page. Log a game, see records per deck, and edit or delete games in the history.
+- Removed the unused placeholder template.
+- Recorded the first live Moxfield sync (53 decks, 0 failed) in DECISIONS.md.
+
 ## 2026-11-30 (Bag)
 - Bag page. One permanent bag. Add or remove decks with a filterable list, and see every token the bag's decks need, each with the decks that need it.
 - Migration `b4c1d2e3f405` removes game nights and packed-token ticks (`bag_session`, `bag_token_packed`, `game.session_id`). `bag_deck` now holds decks directly.

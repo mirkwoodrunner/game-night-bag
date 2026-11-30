@@ -1,0 +1,40 @@
+<form method="post" class="stack" action="{{ action }}">
+  <label for="deck_id">Deck</label>
+  <select id="deck_id" name="deck_id" required>
+    <option value="">Choose a deck</option>
+    {% if bag_decks %}
+    <optgroup label="In the bag">
+      {% for d in bag_decks %}<option value="{{ d.id }}"{% if game and game.deck_id == d.id %} selected{% endif %}>{{ d.name }}</option>{% endfor %}
+    </optgroup>
+    {% endif %}
+    <optgroup label="{{ 'Other decks' if bag_decks else 'All decks' }}">
+      {% for d in other_decks %}<option value="{{ d.id }}"{% if game and game.deck_id == d.id %} selected{% endif %}>{{ d.name }}</option>{% endfor %}
+    </optgroup>
+  </select>
+
+  <fieldset class="segmented">
+    <legend>Result</legend>
+    {% for r in ("win", "loss", "draw") %}
+    <label><input type="radio" name="result" value="{{ r }}" required{% if game and game.result == r %} checked{% endif %}><span>{{ r | capitalize }}</span></label>
+    {% endfor %}
+  </fieldset>
+
+  <div class="row-2">
+    <div class="stack">
+      <label for="pod_size">Pod size</label>
+      <input id="pod_size" name="pod_size" type="number" inputmode="numeric" min="2" max="10" value="{{ game.pod_size if game else 4 }}" required>
+    </div>
+    <div class="stack">
+      <label for="turn_count">Turns (optional)</label>
+      <input id="turn_count" name="turn_count" type="number" inputmode="numeric" min="1" max="99" value="{{ game.turn_count if game and game.turn_count else '' }}">
+    </div>
+  </div>
+
+  <label for="date">Date</label>
+  <input id="date" name="date" type="date" value="{{ game.date.isoformat() if game else form_date }}" required>
+  <label for="winner_note">Who won (optional)</label>
+  <input id="winner_note" name="winner_note" placeholder="Sam with Atraxa" value="{{ game.winner_note or '' if game else '' }}">
+  <label for="notes">Notes (optional)</label>
+  <textarea id="notes" name="notes" rows="2">{{ game.notes or '' if game else '' }}</textarea>
+  <button type="submit">{{ submit_label }}</button>
+</form>
