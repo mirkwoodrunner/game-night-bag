@@ -3,8 +3,8 @@ services:
     name: game-night-bag
     runtime: python
     plan: free
-    # Set this to the Render region closest to your Neon project's region.
-    region: oregon
+    # Matches the Neon project region (AWS us-east-2, Ohio).
+    region: ohio
     buildCommand: pip install -r requirements.txt
     # Migrations run before gunicorn starts. See docs/DECISIONS.md.
     startCommand: flask --app app db upgrade && gunicorn "app:create_app()"
