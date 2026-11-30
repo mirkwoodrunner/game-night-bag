@@ -58,7 +58,7 @@ Accept Moxfield plain text and MTGO export. Handle these:
 - `1 Sol Ring`, `1x Sol Ring`
 - Set and collector info, like `1 Sol Ring (CMM) 400 *F*`
 - Split and double-faced names like `Fable of the Mirror-Breaker // Reflection of Kiki-Jiki`
-- Section headers like `Commander`, `COMMANDER:`, `SIDEBOARD:`, and blank lines between sections. A blank line ends a section. Cards under a commander header get `is_commander = true`. Sideboard cards count as deck cards. Maybeboard, considering and tokens sections are skipped.
+- Section headers like `Commander`, `COMMANDER:`, `SIDEBOARD:`, and blank lines between sections. A blank line ends a section. Cards under a commander header get `is_commander = true`. Sideboard, maybeboard, considering and tokens sections are skipped. The Moxfield import also uses only the `commanders` and `mainboard` boards.
 - Report unresolved names to the user instead of dropping them silently. They stay on the deck with no `oracle_id` and show on the deck page.
 
 ## Moxfield deck sync (critical feature)

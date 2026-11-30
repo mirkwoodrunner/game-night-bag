@@ -8,7 +8,7 @@ HEADER = re.compile(
     r"^(?:about|commanders?|companions?|deck|main(?:board)?|sideboard|maybeboard|considering|tokens?)\s*:?\s*$",
     re.IGNORECASE,
 )
-SKIPPED_SECTIONS = {"maybeboard", "considering", "tokens", "token", "about"}
+SKIPPED_SECTIONS = {"sideboard", "maybeboard", "considering", "tokens", "token", "about"}
 CARD = re.compile(
     r"^(?:(?P<qty>\d+)\s*x?\s+)?"          # 1 , 1x , or no quantity
     r"(?P<name>.+?)"

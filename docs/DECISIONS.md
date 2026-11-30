@@ -72,3 +72,7 @@ Captured in `tests/fixtures/scryfall/`. These corrected the first draft of the r
 - **Lookups run during the request.** A 100-card deck took about 3 seconds against real Scryfall. Not worth a background job at this size.
 - **If Scryfall is down,** the deck and its cards are still saved and the page says to re-lookup later.
 - **Toph check.** The app found 9 tokens plus Experience for the Toph deck. Moxfield lists 19 names, but the rest are cards Moxfield shows alongside tokens (Urza's Saga, Castle Doom and similar), not tokens.
+
+## 2026-11-30 Skip sideboard and maybeboard
+
+Chris's choice. Only commander and main deck cards count, in pasted lists and in the Moxfield import. Risk: a list that puts the commander under a `SIDEBOARD:` header would lose it. Moxfield and the usual MTGO exports use a commander header or none, so this hasn't come up.

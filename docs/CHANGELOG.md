@@ -7,6 +7,7 @@
 - New migration adds `card.lookup_key`.
 - Corrected Scryfall rules in CLAUDE.md after testing real responses (front-face lookups, helper cards matched by name, Experience added).
 - Favicon added.
+- Sideboard cards are skipped, like maybeboard.
 
 ## 2026-11-30
 - Set Render region to ohio to match Neon.

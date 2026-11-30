@@ -28,7 +28,12 @@ def test_moxfield_sections():
 def test_mtgo_sections():
     text = "COMMANDER:\n1 Toph, the First Metalbender\n\n1 Sol Ring\n\nSIDEBOARD:\n1 Swords to Plowshares\n"
     d = parse_decklist(text)
-    assert names(d) == [(1, "Toph, the First Metalbender", True), (1, "Sol Ring", False), (1, "Swords to Plowshares", False)]
+    assert names(d) == [(1, "Toph, the First Metalbender", True), (1, "Sol Ring", False)]
+
+
+def test_sideboard_skipped_then_blank_line_returns_to_main():
+    d = parse_decklist("1 Sol Ring\nSideboard\n1 Swords to Plowshares\n\n1 Arcane Signet")
+    assert names(d) == [(1, "Sol Ring", False), (1, "Arcane Signet", False)]
 
 
 def test_partner_commanders_and_blank_line_ends_section():
