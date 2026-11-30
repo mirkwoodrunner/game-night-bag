@@ -24,7 +24,7 @@ class FakeScryfall:
     def __init__(self):
         self.by_id, self.by_key = {}, {}
         for f in ("collection_by_name.json", "collection_related_by_id.json", "collection_name_forms.json",
-                  "collection_fable_parts_by_id.json", "collection_experience.json"):
+                  "collection_fable_parts_by_id.json", "collection_experience.json", "collection_room_card.json"):
             for c in load(f)["data"]:
                 self.by_id[c["id"]] = c
                 if c.get("layout") not in ("token", "double_faced_token", "emblem"):
@@ -40,7 +40,7 @@ class FakeScryfall:
                 card = self.by_id.get(ident["id"])
             else:
                 # Real Scryfall misses "A // B" names, so the fake does too.
-                card = None if " // " in ident["name"] else self.by_key.get(lookup_key(ident["name"]))
+                card = None if "/" in ident["name"] else self.by_key.get(lookup_key(ident["name"]))
             (data.append(card) if card else not_found.append(ident))
         return FakeResponse(200, {"object": "list", "data": data, "not_found": not_found})
 
