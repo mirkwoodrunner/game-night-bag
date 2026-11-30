@@ -95,3 +95,13 @@ def test_resolve_names_caches_and_handles_name_forms(app):
         db.session.commit()
         resolve_names(["Tireless Tracker"], client=client)
         assert len(fake.calls) > calls_before  # stale, refetched
+
+
+def test_child_parts_follow_rules_text():
+    from app.scryfall import child_part_ids
+    related = {c["name"]: c for c in load("collection_related_by_id.json")["data"]}
+    children = {c["id"]: c["name"] for c in load("collection_child_tokens_by_id.json")["data"]}
+    assert sorted(children[i] for i in child_part_ids(related["Undercity // The Initiative"])) == ["Skeleton", "Treasure"]
+    assert [children[i] for i in child_part_ids(related["Tomb of Annihilation"])] == ["The Atropal"]
+    assert child_part_ids(related["Treasure"]) == []  # lists Goblin Shaman and Smaug, which make Treasure
+    assert child_part_ids(related["The Monarch"]) == []
