@@ -104,3 +104,12 @@ Found when Chris pasted a real list.
 - **One migration for both.** `b4c1d2e3f405` drops `bag_session`, `bag_token_packed`, the old `bag_deck` and `game.session_id`, then creates the new `bag_deck`. It was edited in place before it was ever deployed. The dropped tables were empty in Neon. Tested on Postgres from the deployed `fece0b92edb4` state with a deck and a game present. Both survived, and the downgrade works.
 - **Deck picker on its own page.** 53 decks is too long to pick from inline on a phone. A checkbox list with a filter box and a sticky Save button replaces the bag's contents in one post. Alternative was add buttons per deck on the Bag page, which means a reload for every deck.
 - **Hidden tokens are left out.** A token needed by several decks shows once with every deck listed. Decks with unresolved cards get a warning, because their token list may be short.
+
+## 2026-11-30 Games page
+
+- **Decks in the bag are listed first** in the deck dropdown, in their own group, since those are the decks being played. Alternative was a filter box like the bag picker, but a native select is quicker one-handed and phones show it as a full-screen list.
+- **Result as three big buttons** (styled radio inputs), not a dropdown. It's the one field set every game.
+- **The form keeps the last logged date** so several games from one night don't each need the date changed. Pod size defaults to 4 every time. Remembering the last pod size was considered and skipped as unasked-for.
+- **Edit and delete.** Chris asked for both. Edit reuses the log form (`games/_form.html`) filled in. Deleting a deck is still refused while it has games, so deleting its games first is the way to remove a deck with history.
+- **History shows the latest 100.** Enough for a long time at one person's pace, and keeps the page light on a phone. No paging yet.
+- **No migration.** The `Game` table already had every field.

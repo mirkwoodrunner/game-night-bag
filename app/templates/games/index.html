@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Games · Game Night Bag{% endblock %}
+{% block content %}
+<h1>Games</h1>
+
+{% with action=url_for('games.log'), game=None, submit_label="Log game" %}{% include "games/_form.html" %}{% endwith %}
+
+<h2>Records</h2>
+{% if not records %}<p class="muted">No games logged yet.</p>{% else %}
+<table class="records">
+  <thead><tr><th>Deck</th><th>W</th><th>L</th><th>D</th><th>Win %</th></tr></thead>
+  <tbody>
+    {% for r in records %}
+    <tr>
+      <td><a href="{{ url_for('decks.detail', deck_id=r.deck.id) }}">{{ r.deck.name }}</a></td>
+      <td>{{ r.wins }}</td><td>{{ r.losses }}</td><td>{{ r.draws }}</td><td>{{ r.win_pct }}%</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+<h2>History{% if total_games > history_limit %} <span class="muted">(latest {{ history_limit }} of {{ total_games }})</span>{% endif %}</h2>
+<ul class="list">
+  {% for g, deck_name in history %}
+  <li class="token">
+    <div>
+      <strong><span class="result {{ g.result }}">{{ g.result | capitalize }}</span> {{ deck_name }}</strong>
+      <span class="muted">{{ g.date.strftime("%b %-d, %Y") }} · {{ g.pod_size }} players{% if g.turn_count %} · {{ g.turn_count }} turns{% endif %}{% if g.winner_note %} · Won by {{ g.winner_note }}{% endif %}</span>
+      {% if g.notes %}<span class="muted">{{ g.notes }}</span>{% endif %}
+    </div>
+    <div class="actions">
+      <a class="button secondary" href="{{ url_for('games.edit', game_id=g.id) }}">Edit</a>
+      <form method="post" action="{{ url_for('games.delete', game_id=g.id) }}" onsubmit="return confirm('Delete this game?')">
+        <button type="submit" class="secondary">Delete</button>
+      </form>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

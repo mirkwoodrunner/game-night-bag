@@ -24,6 +24,7 @@ def create_app(overrides=None):
     from .auth import bp as auth_bp, require_login
     from .bag_views import bp as bag_bp
     from .deck_views import bp as decks_bp
+    from .game_views import bp as games_bp
     from .import_api import bp as import_bp
     from .sync_views import bp as sync_bp
     from .views import bp as views_bp
@@ -32,6 +33,7 @@ def create_app(overrides=None):
     app.register_blueprint(views_bp)
     app.register_blueprint(bag_bp)
     app.register_blueprint(decks_bp)
+    app.register_blueprint(games_bp)
     app.register_blueprint(import_bp)
     app.register_blueprint(sync_bp)
     app.before_request(require_login)

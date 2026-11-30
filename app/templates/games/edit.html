@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Edit game · Game Night Bag{% endblock %}
+{% block content %}
+<h1>Edit game</h1>
+{% with action=url_for('games.edit', game_id=game.id), submit_label="Save" %}{% include "games/_form.html" %}{% endwith %}
+<a class="button secondary" href="{{ url_for('games.index') }}">Cancel</a>
+{% endblock %}

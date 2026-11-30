@@ -2,7 +2,7 @@
 
 A small personal web app for game night. It tracks which Commander decks are packed, which tokens those decks need, and game results per deck.
 
-Status: login, deploy setup, the Decks page, Moxfield sync and the Bag page work. The Games page is a placeholder for now.
+Status: every page in the plan works. That covers login, Decks with Scryfall token lookup, Moxfield sync, Bag and Games.
 
 ## Run it on your computer
 
