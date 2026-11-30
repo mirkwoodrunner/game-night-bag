@@ -48,6 +48,8 @@ def check_password(given):
 def require_login():
     if request.endpoint in PUBLIC_ENDPOINTS:
         return None
+    if request.endpoint and request.endpoint.startswith("import_api."):
+        return None  # checked with IMPORT_KEY in app/import_api.py
     if session.get("logged_in"):
         return None
     return redirect(url_for("auth.login", next=request.path))

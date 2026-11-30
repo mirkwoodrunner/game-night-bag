@@ -17,6 +17,8 @@ class Deck(db.Model):
     moxfield_id: Mapped[str | None] = mapped_column(String(64), unique=True)
     moxfield_url: Mapped[str | None] = mapped_column(String(300))
     last_synced_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    moxfield_updated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # Moxfield's lastUpdatedAtUtc
+    moxfield_missing_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # set when gone from the sync
     decklist_text: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)

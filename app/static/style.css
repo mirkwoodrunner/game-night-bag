@@ -33,3 +33,9 @@ h2 { font-size: 1.2rem; margin: 24px 0 8px; }
 textarea { width: 100%; font-family: ui-monospace, monospace; }
 details { margin-top: 16px; }
 summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+.danger { background: #8b2f2a; color: #fff; }
+.danger-zone { margin-top: 32px; }
+.tag.warn { background: #8b2f2a; color: #fff; }
+.flash p { margin: 0; }
+ol { padding-left: 20px; }
+ol li { margin: 6px 0; }

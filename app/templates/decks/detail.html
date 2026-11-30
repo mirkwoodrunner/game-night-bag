@@ -3,6 +3,18 @@
 {% block content %}
 <h1>{{ deck.name }}</h1>
 <p class="muted">{{ deck.commander or "No commander set" }}</p>
+{% if deck.moxfield_id %}
+<p class="muted">Synced from <a href="{{ deck.moxfield_url }}">Moxfield</a>{% if deck.last_synced_at %} on {{ deck.last_synced_at.strftime("%b %-d, %Y") }}{% endif %}.</p>
+{% endif %}
+{% if deck.moxfield_missing_at %}
+<div class="flash error stack">
+  <p>This deck wasn't in the last Moxfield sync. It may be private, deleted or no longer Commander on Moxfield.</p>
+  <div class="actions">
+    <form method="post" action="{{ url_for('decks.unlink', deck_id=deck.id) }}"><button type="submit" class="secondary">Keep, stop syncing</button></form>
+    <form method="post" action="{{ url_for('decks.delete', deck_id=deck.id) }}" onsubmit='return confirm({{ ("Delete " ~ deck.name ~ "? This cannot be undone.")|tojson }})'><button type="submit" class="danger">Delete deck</button></form>
+  </div>
+</div>
+{% endif %}
 <p>Record {{ record.get('win', 0) }} W · {{ record.get('loss', 0) }} L · {{ record.get('draw', 0) }} D</p>
 <div class="actions">
   <a class="button secondary" href="{{ url_for('decks.edit', deck_id=deck.id) }}">Edit</a>

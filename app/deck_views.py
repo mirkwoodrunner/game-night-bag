@@ -4,7 +4,7 @@ from sqlalchemy import func
 from .decks import relookup, replace_cards, unresolved_names
 from .extensions import db
 from .importers.decklist import parse_decklist
-from .models import Deck, DeckCard, DeckToken, Game, Token
+from .models import BagDeck, Deck, DeckCard, DeckToken, Game, Token
 from .scryfall import ScryfallError, default_client, display_labels, upsert_token
 
 bp = Blueprint("decks", __name__, url_prefix="/decks")
@@ -152,3 +152,29 @@ def add_token(deck_id):
         dt.hidden = False
     db.session.commit()
     return redirect(url_for("decks.detail", deck_id=deck.id) + "#tokens")
+
+
+@bp.post("/<int:deck_id>/delete")
+def delete(deck_id):
+    deck = _deck_or_404(deck_id)
+    if Game.query.filter_by(deck_id=deck.id).count():
+        flash("This deck has logged games, so it can't be deleted. Use Keep, stop syncing instead.", "error")
+        return redirect(url_for("decks.detail", deck_id=deck.id))
+    for model in (DeckToken, DeckCard, BagDeck):
+        model.query.filter_by(deck_id=deck.id).delete()
+    db.session.delete(deck)
+    db.session.commit()
+    flash(f"Deleted {deck.name}.", "ok")
+    return redirect(url_for("decks.index"))
+
+
+@bp.post("/<int:deck_id>/unlink")
+def unlink(deck_id):
+    """Keep the deck as a normal pasted deck. Syncing will no longer touch it."""
+    deck = _deck_or_404(deck_id)
+    deck.moxfield_id = None
+    deck.moxfield_updated_at = None
+    deck.moxfield_missing_at = None
+    db.session.commit()
+    flash(f"{deck.name} is no longer synced from Moxfield.", "ok")
+    return redirect(url_for("decks.detail", deck_id=deck.id))

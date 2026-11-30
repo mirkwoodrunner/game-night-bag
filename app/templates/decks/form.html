@@ -2,6 +2,9 @@
 {% block title %}{{ "Edit" if deck else "Add" }} deck · Game Night Bag{% endblock %}
 {% block content %}
 <h1>{{ "Edit " ~ deck.name if deck else "Add deck" }}</h1>
+{% if deck and deck.moxfield_id %}
+<p class="flash">This deck syncs from Moxfield. The next sync replaces this card list with Moxfield's. Hidden and hand-added tokens stay.</p>
+{% endif %}
 <form method="post" class="stack">
   <label for="name">Deck name</label>
   <input id="name" name="name" value="{{ name }}" required>
@@ -11,4 +14,10 @@
   <button type="submit">Save</button>
   {% if deck %}<a class="button secondary" href="{{ url_for('decks.detail', deck_id=deck.id) }}">Cancel</a>{% endif %}
 </form>
+{% if deck %}
+<form method="post" action="{{ url_for('decks.delete', deck_id=deck.id) }}" class="stack danger-zone" onsubmit='return confirm({{ ("Delete " ~ deck.name ~ "? This cannot be undone.")|tojson }})'>
+  <button type="submit" class="danger">Delete deck</button>
+  <p class="muted">Only decks with no logged games can be deleted.{% if deck.moxfield_id %} A synced deck that's still public on Moxfield comes back on the next sync.{% endif %}</p>
+</form>
+{% endif %}
 {% endblock %}

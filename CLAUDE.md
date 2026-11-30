@@ -28,11 +28,11 @@ Never commit secrets. Keep `.env` in `.gitignore`. Provide `.env.example` with p
 
 ## Auth
 
-Single user. One login page that checks `APP_PASSWORD` with `hmac.compare_digest`. Store a signed session flag. Every route except `/login` and `/healthz` requires login. Add a simple lockout after 10 failed attempts in 15 minutes (in-memory is fine).
+Single user. One login page that checks `APP_PASSWORD` with `hmac.compare_digest`. Store a signed session flag. Every route except `/login`, `/healthz`, the manifest, the favicon, static files and the key-protected import API requires login. Add a simple lockout after 10 failed attempts in 15 minutes (in-memory is fine).
 
 ## Data model
 
-- `Deck` id, name, commander (text), moxfield_id (nullable, unique, Moxfield `publicId`), moxfield_url (nullable), last_synced_at (nullable), decklist_text, created_at, updated_at
+- `Deck` id, name, commander (text), moxfield_id (nullable, unique, Moxfield `publicId`), moxfield_url (nullable), last_synced_at (nullable), moxfield_updated_at (nullable, Moxfield's `lastUpdatedAtUtc`, used to skip unchanged decks), moxfield_missing_at (nullable, set when a synced deck is gone from the sync), decklist_text, created_at, updated_at
 - `DeckCard` id, deck_id, name, quantity, oracle_id (nullable until resolved), is_commander
 - `Card` oracle_id (pk), name, lookup_key (front face, lowercased, accents removed, indexed), type_line, related_tokens (JSON list of token oracle_ids), fetched_at. Cache of Scryfall lookups.
 - `Token` oracle_id (pk), label (readable, like "1/1 white Soldier"), name, type_line, power, toughness, colors, oracle_text, image_url
@@ -67,18 +67,21 @@ This is the most important feature. Feasibility is proven in phase 0 before othe
 
 Goal: pull every public Commander-format deck by Moxfield user `mirkwoodrunner` into the app, and keep it in sync. Chris keeps exactly his EDH folder decks public, so this set stands in for the folder. See DECISIONS.md for why the folder itself is not used.
 
-Approach: a bookmarklet that Chris runs on moxfield.com. No Moxfield login is needed.
-1. Running in his browser, it lists his public decks with `GET https://api2.moxfield.com/v2/decks/search-sfw` and keeps those with `format == "commander"`.
-2. For each kept deck it fetches `GET https://api2.moxfield.com/v3/decks/all/{publicId}`.
-3. It POSTs the result to `POST /api/import/moxfield` on this app.
-4. The app upserts decks by Moxfield public id, replaces their card lists, re-runs token lookup, and reports added, updated and unchanged decks. Decks no longer in the public Commander set are flagged for Chris to confirm, never deleted automatically.
+Approach: a bookmarklet that Chris runs on moxfield.com. No Moxfield login is needed. The app builds the bookmarklet on the `/sync` page from `app/templates/sync/bookmarklet.js`, with the app's address and `IMPORT_KEY` filled in.
+1. It calls `POST /api/import/moxfield/ping` until the app answers, to ride out Render cold starts (up to 2 minutes).
+2. It lists his public decks with `GET https://api2.moxfield.com/v2/decks/search-sfw`, page by page.
+3. It posts the list to `POST /api/import/moxfield/check`. The app keeps `format == "commander"` decks and answers which are new or changed, by comparing `lastUpdatedAtUtc` with `Deck.moxfield_updated_at`.
+4. For each of those it fetches `GET https://api2.moxfield.com/v3/decks/all/{publicId}` and posts it to `POST /api/import/moxfield/deck`, one deck per request, so each request stays well under gunicorn's 30 second timeout. A failed deck is reported and the rest continue.
+5. It posts every seen public id to `POST /api/import/moxfield/finish`. Synced decks not in that list get `moxfield_missing_at` set and are flagged for Chris on the deck page and the Sync page, where he picks "Delete deck" or "Keep, stop syncing". Never deleted automatically.
+
+The deck endpoint upserts by Moxfield public id. A pasted deck with no Moxfield id and the same name (case-insensitive) is linked instead of duplicated. It replaces the card list (commanders and mainboard only), rebuilds `decklist_text`, and re-runs token lookup. Hidden and manual tokens survive. If Scryfall fails, the cards are still saved and a warning is returned.
 
 Endpoint details and response shapes are in DECISIONS.md.
 
 Rules:
 - Moxfield has no official public API. The endpoints above are undocumented and may change. Document any change in DECISIONS.md.
 - The server never logs in to Moxfield, never calls Moxfield, and never stores Moxfield passwords, cookies or tokens. Moxfield's Cloudflare returns 403 to server requests anyway.
-- The import endpoint takes an `IMPORT_KEY` env var sent as a header. Allow CORS only from `https://moxfield.com` and `https://www.moxfield.com`, only on that endpoint.
+- The import endpoints (`/api/import/moxfield/*`) check the `X-Import-Key` header against `IMPORT_KEY` with `hmac.compare_digest`, not the login session. They return 503 when `IMPORT_KEY` is unset. Allow CORS only from `https://moxfield.com` and `https://www.moxfield.com`, only on those endpoints. Preflight `OPTIONS` needs no key.
 - Keep Moxfield parsing in `app/importers/moxfield.py`. If the payload shape changes, fail with a clear message, and pasted decklists still work.
 - Throttle requests in the bookmarklet (at least 500 ms between deck fetches).
 - If any step would require getting around Cloudflare or bot protection, stop and ask Chris.
@@ -87,7 +90,8 @@ Rules:
 ## UI
 
 - Phone-first. 44 px tap targets, 16 px inputs, works one-handed at a game table.
-- Pages: Bag (active session, packed decks, token checklist grouped with the decks that need each token), Decks (list, add, edit, re-lookup tokens), Deck detail (cards, tokens, record), Games (log form, history, records per deck).
+- Pages: Bag (active session, packed decks, token checklist grouped with the decks that need each token), Decks (list, add, edit, delete, re-lookup tokens), Deck detail (cards, tokens, record, sync status), Sync (bookmarklet, synced and missing decks), Games (log form, history, records per deck).
+- A deck can be deleted only if it has no logged games.
 - Add a web app manifest so the site can be added to a phone home screen.
 
 ## Commands

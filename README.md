@@ -2,7 +2,7 @@
 
 A small personal web app for game night. It tracks which Commander decks are packed, which tokens those decks need, and game results per deck.
 
-Status: login, deploy setup and the Decks page work. The Bag and Games pages are placeholders for now. Moxfield sync is not built yet.
+Status: login, deploy setup, the Decks page and Moxfield sync work. The Bag and Games pages are placeholders for now.
 
 ## Run it on your computer
 
@@ -79,3 +79,11 @@ The app runs on Render's free tier with a Postgres database on Neon.
 The free service sleeps after about 15 minutes idle. The first visit afterward takes 30 to 60 seconds.
 
 On your phone, open the site and use **Add to Home Screen** to get an app icon.
+
+## Sync decks from Moxfield
+
+1. On a computer, log in and open **Decks**, then **Sync**.
+2. Drag the **GNB Sync** button to your bookmarks bar.
+3. Open any moxfield.com page and click the bookmark. A box in the corner shows progress.
+
+The first sync looks up every card on Scryfall and can take several minutes. Later syncs skip decks that haven't changed on Moxfield. If you change `IMPORT_KEY` on Render, drag a new bookmark.

@@ -1,0 +1,821 @@
+{
+ "pageNumber": 2,
+ "pageSize": 12,
+ "totalResults": 101,
+ "totalPages": 9,
+ "data": [
+  {
+   "id": "7gRRRb",
+   "name": "Toph Modular Eggs",
+   "hasPrimer": false,
+   "format": "commander",
+   "areCommentsEnabled": true,
+   "visibility": "public",
+   "publicUrl": "https://moxfield.com/decks/bH0xSpSKeUODTOm3CJqIYw",
+   "publicId": "bH0xSpSKeUODTOm3CJqIYw",
+   "likeCount": 0,
+   "viewCount": 80,
+   "commentCount": 0,
+   "sfwCommentCount": 0,
+   "bookmarkCount": 0,
+   "isLegal": true,
+   "authorsCanEdit": false,
+   "isShared": false,
+   "mainCardId": "8RbZ4",
+   "mainCardIdIsCardFace": false,
+   "mainCardIdIsBackFace": false,
+   "createdByUser": {
+    "userName": "mirkwoodrunner",
+    "displayName": "mirkwoodrunner",
+    "badges": []
+   },
+   "authors": [
+    {
+     "userName": "mirkwoodrunner",
+     "displayName": "mirkwoodrunner",
+     "badges": []
+    }
+   ],
+   "createdAtUtc": "2025-12-11T01:09:56.34Z",
+   "lastUpdatedAtUtc": "2026-11-18T01:35:33.47Z",
+   "mainboardCount": 100,
+   "sideboardCount": 0,
+   "maybeboardCount": 2,
+   "hubNames": [],
+   "colors": [
+    "W",
+    "R",
+    "G"
+   ],
+   "colorPercentages": {
+    "white": 0.39,
+    "blue": 0,
+    "black": 0,
+    "red": 0.3,
+    "green": 0.32
+   },
+   "colorIdentity": [
+    "W",
+    "R",
+    "G"
+   ],
+   "colorIdentityPercentages": {
+    "white": 0.36,
+    "blue": 0,
+    "black": 0,
+    "red": 0.29,
+    "green": 0.35
+   },
+   "commanders": [],
+   "signatureSpells": [],
+   "bracket": 3,
+   "userBracket": 3,
+   "autoBracket": 3,
+   "ignoreBrackets": false
+  },
+  {
+   "id": "P6z81p",
+   "name": "Iroh Learns",
+   "hasPrimer": false,
+   "format": "commander",
+   "areCommentsEnabled": true,
+   "visibility": "public",
+   "publicUrl": "https://moxfield.com/decks/4tU9n0bISEScoHxE1paaBQ",
+   "publicId": "4tU9n0bISEScoHxE1paaBQ",
+   "likeCount": 0,
+   "viewCount": 50,
+   "commentCount": 0,
+   "sfwCommentCount": 0,
+   "bookmarkCount": 0,
+   "isLegal": true,
+   "authorsCanEdit": false,
+   "isShared": false,
+   "mainCardId": "J7gKp",
+   "mainCardIdIsCardFace": false,
+   "mainCardIdIsBackFace": false,
+   "createdByUser": {
+    "userName": "mirkwoodrunner",
+    "displayName": "mirkwoodrunner",
+    "badges": []
+   },
+   "authors": [
+    {
+     "userName": "mirkwoodrunner",
+     "displayName": "mirkwoodrunner",
+     "badges": []
+    }
+   ],
+   "createdAtUtc": "2025-11-30T20:31:17.93Z",
+   "lastUpdatedAtUtc": "2026-11-16T01:51:28.683Z",
+   "mainboardCount": 100,
+   "sideboardCount": 0,
+   "maybeboardCount": 1,
+   "hubNames": [],
+   "colors": [
+    "U",
+    "R",
+    "G"
+   ],
+   "colorPercentages": {
+    "white": 0,
+    "blue": 0.39,
+    "black": 0,
+    "red": 0.32,
+    "green": 0.29
+   },
+   "colorIdentity": [
+    "U",
+    "R",
+    "G"
+   ],
+   "colorIdentityPercentages": {
+    "white": 0,
+    "blue": 0.38,
+    "black": 0,
+    "red": 0.32,
+    "green": 0.3
+   },
+   "commanders": [],
+   "signatureSpells": [],
+   "bracket": 2,
+   "autoBracket": 2,
+   "ignoreBrackets": false
+  },
+  {
+   "id": "3jnJbR",
+   "name": "Damia Momia",
+   "hasPrimer": false,
+   "format": "commander",
+   "areCommentsEnabled": true,
+   "visibility": "public",
+   "publicUrl": "https://moxfield.com/decks/L8W51b3gFku4AMC0dXM_xg",
+   "publicId": "L8W51b3gFku4AMC0dXM_xg",
+   "likeCount": 0,
+   "viewCount": 30,
+   "commentCount": 0,
+   "sfwCommentCount": 0,
+   "bookmarkCount": 0,
+   "isLegal": true,
+   "authorsCanEdit": false,
+   "isShared": false,
+   "mainCardId": "EJOdm",
+   "mainCardIdIsCardFace": false,
+   "mainCardIdIsBackFace": false,
+   "createdByUser": {
+    "userName": "mirkwoodrunner",
+    "displayName": "mirkwoodrunner",
+    "badges": []
+   },
+   "authors": [
+    {
+     "userName": "mirkwoodrunner",
+     "displayName": "mirkwoodrunner",
+     "badges": []
+    }
+   ],
+   "createdAtUtc": "2026-07-26T23:16:20.197Z",
+   "lastUpdatedAtUtc": "2026-11-16T01:32:38.86Z",
+   "mainboardCount": 100,
+   "sideboardCount": 0,
+   "maybeboardCount": 152,
+   "hubNames": [],
+   "colors": [
+    "U",
+    "B",
+    "G"
+   ],
+   "colorPercentages": {
+    "white": 0,
+    "blue": 0.33,
+    "black": 0.26,
+    "red": 0,
+    "green": 0.41
+   },
+   "colorIdentity": [
+    "U",
+    "B",
+    "G"
+   ],
+   "colorIdentityPercentages": {
+    "white": 0,
+    "blue": 0.33,
+    "black": 0.29,
+    "red": 0,
+    "green": 0.38
+   },
+   "commanders": [],
+   "signatureSpells": [],
+   "bracket": 2,
+   "userBracket": 2,
+   "autoBracket": 2,
+   "ignoreBrackets": false
+  },
+  {
+   "id": "xGnWR",
+   "name": "Hapatra",
+   "hasPrimer": false,
+   "format": "commander",
+   "areCommentsEnabled": true,
+   "visibility": "public",
+   "publicUrl": "https://moxfield.com/decks/aBCBe_Ksq0mnFraXJtNj8w",
+   "publicId": "aBCBe_Ksq0mnFraXJtNj8w",
+   "likeCount": 0,
+   "viewCount": 97,
+   "commentCount": 0,
+   "sfwCommentCount": 0,
+   "bookmarkCount": 0,
+   "isLegal": true,
+   "authorsCanEdit": false,
+   "isShared": false,
+   "mainCardId": "EPw8m",
+   "mainCardIdIsCardFace": false,
+   "mainCardIdIsBackFace": false,
+   "createdByUser": {
+    "userName": "mirkwoodrunner",
+    "displayName": "mirkwoodrunner",
+    "badges": []
+   },
+   "authors": [
+    {
+     "userName": "mirkwoodrunner",
+     "displayName": "mirkwoodrunner",
+     "badges": []
+    }
+   ],
+   "createdAtUtc": "2022-04-28T13:41:14.043Z",
+   "lastUpdatedAtUtc": "2026-11-16T01:30:11.7Z",
+   "mainboardCount": 100,
+   "sideboardCount": 0,
+   "maybeboardCount": 7,
+   "hubNames": [],
+   "colors": [
+    "B",
+    "G"
+   ],
+   "colorPercentages": {
+    "white": 0,
+    "blue": 0,
+    "black": 0.57,
+    "red": 0,
+    "green": 0.43
+   },
+   "colorIdentity": [
+    "B",
+    "G"
+   ],
+   "colorIdentityPercentages": {
+    "white": 0,
+    "blue": 0,
+    "black": 0.56,
+    "red": 0,
+    "green": 0.44
+   },
+   "commanders": [],
+   "signatureSpells": [],
+   "bracket": 2,
+   "userBracket": 2,
+   "autoBracket": 2,
+   "ignoreBrackets": false
+  },
+  {
+   "id": "M2rZoe",
+   "name": "UW Fams v2.0",
+   "hasPrimer": false,
+   "format": "pauper",
+   "areCommentsEnabled": true,
+   "visibility": "public",
+   "publicUrl": "https://moxfield.com/decks/S96hAWJiNHKdPcuUKfKsgQ",
+   "publicId": "S96hAWJiNHKdPcuUKfKsgQ",
+   "likeCount": 0,
+   "viewCount": 2,
+   "commentCount": 0,
+   "sfwCommentCount": 0,
+   "bookmarkCount": 0,
+   "isLegal": true,
+   "authorsCanEdit": false,
+   "isShared": false,
+   "mainCardId": "LK6qa",
+   "mainCardIdIsCardFace": false,
+   "mainCardIdIsBackFace": false,
+   "createdByUser": {
+    "userName": "mirkwoodrunner",
+    "displayName": "mirkwoodrunner",
+    "badges": []
+   },
+   "authors": [
+    {
+     "userName": "mirkwoodrunner",
+     "displayName": "mirkwoodrunner",
+     "badges": []
+    }
+   ],
+   "createdAtUtc": "2026-11-15T08:20:44.77Z",
+   "lastUpdatedAtUtc": "2026-11-15T08:28:03.67Z",
+   "mainboardCount": 60,
+   "sideboardCount": 15,
+   "maybeboardCount": 0,
+   "hubNames": [],
+   "colors": [
+    "W",
+    "U"
+   ],
+   "colorPercentages": {
+    "white": 0.29,
+    "blue": 0.71,
+    "black": 0,
+    "red": 0,
+    "green": 0
+   },
+   "colorIdentity": [
+    "W",
+    "U",
+    "B"
+   ],
+   "colorIdentityPercentages": {
+    "white": 0.33,
+    "blue": 0.62,
+    "black": 0.05,
+    "red": 0,
+    "green": 0
+   },
+   "commanders": [],
+   "signatureSpells": [],
+   "bracket": 2,
+   "autoBracket": 2,
+   "ignoreBrackets": false
+  },
+  {
+   "id": "zQzqRa",
+   "name": "White Robots v1.0",
+   "hasPrimer": false,
+   "format": "pauper",
+   "areCommentsEnabled": true,
+   "visibility": "public",
+   "publicUrl": "https://moxfield.com/decks/Nt6hAXVMI3WTv4XfLr0WtA",
+   "publicId": "Nt6hAXVMI3WTv4XfLr0WtA",
+   "likeCount": 0,
+   "viewCount": 3,
+   "commentCount": 0,
+   "sfwCommentCount": 0,
+   "bookmarkCount": 0,
+   "isLegal": true,
+   "authorsCanEdit": false,
+   "isShared": false,
+   "mainCardId": "oWgwZ",
+   "mainCardIdIsCardFace": false,
+   "mainCardIdIsBackFace": false,
+   "createdByUser": {
+    "userName": "mirkwoodrunner",
+    "displayName": "mirkwoodrunner",
+    "badges": []
+   },
+   "authors": [
+    {
+     "userName": "mirkwoodrunner",
+     "displayName": "mirkwoodrunner",
+     "badges": []
+    }
+   ],
+   "createdAtUtc": "2026-11-15T07:57:42.903Z",
+   "lastUpdatedAtUtc": "2026-11-15T07:58:14.49Z",
+   "mainboardCount": 60,
+   "sideboardCount": 15,
+   "maybeboardCount": 0,
+   "hubNames": [],
+   "colors": [
+    "W",
+    "R"
+   ],
+   "colorPercentages": {
+    "white": 0.92,
+    "blue": 0,
+    "black": 0,
+    "red": 0.08,
+    "green": 0
+   },
+   "colorIdentity": [
+    "W",
+    "R"
+   ],
+   "colorIdentityPercentages": {
+    "white": 0.93,
+    "blue": 0,
+    "black": 0,
+    "red": 0.07,
+    "green": 0
+   },
+   "commanders": [],
+   "signatureSpells": [],
+   "bracket": 2,
+   "autoBracket": 2,
+   "ignoreBrackets": false
+  },
+  {
+   "id": "xQm5ay",
+   "name": "whote infect",
+   "hasPrimer": false,
+   "format": "pauper",
+   "areCommentsEnabled": true,
+   "visibility": "public",
+   "publicUrl": "https://moxfield.com/decks/WGpsXlTiH0i_G1eiDBmi8w",
+   "publicId": "WGpsXlTiH0i_G1eiDBmi8w",
+   "likeCount": 0,
+   "viewCount": 0,
+   "commentCount": 0,
+   "sfwCommentCount": 0,
+   "bookmarkCount": 0,
+   "isLegal": true,
+   "authorsCanEdit": false,
+   "isShared": false,
+   "mainCardId": "Y28v4",
+   "mainCardIdIsCardFace": false,
+   "mainCardIdIsBackFace": false,
+   "createdByUser": {
+    "userName": "mirkwoodrunner",
+    "displayName": "mirkwoodrunner",
+    "badges": []
+   },
+   "authors": [
+    {
+     "userName": "mirkwoodrunner",
+     "displayName": "mirkwoodrunner",
+     "badges": []
+    }
+   ],
+   "createdAtUtc": "2026-11-15T06:24:27.253Z",
+   "lastUpdatedAtUtc": "2026-11-15T06:24:44.873Z",
+   "mainboardCount": 60,
+   "sideboardCount": 15,
+   "maybeboardCount": 0,
+   "hubNames": [],
+   "colors": [
+    "W"
+   ],
+   "colorPercentages": {
+    "white": 1,
+    "blue": 0,
+    "black": 0,
+    "red": 0,
+    "green": 0
+   },
+   "colorIdentity": [
+    "W"
+   ],
+   "colorIdentityPercentages": {
+    "white": 1,
+    "blue": 0,
+    "black": 0,
+    "red": 0,
+    "green": 0
+   },
+   "commanders": [],
+   "signatureSpells": [],
+   "bracket": 2,
+   "autoBracket": 2,
+   "ignoreBrackets": false
+  },
+  {
+   "id": "jar8R",
+   "name": "Nine-Fingers Keene Rogues and Ninjas",
+   "hasPrimer": false,
+   "format": "commander",
+   "areCommentsEnabled": true,
+   "visibility": "public",
+   "publicUrl": "https://moxfield.com/decks/L5jGexDAIkqXIdal7pGHkw",
+   "publicId": "L5jGexDAIkqXIdal7pGHkw",
+   "likeCount": 0,
+   "viewCount": 112,
+   "commentCount": 0,
+   "sfwCommentCount": 0,
+   "bookmarkCount": 0,
+   "isLegal": true,
+   "authorsCanEdit": false,
+   "isShared": false,
+   "mainCardId": "430oO",
+   "mainCardIdIsCardFace": false,
+   "mainCardIdIsBackFace": false,
+   "createdByUser": {
+    "userName": "mirkwoodrunner",
+    "displayName": "mirkwoodrunner",
+    "badges": []
+   },
+   "authors": [
+    {
+     "userName": "mirkwoodrunner",
+     "displayName": "mirkwoodrunner",
+     "badges": []
+    }
+   ],
+   "createdAtUtc": "2022-08-04T12:12:27.777Z",
+   "lastUpdatedAtUtc": "2026-11-11T02:11:37.55Z",
+   "mainboardCount": 100,
+   "sideboardCount": 0,
+   "maybeboardCount": 7,
+   "hubNames": [],
+   "colors": [
+    "U",
+    "B",
+    "G"
+   ],
+   "colorPercentages": {
+    "white": 0,
+    "blue": 0.47,
+    "black": 0.31,
+    "red": 0,
+    "green": 0.22
+   },
+   "colorIdentity": [
+    "U",
+    "B",
+    "G"
+   ],
+   "colorIdentityPercentages": {
+    "white": 0,
+    "blue": 0.44,
+    "black": 0.31,
+    "red": 0,
+    "green": 0.24
+   },
+   "commanders": [],
+   "signatureSpells": [],
+   "bracket": 3,
+   "userBracket": 3,
+   "autoBracket": 3,
+   "ignoreBrackets": false
+  },
+  {
+   "id": "zQb6l6",
+   "name": "Tam Superfriends",
+   "hasPrimer": false,
+   "format": "commander",
+   "areCommentsEnabled": true,
+   "visibility": "public",
+   "publicUrl": "https://moxfield.com/decks/T4ihAXbX4XOIKbMP_E_o0g",
+   "publicId": "T4ihAXbX4XOIKbMP_E_o0g",
+   "likeCount": 0,
+   "viewCount": 24,
+   "commentCount": 0,
+   "sfwCommentCount": 0,
+   "bookmarkCount": 0,
+   "isLegal": true,
+   "authorsCanEdit": false,
+   "isShared": false,
+   "mainCardId": "YNz0l",
+   "mainCardIdIsCardFace": false,
+   "mainCardIdIsBackFace": false,
+   "createdByUser": {
+    "userName": "mirkwoodrunner",
+    "displayName": "mirkwoodrunner",
+    "badges": []
+   },
+   "authors": [
+    {
+     "userName": "mirkwoodrunner",
+     "displayName": "mirkwoodrunner",
+     "badges": []
+    }
+   ],
+   "createdAtUtc": "2026-10-29T15:38:16.31Z",
+   "lastUpdatedAtUtc": "2026-11-11T01:53:21.153Z",
+   "mainboardCount": 100,
+   "sideboardCount": 0,
+   "maybeboardCount": 0,
+   "hubNames": [],
+   "colors": [
+    "W",
+    "U",
+    "B",
+    "R",
+    "G"
+   ],
+   "colorPercentages": {
+    "white": 0.33,
+    "blue": 0.34,
+    "black": 0.07,
+    "red": 0.02,
+    "green": 0.23
+   },
+   "colorIdentity": [
+    "W",
+    "U",
+    "B",
+    "R",
+    "G"
+   ],
+   "colorIdentityPercentages": {
+    "white": 0.3,
+    "blue": 0.31,
+    "black": 0.1,
+    "red": 0.06,
+    "green": 0.23
+   },
+   "commanders": [],
+   "signatureSpells": [],
+   "bracket": 2,
+   "userBracket": 2,
+   "autoBracket": 2,
+   "ignoreBrackets": false
+  },
+  {
+   "id": "K5rR40",
+   "name": "5-Color Humans",
+   "hasPrimer": false,
+   "format": "commander",
+   "areCommentsEnabled": true,
+   "visibility": "public",
+   "publicUrl": "https://moxfield.com/decks/CMV0Y6YReUuhYtXbRneEaw",
+   "publicId": "CMV0Y6YReUuhYtXbRneEaw",
+   "likeCount": 0,
+   "viewCount": 84,
+   "commentCount": 0,
+   "sfwCommentCount": 0,
+   "bookmarkCount": 0,
+   "isLegal": true,
+   "authorsCanEdit": false,
+   "isShared": false,
+   "mainCardId": "43n8Z",
+   "mainCardIdIsCardFace": false,
+   "mainCardIdIsBackFace": false,
+   "createdByUser": {
+    "userName": "mirkwoodrunner",
+    "displayName": "mirkwoodrunner",
+    "badges": []
+   },
+   "authors": [
+    {
+     "userName": "mirkwoodrunner",
+     "displayName": "mirkwoodrunner",
+     "badges": []
+    }
+   ],
+   "createdAtUtc": "2024-04-04T11:22:11.19Z",
+   "lastUpdatedAtUtc": "2026-11-11T01:52:19.573Z",
+   "mainboardCount": 100,
+   "sideboardCount": 0,
+   "maybeboardCount": 0,
+   "hubNames": [],
+   "colors": [
+    "W",
+    "U",
+    "B",
+    "R",
+    "G"
+   ],
+   "colorPercentages": {
+    "white": 0.39,
+    "blue": 0.19,
+    "black": 0.09,
+    "red": 0.11,
+    "green": 0.21
+   },
+   "colorIdentity": [
+    "W",
+    "U",
+    "B",
+    "R",
+    "G"
+   ],
+   "colorIdentityPercentages": {
+    "white": 0.32,
+    "blue": 0.2,
+    "black": 0.13,
+    "red": 0.15,
+    "green": 0.21
+   },
+   "commanders": [],
+   "signatureSpells": [],
+   "bracket": 3,
+   "userBracket": 3,
+   "autoBracket": 3,
+   "ignoreBrackets": false
+  },
+  {
+   "id": "WN0d4r",
+   "name": "Silk the Shocker",
+   "hasPrimer": false,
+   "format": "commander",
+   "areCommentsEnabled": true,
+   "visibility": "public",
+   "publicUrl": "https://moxfield.com/decks/9w8H8SQCwk2nziNElBKA2w",
+   "publicId": "9w8H8SQCwk2nziNElBKA2w",
+   "likeCount": 1,
+   "viewCount": 101,
+   "commentCount": 0,
+   "sfwCommentCount": 0,
+   "bookmarkCount": 0,
+   "isLegal": true,
+   "authorsCanEdit": false,
+   "isShared": false,
+   "mainCardId": "ZMAoB",
+   "mainCardIdIsCardFace": false,
+   "mainCardIdIsBackFace": false,
+   "createdByUser": {
+    "userName": "mirkwoodrunner",
+    "displayName": "mirkwoodrunner",
+    "badges": []
+   },
+   "authors": [
+    {
+     "userName": "mirkwoodrunner",
+     "displayName": "mirkwoodrunner",
+     "badges": []
+    }
+   ],
+   "createdAtUtc": "2025-10-01T02:22:06.887Z",
+   "lastUpdatedAtUtc": "2026-11-05T03:28:19.763Z",
+   "mainboardCount": 100,
+   "sideboardCount": 0,
+   "maybeboardCount": 0,
+   "hubNames": [],
+   "colors": [
+    "W",
+    "G"
+   ],
+   "colorPercentages": {
+    "white": 0.45,
+    "blue": 0,
+    "black": 0,
+    "red": 0,
+    "green": 0.55
+   },
+   "colorIdentity": [
+    "W",
+    "G"
+   ],
+   "colorIdentityPercentages": {
+    "white": 0.47,
+    "blue": 0,
+    "black": 0,
+    "red": 0,
+    "green": 0.53
+   },
+   "commanders": [],
+   "signatureSpells": [],
+   "bracket": 2,
+   "userBracket": 2,
+   "autoBracket": 2,
+   "ignoreBrackets": false
+  },
+  {
+   "id": "XdyOKA",
+   "name": "Liberator",
+   "hasPrimer": false,
+   "format": "commander",
+   "areCommentsEnabled": true,
+   "visibility": "public",
+   "publicUrl": "https://moxfield.com/decks/RoB-qATUbUW_XEMek8IcJw",
+   "publicId": "RoB-qATUbUW_XEMek8IcJw",
+   "likeCount": 0,
+   "viewCount": 113,
+   "commentCount": 0,
+   "sfwCommentCount": 0,
+   "bookmarkCount": 0,
+   "isLegal": true,
+   "authorsCanEdit": false,
+   "isShared": false,
+   "mainCardId": "enlVv",
+   "mainCardIdIsCardFace": false,
+   "mainCardIdIsBackFace": false,
+   "createdByUser": {
+    "userName": "mirkwoodrunner",
+    "displayName": "mirkwoodrunner",
+    "badges": []
+   },
+   "authors": [
+    {
+     "userName": "mirkwoodrunner",
+     "displayName": "mirkwoodrunner",
+     "badges": []
+    }
+   ],
+   "createdAtUtc": "2022-12-29T10:36:12.223Z",
+   "lastUpdatedAtUtc": "2026-11-03T23:29:15.11Z",
+   "mainboardCount": 100,
+   "sideboardCount": 0,
+   "maybeboardCount": 0,
+   "hubNames": [],
+   "colors": [],
+   "colorPercentages": {
+    "white": 0,
+    "blue": 0,
+    "black": 0,
+    "red": 0,
+    "green": 0
+   },
+   "colorIdentity": [],
+   "colorIdentityPercentages": {
+    "white": 0,
+    "blue": 0,
+    "black": 0,
+    "red": 0,
+    "green": 0
+   },
+   "commanders": [],
+   "signatureSpells": [],
+   "bracket": 2,
+   "userBracket": 2,
+   "autoBracket": 2,
+   "ignoreBrackets": false
+  }
+ ]
+}
