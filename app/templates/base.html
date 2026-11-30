@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b1d23">
+  <title>{% block title %}Game Night Bag{% endblock %}</title>
+  <link rel="manifest" href="{{ url_for('views.manifest') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='icon-192.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% if session.logged_in %}
+  <nav class="tabs">
+    <a href="{{ url_for('views.bag') }}">Bag</a>
+    <a href="{{ url_for('views.decks') }}">Decks</a>
+    <a href="{{ url_for('views.games') }}">Games</a>
+    <form method="post" action="{{ url_for('auth.logout') }}"><button type="submit">Log out</button></form>
+  </nav>
+  {% endif %}
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+:root { --bg: #1b1d23; --fg: #eceff4; --muted: #9aa3b2; --accent: #e0a63a; --error: #ff7b72; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, sans-serif; }
+main { padding: 16px; max-width: 640px; margin: 0 auto; }
+.tabs { display: flex; gap: 4px; padding: 8px; position: sticky; top: 0; background: var(--bg); border-bottom: 1px solid #333; }
+.tabs a, .tabs button { flex: 1; min-height: 44px; display: flex; align-items: center; justify-content: center; color: var(--fg); text-decoration: none; background: none; border: 0; font: inherit; }
+.tabs form { flex: 1; display: flex; }
+.stack { display: flex; flex-direction: column; gap: 8px; }
+input, select, textarea { font-size: 16px; min-height: 44px; padding: 8px; border-radius: 6px; border: 1px solid #444; background: #262932; color: var(--fg); }
+button { min-height: 44px; font-size: 16px; padding: 8px 16px; border-radius: 6px; border: 0; background: var(--accent); color: #111; }
+.error { color: var(--error); }

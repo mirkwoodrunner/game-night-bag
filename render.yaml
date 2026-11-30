@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: game-night-bag
+    runtime: python
+    plan: free
+    # Matches the Neon project region (AWS us-east-2, Ohio).
+    region: ohio
+    buildCommand: pip install -r requirements.txt
+    # Migrations run before gunicorn starts. See docs/DECISIONS.md.
+    startCommand: flask --app app db upgrade && gunicorn "app:create_app()"
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DATABASE_URL
+        sync: false
+      - key: APP_PASSWORD
+        sync: false
+      - key: SCRYFALL_CONTACT
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: IMPORT_KEY
+        generateValue: true
