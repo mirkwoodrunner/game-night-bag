@@ -30,7 +30,7 @@ Single user. One login page that checks `APP_PASSWORD` with `hmac.compare_digest
 
 ## Data model
 
-- `Deck` id, name, commander (text), moxfield_id (nullable, unique), moxfield_url (nullable), last_synced_at (nullable), decklist_text, created_at, updated_at
+- `Deck` id, name, commander (text), moxfield_id (nullable, unique, Moxfield `publicId`), moxfield_url (nullable), last_synced_at (nullable), decklist_text, created_at, updated_at
 - `DeckCard` id, deck_id, name, quantity, oracle_id (nullable until resolved), is_commander
 - `Card` oracle_id (pk), name, type_line, related_tokens (JSON list of token oracle_ids), fetched_at. Cache of Scryfall lookups.
 - `Token` oracle_id (pk), label (readable, like "1/1 white Soldier"), name, type_line, power, toughness, colors, oracle_text, image_url
@@ -58,20 +58,23 @@ Accept Moxfield plain text and MTGO export. Handle these:
 - Section headers like `Commander`, `COMMANDER:`, `SIDEBOARD:`, and blank lines between sections. Cards under a commander header get `is_commander = true`.
 - Report unresolved names to the user instead of dropping them silently.
 
-## Moxfield folder sync (critical feature)
+## Moxfield deck sync (critical feature)
 
 This is the most important feature. Feasibility is proven in phase 0 before other work. If a later change could break the sync, say so before making it.
 
-Goal: pull every deck in Chris's private Moxfield folder "EDH" (folder id `4QVN9`, taken from the `selectedFolderId` in his personal decks URL) into the app, and keep it in sync.
+Goal: pull every public Commander-format deck by Moxfield user `mirkwoodrunner` into the app, and keep it in sync. Chris keeps exactly his EDH folder decks public, so this set stands in for the folder. See DECISIONS.md for why the folder itself is not used.
 
-Approach: a bookmarklet (or userscript) that Chris runs on moxfield.com while logged in.
-1. Running in his browser, it reads the folder's deck list and each deck's cards using his existing Moxfield session, the same requests moxfield.com itself makes.
-2. It POSTs the result to `POST /api/import/moxfield` on this app.
-3. The app upserts decks by Moxfield public id, replaces their card lists, re-runs token lookup, and reports added, updated and unchanged decks. Decks removed from the folder are flagged for Chris to confirm, never deleted automatically.
+Approach: a bookmarklet that Chris runs on moxfield.com. No Moxfield login is needed.
+1. Running in his browser, it lists his public decks with `GET https://api2.moxfield.com/v2/decks/search-sfw` and keeps those with `format == "commander"`.
+2. For each kept deck it fetches `GET https://api2.moxfield.com/v3/decks/all/{publicId}`.
+3. It POSTs the result to `POST /api/import/moxfield` on this app.
+4. The app upserts decks by Moxfield public id, replaces their card lists, re-runs token lookup, and reports added, updated and unchanged decks. Decks no longer in the public Commander set are flagged for Chris to confirm, never deleted automatically.
+
+Endpoint details and response shapes are in DECISIONS.md.
 
 Rules:
-- Moxfield has no official public API. The requests the site makes are undocumented and may change. Discover them by inspecting moxfield.com network traffic in a logged-in browser, and document what you find in DECISIONS.md.
-- The server never logs in to Moxfield, never calls Moxfield, and never stores Moxfield passwords, cookies or tokens.
+- Moxfield has no official public API. The endpoints above are undocumented and may change. Document any change in DECISIONS.md.
+- The server never logs in to Moxfield, never calls Moxfield, and never stores Moxfield passwords, cookies or tokens. Moxfield's Cloudflare returns 403 to server requests anyway.
 - The import endpoint takes an `IMPORT_KEY` env var sent as a header. Allow CORS only from `https://moxfield.com` and `https://www.moxfield.com`, only on that endpoint.
 - Keep Moxfield parsing in `app/importers/moxfield.py`. If the payload shape changes, fail with a clear message, and pasted decklists still work.
 - Throttle requests in the bookmarklet (at least 500 ms between deck fetches).
