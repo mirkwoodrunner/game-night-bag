@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-30 (Bag)
+- Bag page. One permanent bag. Add or remove decks with a filterable list, and see every token the bag's decks need, each with the decks that need it.
+- Migration `b4c1d2e3f405` removes game nights and packed-token ticks (`bag_session`, `bag_token_packed`, `game.session_id`). `bag_deck` now holds decks directly.
+
 ## 2026-11-30 (Moxfield sync)
 - Moxfield sync. Sync page with a bookmarklet, import API at `/api/import/moxfield/{ping,check,deck,finish}` with key check and CORS for moxfield.com.
 - Decks gone from Moxfield are flagged with Delete or Keep options. Delete is refused for decks with logged games.

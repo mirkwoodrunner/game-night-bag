@@ -96,3 +96,11 @@ Found when Chris pasted a real list.
 - **The bookmarklet holds `IMPORT_KEY`.** Someone with it could add or overwrite synced decks but not read data or log in. Rotate by changing `IMPORT_KEY` on Render and dragging a new bookmarklet.
 - **Moxfield username is a constant** (`USERNAME` in `app/importers/moxfield.py`), not an env var. One user, and it never changes.
 - **Testing.** The bookmarklet was run in Chromium on a page served as `https://moxfield.com`, with Moxfield responses from saved data and the real app with real Scryfall. Chromium blocks a public site from calling `localhost`, so the test routed the app through a fake public address. That rule doesn't affect the real app on onrender.com.
+
+## 2026-11-30 Bag page
+
+- **One permanent bag, no game nights.** The first version had start and end game night. Chris doesn't empty the bag after a night, so the bag is one list of decks you add to and remove from. `BagSession` and `Game.session_id` were dropped, and `BagDeck` keys on `deck_id` alone. Games will record a date instead of a session.
+- **No token ticking.** A tick list was built and then removed at Chris's request. The page just lists every token the decks in the bag need. `BagTokenPacked` and the tick script were dropped.
+- **One migration for both.** `b4c1d2e3f405` drops `bag_session`, `bag_token_packed`, the old `bag_deck` and `game.session_id`, then creates the new `bag_deck`. It was edited in place before it was ever deployed. The dropped tables were empty in Neon. Tested on Postgres from the deployed `fece0b92edb4` state with a deck and a game present. Both survived, and the downgrade works.
+- **Deck picker on its own page.** 53 decks is too long to pick from inline on a phone. A checkbox list with a filter box and a sticky Save button replaces the bag's contents in one post. Alternative was add buttons per deck on the Bag page, which means a reload for every deck.
+- **Hidden tokens are left out.** A token needed by several decks shows once with every deck listed. Decks with unresolved cards get a warning, because their token list may be short.

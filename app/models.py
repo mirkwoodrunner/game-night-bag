@@ -1,4 +1,4 @@
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timezone  # noqa: F401
 
 from sqlalchemy import JSON, Boolean, CheckConstraint, Date, DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
@@ -63,21 +63,10 @@ class DeckToken(db.Model):
     hidden: Mapped[bool] = mapped_column(Boolean, default=False)
 
 
-class BagSession(db.Model):
-    id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    date: Mapped[date] = mapped_column(Date)
-    notes: Mapped[str | None] = mapped_column(Text)
-    is_active: Mapped[bool] = mapped_column(Boolean, default=False)
-
-
 class BagDeck(db.Model):
-    session_id: Mapped[int] = mapped_column(ForeignKey("bag_session.id", ondelete="CASCADE"), primary_key=True)
+    """Decks currently in the bag. The bag is one permanent list, not tied to a night."""
     deck_id: Mapped[int] = mapped_column(ForeignKey("deck.id", ondelete="CASCADE"), primary_key=True)
-
-
-class BagTokenPacked(db.Model):
-    session_id: Mapped[int] = mapped_column(ForeignKey("bag_session.id", ondelete="CASCADE"), primary_key=True)
-    token_oracle_id: Mapped[str] = mapped_column(ForeignKey("token.oracle_id"), primary_key=True)
+    added_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
 class Game(db.Model):
@@ -86,7 +75,6 @@ class Game(db.Model):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     date: Mapped[date] = mapped_column(Date)
     deck_id: Mapped[int] = mapped_column(ForeignKey("deck.id"), index=True)
-    session_id: Mapped[int | None] = mapped_column(ForeignKey("bag_session.id", ondelete="SET NULL"))
     result: Mapped[str] = mapped_column(String(10))
     pod_size: Mapped[int] = mapped_column(Integer)
     turn_count: Mapped[int | None] = mapped_column(Integer)

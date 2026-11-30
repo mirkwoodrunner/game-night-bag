@@ -2,7 +2,7 @@
 
 A small personal web app for game night. It tracks which Commander decks are packed, which tokens those decks need, and game results per deck.
 
-Status: login, deploy setup, the Decks page and Moxfield sync work. The Bag and Games pages are placeholders for now.
+Status: login, deploy setup, the Decks page, Moxfield sync and the Bag page work. The Games page is a placeholder for now.
 
 ## Run it on your computer
 
