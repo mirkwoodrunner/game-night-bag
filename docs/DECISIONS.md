@@ -36,8 +36,12 @@ Useful fields
 
 `card.scryfall_id` lets the app resolve cards with Scryfall `/cards/collection` by id instead of by name.
 
+### Browser test results (2026-11-30)
+
+Run in the DevTools console on a moxfield.com page.
+- `GET /v3/decks/all/{publicId}` with no `x-moxfield-version` header returned 200. The header is not required. The bookmarklet does not send it.
+- A cross-origin `fetch` to an outside site from a moxfield.com page was allowed. moxfield.com's Content Security Policy does not block the bookmarklet from POSTing to this app.
+
 ### Open questions
 
-- Whether `x-moxfield-version` is required. If it is, the bookmarklet has to send a current value, and that value changes with each Moxfield release.
-- Whether moxfield.com's Content Security Policy lets a bookmarklet POST to this app's domain. Not captured. Needs a browser test.
-- Whether `pageSize` can be larger than 12.
+- Whether `pageSize` can be larger than 12. Not needed, since the bookmarklet can page through results.
