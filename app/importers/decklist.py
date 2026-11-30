@@ -35,15 +35,22 @@ def parse_decklist(text):
     deck = ParsedDeck()
     seen = {}
     section = "main"
+    blocks = [[]]  # main-deck cards, split by blank lines
+    header_in_block = False
+    any_header = False
     for raw in (text or "").splitlines():
         line = raw.strip()
         if not line:
             section = "main"  # a blank line ends a section, as in MTGO exports
+            if blocks[-1] or header_in_block:
+                blocks.append([])
+            header_in_block = False
             continue
         if line.startswith(("#", "//")):
             continue
         if HEADER.match(line):
             section = line.rstrip(":").strip().lower()
+            header_in_block = any_header = True
             continue
         if section in SKIPPED_SECTIONS:
             continue
@@ -60,4 +67,25 @@ def parse_decklist(text):
         else:
             seen[key] = ParsedCard(name=name, quantity=qty, is_commander=is_commander)
             deck.cards.append(seen[key])
+            if section == "main" and not header_in_block:
+                blocks[-1].append(seen[key])
+    if not any_header:
+        _mark_trailing_commanders(deck, blocks)
     return deck
+
+
+def _mark_trailing_commanders(deck, blocks):
+    """MTGO-style exports put the commander last, after a blank line, with no header.
+
+    Only applies when the list has no section headers at all, has an earlier
+    block of cards, and the last block is one or two single copies.
+    """
+    if any(c.is_commander for c in deck.cards):
+        return
+    blocks = [b for b in blocks if b]
+    if len(blocks) < 2:
+        return
+    last = blocks[-1]
+    if 1 <= len(last) <= 2 and all(c.quantity == 1 for c in last):
+        for c in last:
+            c.is_commander = True

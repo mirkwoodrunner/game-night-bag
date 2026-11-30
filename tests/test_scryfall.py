@@ -78,11 +78,12 @@ def test_resolve_names_caches_and_handles_name_forms(app):
     fake = FakeScryfall()
     client = ScryfallClient("x", session=fake, sleep=lambda s: None)
     with app.app_context():
-        names = ["Fable of the Mirror-Breaker // Reflection of Kiki-Jiki", "lim-dul's vault", "Tireless Tracker", "Not A Card"]
+        names = ["Fable of the Mirror-Breaker // Reflection of Kiki-Jiki", "lim-dul's vault", "Tireless Tracker",
+                 "Bottomless Pool/Locker Room", "Not A Card"]
         found, unresolved = resolve_names(names, client=client)
         db.session.commit()
         assert unresolved == ["Not A Card"]
-        assert len(found) == 3
+        assert len(found) == 4
         tracker = Card.query.filter_by(name="Tireless Tracker").one()
         assert [db.session.get(Token, t).name for t in tracker.related_tokens] == ["Clue"]
 

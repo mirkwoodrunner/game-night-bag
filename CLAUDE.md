@@ -47,7 +47,7 @@ Single user. One login page that checks `APP_PASSWORD` with `hmac.compare_digest
 - Base URL `https://api.scryfall.com`. Send `User-Agent: GameNightBag/0.1 ({SCRYFALL_CONTACT})` and `Accept: application/json` on every request.
 - Resolve deck cards with `POST /cards/collection`, at most 75 identifiers per request, and wait at least 100 ms between requests.
 - Cache results in `Card` and `Token`. Only refetch a card older than 30 days.
-- Look cards up by name using only the front face. Scryfall's collection endpoint does not find `A // B` names, but finds `A` for split and double-faced cards. Name matching is case- and accent-insensitive (`app/names.py`).
+- Look cards up by name using only the front face (text before `/` or `//`). Scryfall's collection endpoint does not find `A // B` or `A/B` names, but finds `A` for split and double-faced cards. Name matching is case- and accent-insensitive (`app/names.py`).
 - Token extraction comes from each card's `all_parts`, skipping the card's own entry. Include a part when `component == "token"`, or its `type_line` contains "Emblem" or "Dungeon", or its name is a helper card (`The Monarch`, `Day // Night`, `Experience`). The Initiative comes in as `Undercity // The Initiative` (a Dungeon) and the Ring as `The Ring // The Ring Tempts You` (an Emblem). Helpers must be matched by name because Scryfall gives them the type "Card", the same as checklist cards, which must be excluded. Verified against fixtures in `tests/fixtures/scryfall/`.
 - Group identical tokens by token `oracle_id`. Build the label from power/toughness, colors and name, and include short ability text when two tokens share a label. If the token has no rules text, use its card type instead.
 - Users can add manual tokens (searched by exact name on Scryfall) and hide wrong ones per deck. A re-lookup never removes manual tokens or unhides hidden ones. Auto tokens no card makes any more are removed unless hidden or manual.
@@ -57,8 +57,8 @@ Single user. One login page that checks `APP_PASSWORD` with `hmac.compare_digest
 Accept Moxfield plain text and MTGO export. Handle these:
 - `1 Sol Ring`, `1x Sol Ring`
 - Set and collector info, like `1 Sol Ring (CMM) 400 *F*`
-- Split and double-faced names like `Fable of the Mirror-Breaker // Reflection of Kiki-Jiki`
-- Section headers like `Commander`, `COMMANDER:`, `SIDEBOARD:`, and blank lines between sections. A blank line ends a section. Cards under a commander header get `is_commander = true`. Sideboard, maybeboard, considering and tokens sections are skipped. The Moxfield import also uses only the `commanders` and `mainboard` boards.
+- Split and double-faced names like `Fable of the Mirror-Breaker // Reflection of Kiki-Jiki`, and the single-slash form `Bottomless Pool/Locker Room`
+- Section headers like `Commander`, `COMMANDER:`, `SIDEBOARD:`, and blank lines between sections. A blank line ends a section. Cards under a commander header get `is_commander = true`. When a list has no headers at all, a final block after a blank line with one or two single copies is the commander (MTGO style). Sideboard, maybeboard, considering and tokens sections are skipped. The Moxfield import also uses only the `commanders` and `mainboard` boards.
 - Report unresolved names to the user instead of dropping them silently. They stay on the deck with no `oracle_id` and show on the deck page.
 
 ## Moxfield deck sync (critical feature)

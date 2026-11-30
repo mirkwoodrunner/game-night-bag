@@ -76,3 +76,11 @@ Captured in `tests/fixtures/scryfall/`. These corrected the first draft of the r
 ## 2026-11-30 Skip sideboard and maybeboard
 
 Chris's choice. Only commander and main deck cards count, in pasted lists and in the Moxfield import. Risk: a list that puts the commander under a `SIDEBOARD:` header would lose it. Moxfield and the usual MTGO exports use a commander header or none, so this hasn't come up.
+
+## 2026-11-30 Commander with no header, and single-slash names
+
+Found when Chris pasted a real list.
+
+- **Trailing commander.** MTGO-style exports have no headers and put the commander last, after a blank line. The parser now marks the last block as commander when the list has no section headers at all, there is an earlier block of cards, and the last block is one or two cards with quantity 1. Any header turns this off, so a list using `Commander` or `Sideboard` headers is never guessed at. Alternatives were always asking for a commander header (pasting would keep failing on common exports) or a commander field on the form (an extra step every time).
+- **`A/B` names.** The list had `Bottomless Pool/Locker Room`. Scryfall's `not_found` included it, but `Bottomless Pool` resolved to `Bottomless Pool // Locker Room`. Front-face lookup now splits on one or two slashes. No real card name contains a slash outside of Un-sets.
+- **Edit always re-parses.** Saving the edit form used to skip parsing when the text hadn't changed, so parser fixes never reached existing decks. Now every save re-parses. Cached cards make this quick.

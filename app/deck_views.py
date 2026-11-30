@@ -65,8 +65,7 @@ def edit(deck_id):
             flash("A deck needs a name and a decklist.", "error")
             return render_template("decks/form.html", deck=deck, name=name, decklist=text), 400
         deck.name = name
-        if text != (deck.decklist_text or ""):
-            _save_decklist(deck, text)
+        _save_decklist(deck, text)  # always re-parse, so parser fixes apply on save
         db.session.commit()
         return redirect(url_for("decks.detail", deck_id=deck.id))
     return render_template("decks/form.html", deck=deck, name=deck.name, decklist=deck.decklist_text or "")

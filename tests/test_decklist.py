@@ -49,3 +49,30 @@ def test_duplicates_merge_and_comments_skip():
 def test_empty_input():
     assert parse_decklist("").cards == []
     assert parse_decklist(None).cards == []
+
+
+def test_commander_after_blank_line_without_header():
+    d = parse_decklist("1 Sol Ring\n5 Island\n\n1 Q, Your Illustrious Host")
+    assert names(d) == [(1, "Sol Ring", False), (5, "Island", False), (1, "Q, Your Illustrious Host", True)]
+
+
+def test_two_trailing_partners_become_commanders():
+    d = parse_decklist("1 Sol Ring\n\n1 Thrasios, Triton Hero\n1 Tymna the Weaver\n")
+    assert [c.is_commander for c in d.cards] == [False, True, True]
+
+
+def test_trailing_block_ignored_when_header_used():
+    d = parse_decklist("Commander\n1 Toph, the First Metalbender\n\n1 Sol Ring\n\n1 Arcane Signet")
+    assert [c.is_commander for c in d.cards] == [True, False, False]
+
+
+def test_trailing_block_needs_earlier_cards_and_small_size():
+    assert not any(c.is_commander for c in parse_decklist("1 Sol Ring").cards)
+    assert not any(c.is_commander for c in parse_decklist("1 Sol Ring\n\n1 A\n1 B\n1 C").cards)
+    assert not any(c.is_commander for c in parse_decklist("1 Sol Ring\n\n4 Island").cards)
+    # A trailing sideboard is skipped, not promoted.
+    assert not any(c.is_commander for c in parse_decklist("1 Sol Ring\n\nSideboard\n1 Negate").cards)
+
+
+def test_single_slash_room_names_parse_whole():
+    assert names(parse_decklist("1 Bottomless Pool/Locker Room")) == [(1, "Bottomless Pool/Locker Room", False)]
