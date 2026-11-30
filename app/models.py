@@ -53,6 +53,8 @@ class Token(db.Model):
     colors: Mapped[list] = mapped_column(JSON, default=list)
     oracle_text: Mapped[str | None] = mapped_column(Text)
     image_url: Mapped[str | None] = mapped_column(String(500))
+    # Token oracle_ids this token makes (The Initiative makes Treasure and Skeleton). None = not checked yet.
+    creates: Mapped[list | None] = mapped_column(JSON)
 
 
 class DeckToken(db.Model):

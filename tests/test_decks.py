@@ -116,3 +116,50 @@ def test_scryfall_down_still_saves_cards(app, logged_in, monkeypatch):
 
 def test_favicon_is_public(client):
     assert client.get("/favicon.ico").status_code == 200
+
+
+DUNGEON_DECK = """Commander
+1 Seasoned Dungeoneer
+
+Deck
+1 Dockside Extortionist
+"""
+
+
+def test_tokens_made_by_tokens(app, logged_in):
+    add_deck(logged_in, DUNGEON_DECK, name="Dungeons")
+    tokens = deck_tokens(app)
+    assert tokens["Undercity // The Initiative"].source_cards == ["Seasoned Dungeoneer"]
+    assert tokens["Treasure"].source_cards == ["Dockside Extortionist", "Seasoned Dungeoneer (via The Initiative)"]
+    assert tokens["4/1 black Skeleton"].source_cards == ["Seasoned Dungeoneer (via The Initiative)"]
+    assert not any("Goblin Shaman" in label for label in tokens)  # Goblin Shaman makes Treasure, not the reverse
+
+
+def test_hiding_the_maker_drops_what_it_makes(app, logged_in):
+    add_deck(logged_in, DUNGEON_DECK, name="Dungeons")
+    with app.app_context():
+        deck_id = Deck.query.one().id
+        initiative = Token.query.filter_by(name="Undercity // The Initiative").one().oracle_id
+    logged_in.post(f"/decks/{deck_id}/tokens/{initiative}/hide")
+    logged_in.post(f"/decks/{deck_id}/relookup")
+    tokens = deck_tokens(app)
+    assert tokens["Undercity // The Initiative"].hidden
+    assert "4/1 black Skeleton" not in tokens
+    assert tokens["Treasure"].source_cards == ["Dockside Extortionist"]
+
+
+def test_tokens_cached_before_creates_existed_are_filled_in(app, logged_in, fake_scryfall):
+    add_deck(logged_in, DUNGEON_DECK, name="Dungeons")
+    with app.app_context():
+        deck_id = Deck.query.one().id
+        for t in Token.query:
+            t.creates = None
+        DeckToken.query.filter_by(token_oracle_id=Token.query.filter_by(label="4/1 black Skeleton").one().oracle_id).delete()
+        db.session.commit()
+    fake_scryfall.calls.clear()
+    logged_in.post(f"/decks/{deck_id}/relookup")
+    assert any("oracle_id" in i for _, _, body in fake_scryfall.calls for i in body["identifiers"])
+    assert deck_tokens(app)["4/1 black Skeleton"].source_cards == ["Seasoned Dungeoneer (via The Initiative)"]
+    fake_scryfall.calls.clear()
+    logged_in.post(f"/decks/{deck_id}/relookup")
+    assert fake_scryfall.calls == []  # checked once, then cached

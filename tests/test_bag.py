@@ -76,3 +76,21 @@ def test_deleting_a_deck_removes_it_from_bag(app, logged_in, decks):
     logged_in.post(f"/decks/{decks['a']}/delete")
     with app.app_context():
         assert BagDeck.query.count() == 0
+
+
+def test_tokens_sorted_by_name_with_images(app, logged_in, decks):
+    with app.app_context():
+        db.session.add_all([Token(oracle_id="t-zombie", label="2/2 black Zombie", name="Zombie", image_url="https://img/zombie.jpg"),
+                            Token(oracle_id="t-angel", label="4/4 white Angel", name="Angel")])
+        db.session.add_all([DeckToken(deck_id=decks["a"], token_oracle_id=oid, source_cards=["X"], manual=False, hidden=False)
+                            for oid in ("t-zombie", "t-angel", "t-soldier")])
+        db.session.commit()
+    logged_in.post("/bag/decks", data={"deck_id": [decks["a"]]})
+    page = logged_in.get("/bag").get_data(as_text=True)
+    # By name (Angel, Soldier, Treasure, Zombie), not by label, where "1/1 ..." and "2/2 ..." would come first.
+    assert page.index("Angel") < page.index("Soldier") < page.index("Treasure") < page.index("Zombie")
+    assert 'src="https://img/zombie.jpg"' in page
+    assert page.count('class="token-img"') == 1  # no broken image for tokens without one
+    deck_page = logged_in.get(f"/decks/{decks['a']}").get_data(as_text=True)
+    assert deck_page.index("Angel") < deck_page.index("Soldier") < deck_page.index("Treasure") < deck_page.index("Zombie")
+    assert 'src="https://img/zombie.jpg"' in deck_page

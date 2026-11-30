@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-30 (Tokens made by tokens)
+- Tokens, dungeons and helpers now bring in the tokens they make. The Initiative adds Treasure and a 4/1 Skeleton, shown as "Seasoned Dungeoneer (via The Initiative)". Hiding the maker on a deck drops what it makes.
+- New migration adds `token.creates`. Existing decks pick this up on their next re-lookup or Moxfield sync of a changed deck.
+- New fixture `collection_child_tokens_by_id.json` recorded from Scryfall.
+
+## 2026-11-30 (Token list)
+- Bag and deck token lists are sorted alphabetically by token name, then by label.
+- Token lists on the bag, deck and token search pages show a small Scryfall image of each token.
+
 ## 2026-11-30 (Games)
 - Games page. Log a game, see records per deck, and edit or delete games in the history.
 - Removed the unused placeholder template.

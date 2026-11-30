@@ -1,4 +1,5 @@
 """Scryfall lookups, cached in Card and Token. Rules are in CLAUDE.md and docs/DECISIONS.md."""
+import re
 import time
 from datetime import datetime, timedelta, timezone
 
@@ -13,6 +14,7 @@ BASE_URL = "https://api.scryfall.com"
 BATCH_SIZE = 75
 MIN_INTERVAL = 0.1
 CACHE_DAYS = 30
+MAX_TOKEN_DEPTH = 3  # how many levels of "token makes token" to follow
 HELPER_NAMES = {"The Monarch", "Day // Night", "Experience"}
 COLOR_WORDS = {"W": "white", "U": "blue", "B": "black", "R": "red", "G": "green"}
 
@@ -130,6 +132,62 @@ def _image_url(card):
     return uris.get("small")
 
 
+def _rules_text(card):
+    return card.get("oracle_text") or " // ".join(f.get("oracle_text", "") for f in card.get("card_faces") or [])
+
+
+def child_part_ids(card):
+    """Scryfall ids of the tokens a token-like card makes.
+
+    all_parts has no direction. Treasure lists Goblin Shaman because Goblin Shaman makes Treasure.
+    So a part only counts when this card's rules text names it ("Create a Treasure token").
+    """
+    text = _rules_text(card)
+    return [p["id"] for p in card.get("all_parts", [])
+            if part_is_token(p) and p.get("name") != card["name"]
+            and re.search(rf"\b{re.escape(p['name'])}\b", text)]
+
+
+def via_name(token):
+    """Short name for "(via ...)" source text. "Undercity // The Initiative" becomes "The Initiative"."""
+    return token.name.split(" // ")[-1]
+
+
+def store_tokens(token_cards, client):
+    """Upsert token cards and the tokens they make, a few levels deep. Returns {scryfall id: oracle_id}."""
+    cards, pending = {}, list(token_cards)
+    for depth in range(MAX_TOKEN_DEPTH + 1):
+        for c in pending:
+            cards.setdefault(c["id"], c)
+        if depth == MAX_TOKEN_DEPTH:
+            break
+        wanted = list(dict.fromkeys(i for c in pending for i in child_part_ids(c) if i not in cards))
+        if not wanted:
+            break
+        pending, _ = client.collection([{"id": i} for i in wanted])
+    tokens = {i: upsert_token(c) for i, c in cards.items()}
+    for i, c in cards.items():
+        token = tokens[i]
+        token.creates = list(dict.fromkeys(tokens[j].oracle_id for j in child_part_ids(c)
+                                           if j in tokens and tokens[j].oracle_id != token.oracle_id))
+    return {i: t.oracle_id for i, t in tokens.items()}
+
+
+def fill_token_children(oracle_ids, client=None):
+    """Find what tokens cached before Token.creates existed make. Each token is checked once."""
+    missing = [t.oracle_id for t in Token.query.filter(Token.oracle_id.in_(list(oracle_ids))) if t.creates is None]
+    if not missing:
+        return
+    client = client or default_client()
+    cards, _ = client.collection([{"oracle_id": o} for o in missing])
+    store_tokens(cards, client)
+    for o in missing:
+        token = db.session.get(Token, o)
+        if token.creates is None:  # Scryfall didn't return it. Don't ask again.
+            token.creates = []
+    db.session.flush()
+
+
 def upsert_token(card):
     oid = oracle_id_of(card)
     token = db.session.get(Token, oid) or Token(oracle_id=oid)
@@ -183,8 +241,7 @@ def _store_cards(scryfall_cards, client, now):
     part_ids = list(dict.fromkeys(part_ids))
     if part_ids:
         parts, _ = client.collection([{"id": i} for i in part_ids])
-        for p in parts:
-            token_oid_by_id[p["id"]] = upsert_token(p).oracle_id
+        token_oid_by_id = store_tokens(parts, client)
     stored = []
     for c in scryfall_cards:
         oid = oracle_id_of(c)

@@ -32,6 +32,7 @@
 <ul class="list">
   {% for dt, t in visible %}
   <li class="token">
+    {% if t.image_url %}<img class="token-img" src="{{ t.image_url }}" alt="" loading="lazy">{% endif %}
     <div>
       <strong>{{ labels[t.oracle_id] }}</strong>
       <span class="muted">{% if dt.source_cards %}{{ dt.source_cards | join(", ") }}{% else %}Added by hand{% endif %}</span>
@@ -59,6 +60,7 @@
   <ul class="list">
     {% for dt, t in hidden %}
     <li class="token">
+      {% if t.image_url %}<img class="token-img" src="{{ t.image_url }}" alt="" loading="lazy">{% endif %}
       <div><strong>{{ labels[t.oracle_id] }}</strong><span class="muted">{{ dt.source_cards | join(", ") }}</span></div>
       <form method="post" action="{{ url_for('decks.unhide_token', deck_id=deck.id, oracle_id=t.oracle_id) }}"><button type="submit" class="secondary">Unhide</button></form>
     </li>

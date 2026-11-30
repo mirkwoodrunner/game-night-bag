@@ -114,3 +114,16 @@ Found when Chris pasted a real list.
 - **Edit and delete.** Chris asked for both. Edit reuses the log form (`games/_form.html`) filled in. Deleting a deck is still refused while it has games, so deleting its games first is the way to remove a deck with history.
 - **History shows the latest 100.** Enough for a long time at one person's pace, and keeps the page light on a phone. No paging yet.
 - **No migration.** The `Game` table already had every field.
+
+## Token list order and images (2026-11-30)
+- Sorted by `Token.name`, then `label`, so all Soldiers sit together whatever their size or color. Sorting by label (the old way) grouped by power/toughness first, which is hard to scan. Helper cards sort by their Scryfall name, so The Initiative appears under "Undercity // The Initiative".
+- Images use the `small` URL already stored in `Token.image_url`, hotlinked from Scryfall's image host (not rate limited). Shown at 73x102 px, half the file's size, so it stays sharp on phone screens. No schema change or refetch needed. Considered `normal` size (bigger download for a thumbnail) and a tap-to-enlarge view (not asked for).
+
+## Tokens made by tokens (2026-11-30)
+- Scryfall's `all_parts` on a token, dungeon or helper lists both what it makes and what makes it (Treasure lists Goblin Shaman and Smaug). The direction comes from the rules text: a part counts only when the maker's text names it, with word boundaries. Checked against real responses for Undercity, Tomb of Annihilation, Treasure and The Monarch. Known weakness: a token whose text names another token without making it would be counted. Hide covers that.
+- Stored per token in `Token.creates`, not per card, so it is shared by every card and deck that makes that token. Alternatives: a mixed list in `Card.related_tokens` (two shapes in one column), or clearing the whole card cache to refetch (refetches every card for one feature).
+- NULL means "not checked". Tokens cached earlier are fetched once by `oracle_id` (a documented `/cards/collection` identifier, confirmed live) during re-lookup. Avoids a forced refetch of all cards.
+- Depth capped at 3 to stop loops. Real chains seen are one level deep.
+- A failure of this extra lookup is logged and skipped so a deck sync never fails over it. It is retried on the next re-lookup.
+- Children of a token hidden on that deck are skipped, since hiding the maker means the deck doesn't make it.
+- Existing decks are not re-looked-up automatically. A "re-lookup all" over ~50 decks could pass gunicorn's 30 second limit, and only a few decks use dungeons or the Initiative.
