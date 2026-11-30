@@ -3,6 +3,7 @@
 ## 2026-11-30 (Games)
 - Games page. Log a game, see records per deck, and edit or delete games in the history.
 - Removed the unused placeholder template.
+- Recorded the first live Moxfield sync (53 decks, 0 failed) in DECISIONS.md.
 
 ## 2026-11-30 (Bag)
 - Bag page. One permanent bag. Add or remove decks with a filterable list, and see every token the bag's decks need, each with the decks that need it.

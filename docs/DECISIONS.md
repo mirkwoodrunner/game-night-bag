@@ -95,6 +95,7 @@ Found when Chris pasted a real list.
 - **Missing decks.** Flagged, never deleted. "Delete deck" refuses if the deck has logged games, so records are never lost. "Keep, stop syncing" clears the Moxfield id. `/finish` refuses an empty list so a broken deck list can't flag every deck.
 - **The bookmarklet holds `IMPORT_KEY`.** Someone with it could add or overwrite synced decks but not read data or log in. Rotate by changing `IMPORT_KEY` on Render and dragging a new bookmarklet.
 - **Moxfield username is a constant** (`USERNAME` in `app/importers/moxfield.py`), not an env var. One user, and it never changes.
+- **Verified live on 2026-11-30.** Chris's first real sync against moxfield.com reported "53 added, 0 linked, 0 updated, 0 unchanged, 0 failed", and he confirmed all 53 decks belong. That's more than the 48 decks in his EDH folder, which he accepted.
 - **Testing.** The bookmarklet was run in Chromium on a page served as `https://moxfield.com`, with Moxfield responses from saved data and the real app with real Scryfall. Chromium blocks a public site from calling `localhost`, so the test routed the app through a fake public address. That rule doesn't affect the real app on onrender.com.
 
 ## 2026-11-30 Bag page
