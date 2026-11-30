@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Log in · Game Night Bag{% endblock %}
+{% block content %}
+<h1>Game Night Bag</h1>
+<form method="post" class="stack">
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <button type="submit">Log in</button>
+</form>
+{% endblock %}

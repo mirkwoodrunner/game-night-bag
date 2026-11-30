@@ -45,3 +45,14 @@ Run in the DevTools console on a moxfield.com page.
 ### Open questions
 
 - Whether `pageSize` can be larger than 12. Not needed, since the bookmarklet can page through results.
+
+## 2026-11-30 Base app choices
+
+- **SQLite path.** The local URL is `sqlite:///local.db`, not `sqlite:///instance/local.db`. Flask-SQLAlchemy 3 already resolves relative SQLite paths inside `instance/`, so the longer form would land in `instance/instance/local.db`.
+- **No server-side prepared statements on Postgres.** psycopg 3 prepares statements after five runs by default. Neon's pooler runs in transaction mode, where prepared statements can fail. Setting `prepare_threshold=None` avoids the issue for a tiny speed cost. Alternative was to trust Neon's pooler support for prepared statements, but that adds a failure mode for no real gain at this scale.
+- **`pool_recycle=300` and `pool_pre_ping`.** Neon suspends idle computes, so pooled connections go stale. Pre-ping checks each connection before use.
+- **No CSRF tokens yet.** The session cookie is `SameSite=Lax`, so browsers don't send it on cross-site POSTs. That covers the one-user threat model without a CSRF library. Revisit if the app ever needs cross-site form posts.
+- **Migrations in the start command.** Render's docs couldn't be reached to confirm whether pre-deploy commands work on the free tier. Running `db upgrade` before gunicorn works on any plan. The cost is slightly slower starts.
+- **`render.yaml` is unverified.** Written from memory of Render's Blueprint format, because render.com was unreachable. Check it on the first Blueprint deploy.
+- **One gunicorn worker.** The default. The login lockout counter is in memory, so more workers would each keep their own count.
+- **pytest in `requirements.txt`.** Keeps one install command, as CLAUDE.md lists. It adds a few MB to the Render build.

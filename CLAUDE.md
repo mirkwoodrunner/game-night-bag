@@ -7,9 +7,11 @@ Personal web app for one user (Chris). Tracks which Commander decks are packed f
 - Python 3.12, Flask, Jinja templates, small vanilla JS. No frontend framework.
 - SQLAlchemy 2.x with Flask-Migrate (Alembic) for schema changes.
 - Postgres on Neon in production (`DATABASE_URL`, pooled `-pooler` host, `sslmode=require`).
-- SQLite file for local dev when `DATABASE_URL` is unset (`sqlite:///instance/local.db`). Do not use Postgres-only features. Use SQLAlchemy `JSON` columns, not `JSONB`.
+- SQLite file for local dev when `DATABASE_URL` is unset. The URL is `sqlite:///local.db`, which Flask-SQLAlchemy places at `instance/local.db`. Do not use Postgres-only features. Use SQLAlchemy `JSON` columns, not `JSONB`.
 - `psycopg[binary]` v3 driver. Normalize `postgres://` and `postgresql://` URLs to `postgresql+psycopg://`.
-- gunicorn on Render free tier. Expect cold starts of 30 to 60 seconds.
+- gunicorn on Render free tier, one worker (the login lockout lives in memory). Expect cold starts of 30 to 60 seconds.
+- Engine options. `pool_pre_ping` always. For Postgres also `pool_recycle=300` and psycopg `prepare_threshold=None` so the Neon pooler never sees server-side prepared statements.
+- Session cookie is `Secure` when the `RENDER` env var is set (Render sets it), always `HttpOnly` and `SameSite=Lax`.
 - pytest for tests. Network calls are always mocked in tests.
 
 ## Environment variables
@@ -100,7 +102,7 @@ pytest
 
 - `render.yaml` defines one free web service.
 - Build: `pip install -r requirements.txt`
-- Start: `flask --app app db upgrade && gunicorn "app:create_app()"`. Check whether Render's pre-deploy command works on the free tier. If it does, move the migration there.
+- Start: `flask --app app db upgrade && gunicorn "app:create_app()"`. Whether Render's pre-deploy command works on the free tier is still unverified (render.com docs were unreachable from the build environment). If it does, move the migration there.
 - `/healthz` returns 200 without touching the database.
 
 ## Documentation rules
