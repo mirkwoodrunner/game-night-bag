@@ -3,16 +3,19 @@
 {% block content %}
 <div class="row-between">
   <h1>Decks</h1>
-  <a class="button" href="{{ url_for('decks.new') }}">Add deck</a>
+  <div class="actions">
+    <a class="button secondary" href="{{ url_for('sync.index') }}">Sync</a>
+    <a class="button" href="{{ url_for('decks.new') }}">Add deck</a>
+  </div>
 </div>
 {% if not decks %}
-<p class="muted">No decks yet. Add one by pasting a decklist.</p>
+<p class="muted">No decks yet. Sync from Moxfield or add one by pasting a decklist.</p>
 {% endif %}
 <ul class="list">
   {% for d in decks %}
   <li>
     <a href="{{ url_for('decks.detail', deck_id=d.id) }}">
-      <strong>{{ d.name }}</strong>
+      <strong>{{ d.name }}{% if d.moxfield_missing_at %} <span class="tag warn">Gone from Moxfield</span>{% endif %}</strong>
       <span class="muted">{{ d.commander or "No commander" }} · {{ card_counts.get(d.id, 0) }} cards · {{ token_counts.get(d.id, 0) }} tokens</span>
     </a>
   </li>

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-30 (Moxfield sync)
+- Moxfield sync. Sync page with a bookmarklet, import API at `/api/import/moxfield/{ping,check,deck,finish}` with key check and CORS for moxfield.com.
+- Decks gone from Moxfield are flagged with Delete or Keep options. Delete is refused for decks with logged games.
+- Delete deck on the edit page. Synced decks show their Moxfield link and last sync.
+- Migration adds `deck.moxfield_updated_at` and `deck.moxfield_missing_at`.
+
 ## 2026-11-30 (Parser fixes)
 - A commander listed last after a blank line, with no headers, is now detected.
 - `A/B` names like `Bottomless Pool/Locker Room` now resolve.

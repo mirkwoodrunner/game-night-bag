@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Sync · Game Night Bag{% endblock %}
+{% block content %}
+<h1>Sync from Moxfield</h1>
+{% if not href %}
+<p class="flash error">IMPORT_KEY isn't set on the server, so sync is off.</p>
+{% else %}
+<p>Syncs every public Commander deck by <strong>{{ username }}</strong>. Runs in your browser on moxfield.com, so no Moxfield login is stored here.</p>
+<h2>Set up once (computer)</h2>
+<ol>
+  <li>Show your bookmarks bar.</li>
+  <li>Drag this button onto it. <a class="button" href="{{ href }}">GNB Sync</a></li>
+</ol>
+<h2>Each time</h2>
+<ol>
+  <li>Open any moxfield.com page.</li>
+  <li>Click <strong>GNB Sync</strong>. A box in the corner shows progress.</li>
+</ol>
+<p class="muted">The bookmark holds your import key. Anyone with it can add decks here, but can't read anything or log in. If it leaks, change IMPORT_KEY on Render and drag a new one.</p>
+{% endif %}
+
+{% if missing %}
+<h2>No longer on Moxfield</h2>
+<p>These synced decks weren't in the last sync. Open each one to delete it or keep it as a normal deck.</p>
+<ul class="list">
+  {% for d in missing %}<li><a href="{{ url_for('decks.detail', deck_id=d.id) }}"><strong>{{ d.name }}</strong></a></li>{% endfor %}
+</ul>
+{% endif %}
+
+<h2>Synced decks ({{ synced | length }})</h2>
+{% if not synced %}<p class="muted">None yet.</p>{% endif %}
+<ul class="list">
+  {% for d in synced %}
+  <li><a href="{{ url_for('decks.detail', deck_id=d.id) }}"><strong>{{ d.name }}</strong>
+    <span class="muted">Last synced {{ d.last_synced_at.strftime("%b %-d, %Y %H:%M UTC") if d.last_synced_at else "never" }}</span></a></li>
+  {% endfor %}
+</ul>
+{% endblock %}
