@@ -1,4 +1,4 @@
-"""Permanent bag: drop game nights, bag holds decks directly
+"""Permanent bag: drop game nights and token ticks, bag holds decks directly
 
 Revision ID: b4c1d2e3f405
 Revises: fece0b92edb4
@@ -6,6 +6,7 @@ Create Date: 2026-11-30
 
 The bag_* tables and game.session_id were empty when this was written
 (the night-based Bag page was never deployed), so nothing is carried over.
+bag_token_packed is dropped for good. The bag lists tokens without ticks.
 """
 from alembic import op
 import sqlalchemy as sa
@@ -29,16 +30,9 @@ def upgrade():
         sa.ForeignKeyConstraint(["deck_id"], ["deck.id"], ondelete="CASCADE"),
         sa.PrimaryKeyConstraint("deck_id"),
     )
-    op.create_table(
-        "bag_token_packed",
-        sa.Column("token_oracle_id", sa.String(length=36), nullable=False),
-        sa.ForeignKeyConstraint(["token_oracle_id"], ["token.oracle_id"]),
-        sa.PrimaryKeyConstraint("token_oracle_id"),
-    )
 
 
 def downgrade():
-    op.drop_table("bag_token_packed")
     op.drop_table("bag_deck")
     op.create_table(
         "bag_session",

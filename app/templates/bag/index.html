@@ -17,25 +17,15 @@
 <a class="button secondary" href="{{ url_for('bag.choose_decks') }}">{{ "Add or remove decks" if decks else "Add decks" }}</a>
 
 {% if decks %}
-<h2 id="tokens">Tokens <span class="muted" id="packed-count" data-total="{{ checklist | length }}">{{ packed_count }} of {{ checklist | length }} packed</span></h2>
+<h2 id="tokens">Tokens ({{ tokens | length }})</h2>
 {% if unresolved %}
 <p class="flash error">Some cards in {{ unresolved | join(", ") }} weren't found on Scryfall, so tokens may be missing. Check those deck pages.</p>
 {% endif %}
-{% if not checklist %}<p class="muted">These decks need no tokens.</p>{% endif %}
-<ul class="list checklist">
-  {% for t, deck_names, packed in checklist %}
-  <li id="t-{{ t.oracle_id }}">
-    <form method="post" action="{{ url_for('bag.toggle_token', oracle_id=t.oracle_id) }}" class="toggle">
-      <input type="hidden" name="packed" value="{{ '0' if packed else '1' }}">
-      <button type="submit" class="check{% if packed %} done{% endif %}" aria-pressed="{{ 'true' if packed else 'false' }}">
-        <span class="box" aria-hidden="true"></span>
-        <span class="text"><strong>{{ labels[t.oracle_id] }}</strong><span class="muted">{{ deck_names | join(", ") }}</span></span>
-      </button>
-    </form>
-  </li>
+{% if not tokens %}<p class="muted">These decks need no tokens.</p>{% endif %}
+<ul class="list">
+  {% for t, deck_names in tokens %}
+  <li class="needed"><strong>{{ labels[t.oracle_id] }}</strong><span class="muted">{{ deck_names | join(", ") }}</span></li>
   {% endfor %}
 </ul>
 {% endif %}
-
-<script src="{{ url_for('static', filename='bag.js') }}"></script>
 {% endblock %}

@@ -1,9 +1,9 @@
 """The bag: one permanent list of decks, and the tokens they need."""
 from .extensions import db
-from .models import BagDeck, BagTokenPacked, Deck, DeckCard, DeckToken, Token
+from .models import BagDeck, Deck, DeckCard, DeckToken, Token
 
 
-def packed_decks():
+def decks_in_bag():
     return (Deck.query.join(BagDeck, BagDeck.deck_id == Deck.id)
             .order_by(db.func.lower(Deck.name)).all())
 
@@ -26,10 +26,10 @@ def remove_deck(deck_id):
     db.session.flush()
 
 
-def token_checklist():
+def tokens_needed():
     """One row per token needed by any deck in the bag, with the decks that need it.
 
-    Hidden tokens are left out. Returns (token, [deck names], packed) sorted by label.
+    Hidden tokens are left out. Returns (token, [deck names]) sorted by label.
     """
     rows = (db.session.query(Token, Deck.name)
             .join(DeckToken, DeckToken.token_oracle_id == Token.oracle_id)
@@ -40,18 +40,8 @@ def token_checklist():
     by_token = {}
     for token, deck_name in rows:
         by_token.setdefault(token.oracle_id, (token, []))[1].append(deck_name)
-    packed = {oid for (oid,) in db.session.query(BagTokenPacked.token_oracle_id)}
-    items = [(t, sorted(set(names), key=str.lower), t.oracle_id in packed) for t, names in by_token.values()]
+    items = [(t, sorted(set(names), key=str.lower)) for t, names in by_token.values()]
     return sorted(items, key=lambda i: i[0].label.lower())
-
-
-def set_packed(oracle_id, packed):
-    row = db.session.get(BagTokenPacked, oracle_id)
-    if packed and row is None:
-        db.session.add(BagTokenPacked(token_oracle_id=oracle_id))
-    elif not packed and row is not None:
-        db.session.delete(row)
-    db.session.flush()
 
 
 def decks_with_unresolved_cards():

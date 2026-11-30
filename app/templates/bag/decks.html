@@ -8,13 +8,13 @@
     {% for d in decks %}
     <li data-search="{{ (d.name ~ ' ' ~ (d.commander or '')) | lower }}">
       <label class="pick">
-        <input type="checkbox" name="deck_id" value="{{ d.id }}"{% if d.id in packed %} checked{% endif %}>
+        <input type="checkbox" name="deck_id" value="{{ d.id }}"{% if d.id in in_bag %} checked{% endif %}>
         <span><strong>{{ d.name }}</strong><span class="muted">{{ d.commander or "" }}</span></span>
       </label>
     </li>
     {% endfor %}
   </ul>
-  <div class="save-bar"><button type="submit">Save (<span id="picked">{{ packed | length }}</span> in bag)</button></div>
+  <div class="save-bar"><button type="submit">Save (<span id="picked">{{ in_bag | length }}</span> in bag)</button></div>
 </form>
 <script>
 (() => {

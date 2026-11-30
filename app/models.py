@@ -69,11 +69,6 @@ class BagDeck(db.Model):
     added_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
-class BagTokenPacked(db.Model):
-    """Tokens ticked off as being in the bag. Stays ticked until unticked."""
-    token_oracle_id: Mapped[str] = mapped_column(ForeignKey("token.oracle_id"), primary_key=True)
-
-
 class Game(db.Model):
     __table_args__ = (CheckConstraint("result IN ('win', 'loss', 'draw')", name="game_result_valid"),)
 

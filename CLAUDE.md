@@ -38,7 +38,6 @@ Single user. One login page that checks `APP_PASSWORD` with `hmac.compare_digest
 - `Token` oracle_id (pk), label (readable, like "1/1 white Soldier"), name, type_line, power, toughness, colors, oracle_text, image_url
 - `DeckToken` deck_id, token_oracle_id, source_cards (JSON list of card names), manual (bool), hidden (bool)
 - `BagDeck` deck_id (pk), added_at. The bag is one permanent list of decks, not tied to a game night.
-- `BagTokenPacked` token_oracle_id (pk). A ticked token stays ticked until unticked, as decks come and go.
 - `Game` id, date, deck_id, result (win, loss, draw), pod_size, turn_count (nullable), winner_note, notes, created_at
 
 ## Scryfall rules
@@ -89,9 +88,9 @@ Rules:
 ## UI
 
 - Phone-first. 44 px tap targets, 16 px inputs, works one-handed at a game table.
-- Pages: Bag (decks in the bag, token checklist grouped with the decks that need each token), Decks (list, add, edit, delete, re-lookup tokens), Deck detail (cards, tokens, record, sync status), Sync (bookmarklet, synced and missing decks), Games (log form, history, records per deck).
+- Pages: Bag (decks in the bag, tokens needed, each with the decks that need it), Decks (list, add, edit, delete, re-lookup tokens), Deck detail (cards, tokens, record, sync status), Sync (bookmarklet, synced and missing decks), Games (log form, history, records per deck).
 - A deck can be deleted only if it has no logged games.
-- Bag. There are no game nights. `/bag` shows the decks in the bag (each with Remove), a link to the picker (`/bag/decks`, checkboxes with a filter box), and the token checklist. The checklist lists each non-hidden token needed by any deck in the bag once, with the decks that need it, sorted by label. Tapping a token toggles it via `fetch` (`app/static/bag.js`). Without JavaScript the same forms post and reload.
+- Bag. There are no game nights. `/bag` shows the decks in the bag (each with Remove), a link to the picker (`/bag/decks`, checkboxes with a filter box), and the token list. It lists each non-hidden token needed by any deck in the bag once, with the decks that need it, sorted by label. No ticking.
 - Add a web app manifest so the site can be added to a phone home screen.
 
 ## Commands
