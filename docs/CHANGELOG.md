@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-11-30 (Bag)
+- Bag page. Start and end a game night, pick decks with a filterable list, and tick off a token checklist grouped by the decks that need each token.
+
 ## 2026-11-30 (Moxfield sync)
 - Moxfield sync. Sync page with a bookmarklet, import API at `/api/import/moxfield/{ping,check,deck,finish}` with key check and CORS for moxfield.com.
 - Decks gone from Moxfield are flagged with Delete or Keep options. Delete is refused for decks with logged games.

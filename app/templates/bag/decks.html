@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Pick decks · Game Night Bag{% endblock %}
+{% block content %}
+<h1>Pick decks</h1>
+<input id="filter" type="search" placeholder="Filter by name or commander" aria-label="Filter decks" autocomplete="off">
+<form method="post" class="picker">
+  <ul class="list">
+    {% for d in decks %}
+    <li data-search="{{ (d.name ~ ' ' ~ (d.commander or '')) | lower }}">
+      <label class="pick">
+        <input type="checkbox" name="deck_id" value="{{ d.id }}"{% if d.id in packed %} checked{% endif %}>
+        <span><strong>{{ d.name }}</strong><span class="muted">{{ d.commander or "" }}</span></span>
+      </label>
+    </li>
+    {% endfor %}
+  </ul>
+  <div class="save-bar"><button type="submit">Save (<span id="picked">{{ packed | length }}</span> picked)</button></div>
+</form>
+<script>
+(() => {
+  const filter = document.getElementById("filter");
+  const rows = [...document.querySelectorAll("[data-search]")];
+  filter.addEventListener("input", () => {
+    const q = filter.value.trim().toLowerCase();
+    rows.forEach((r) => { r.hidden = q && !r.dataset.search.includes(q); });
+  });
+  const picked = document.getElementById("picked");
+  document.querySelector(".picker").addEventListener("change", () => {
+    picked.textContent = document.querySelectorAll(".picker input:checked").length;
+  });
+})();
+</script>
+{% endblock %}

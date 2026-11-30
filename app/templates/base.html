@@ -13,7 +13,7 @@
 <body>
   {% if session.logged_in %}
   <nav class="tabs">
-    <a href="{{ url_for('views.bag') }}">Bag</a>
+    <a href="{{ url_for('bag.index') }}">Bag</a>
     <a href="{{ url_for('decks.index') }}">Decks</a>
     <a href="{{ url_for('views.games') }}">Games</a>
     <form method="post" action="{{ url_for('auth.logout') }}"><button type="submit">Log out</button></form>

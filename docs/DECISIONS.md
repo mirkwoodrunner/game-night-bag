@@ -96,3 +96,12 @@ Found when Chris pasted a real list.
 - **The bookmarklet holds `IMPORT_KEY`.** Someone with it could add or overwrite synced decks but not read data or log in. Rotate by changing `IMPORT_KEY` on Render and dragging a new bookmarklet.
 - **Moxfield username is a constant** (`USERNAME` in `app/importers/moxfield.py`), not an env var. One user, and it never changes.
 - **Testing.** The bookmarklet was run in Chromium on a page served as `https://moxfield.com`, with Moxfield responses from saved data and the real app with real Scryfall. Chromium blocks a public site from calling `localhost`, so the test routed the app through a fake public address. That rule doesn't affect the real app on onrender.com.
+
+## 2026-11-30 Bag page
+
+- **Deck picker on its own page.** 53 decks is too long to pick from inline on a phone. A checkbox list with a filter box and a sticky Save button replaces the whole set in one post. Alternative was add and remove buttons per deck on the Bag page, which means a reload for every deck.
+- **Token taps don't reload.** At the table you tick many tokens in a row, and a reload jumps the scroll position. `bag.js` posts with `fetch` and updates the row and counter. Without the script the forms still work with a reload that returns to the same row.
+- **Checked tokens stay in place**, dimmed and struck through, instead of moving to the bottom. Rows moving under your thumb causes mis-taps.
+- **Hidden tokens are left out** of the checklist. A token needed by several packed decks shows once with every deck listed.
+- **Packed decks with unresolved cards get a warning,** because their token list may be short.
+- **Ending a night keeps it.** The session, its decks and packed tokens stay in the database for later use by the Games page. Only one session can be active. Starting another is refused until the current one ends.

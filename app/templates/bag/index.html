@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Bag · Game Night Bag{% endblock %}
+{% block content %}
+<h1>Game night {{ session.date.strftime("%a %b %-d") }}</h1>
+{% if session.notes %}<p class="muted">{{ session.notes }}</p>{% endif %}
+
+<h2>Decks ({{ decks | length }})</h2>
+{% if not decks %}<p class="muted">No decks packed yet.</p>{% endif %}
+<ul class="list">
+  {% for d in decks %}
+  <li class="token">
+    <div><a href="{{ url_for('decks.detail', deck_id=d.id) }}"><strong>{{ d.name }}</strong></a>
+      <span class="muted">{{ d.commander or "" }}</span></div>
+    <form method="post" action="{{ url_for('bag.remove_deck', deck_id=d.id) }}"><button type="submit" class="secondary">Remove</button></form>
+  </li>
+  {% endfor %}
+</ul>
+<a class="button secondary" href="{{ url_for('bag.choose_decks') }}">{{ "Change decks" if decks else "Pick decks" }}</a>
+
+{% if decks %}
+<h2 id="tokens">Tokens <span class="muted" id="packed-count" data-total="{{ checklist | length }}">{{ packed_count }} of {{ checklist | length }} packed</span></h2>
+{% if unresolved %}
+<p class="flash error">Some cards in {{ unresolved | join(", ") }} weren't found on Scryfall, so tokens may be missing. Check those deck pages.</p>
+{% endif %}
+{% if not checklist %}<p class="muted">These decks need no tokens.</p>{% endif %}
+<ul class="list checklist">
+  {% for t, deck_names, packed in checklist %}
+  <li id="t-{{ t.oracle_id }}">
+    <form method="post" action="{{ url_for('bag.toggle_token', oracle_id=t.oracle_id) }}" class="toggle">
+      <input type="hidden" name="packed" value="{{ '0' if packed else '1' }}">
+      <button type="submit" class="check{% if packed %} done{% endif %}" aria-pressed="{{ 'true' if packed else 'false' }}">
+        <span class="box" aria-hidden="true"></span>
+        <span class="text"><strong>{{ labels[t.oracle_id] }}</strong><span class="muted">{{ deck_names | join(", ") }}</span></span>
+      </button>
+    </form>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+<form method="post" action="{{ url_for('bag.end') }}" class="danger-zone" onsubmit="return confirm('End this game night?')">
+  <button type="submit" class="secondary">End game night</button>
+</form>
+<script src="{{ url_for('static', filename='bag.js') }}"></script>
+{% endblock %}

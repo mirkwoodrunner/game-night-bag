@@ -92,6 +92,7 @@ Rules:
 - Phone-first. 44 px tap targets, 16 px inputs, works one-handed at a game table.
 - Pages: Bag (active session, packed decks, token checklist grouped with the decks that need each token), Decks (list, add, edit, delete, re-lookup tokens), Deck detail (cards, tokens, record, sync status), Sync (bookmarklet, synced and missing decks), Games (log form, history, records per deck).
 - A deck can be deleted only if it has no logged games.
+- Bag. With no active session, `/bag` shows a start form (date, optional notes). Starting goes to the deck picker (`/bag/decks`, checkboxes with a filter box). The token checklist lists each non-hidden token needed by any packed deck once, with the decks that need it, sorted by label. Tapping a token toggles it via `fetch` (`app/static/bag.js`). Without JavaScript the same forms post and reload. Ending a session keeps its decks and packed tokens as history.
 - Add a web app manifest so the site can be added to a phone home screen.
 
 ## Commands

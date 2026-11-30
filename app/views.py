@@ -5,12 +5,7 @@ bp = Blueprint("views", __name__)
 
 @bp.get("/")
 def home():
-    return redirect(url_for("views.bag"))
-
-
-@bp.get("/bag")
-def bag():
-    return render_template("placeholder.html", title="Bag")
+    return redirect(url_for("bag.index"))
 
 
 @bp.get("/games")
