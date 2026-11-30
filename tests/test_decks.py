@@ -163,3 +163,35 @@ def test_tokens_cached_before_creates_existed_are_filled_in(app, logged_in, fake
     fake_scryfall.calls.clear()
     logged_in.post(f"/decks/{deck_id}/relookup")
     assert fake_scryfall.calls == []  # checked once, then cached
+
+
+def test_relookup_json(app, logged_in, client):
+    add_deck(logged_in, DUNGEON_DECK, name="Dungeons")
+    with app.app_context():
+        deck_id = Deck.query.one().id
+    r = logged_in.post(f"/decks/{deck_id}/relookup.json")
+    assert r.status_code == 200 and r.get_json() == {"ok": True, "unresolved": 0}
+    assert logged_in.post("/decks/99999/relookup.json").status_code == 404
+
+
+def test_relookup_json_reports_scryfall_failure(app, logged_in, monkeypatch):
+    add_deck(logged_in, DUNGEON_DECK, name="Dungeons")
+    with app.app_context():
+        deck_id = Deck.query.one().id
+
+    def boom(deck, client=None):
+        raise scryfall.ScryfallError("Scryfall returned 503 for a card lookup.")
+    monkeypatch.setattr("app.deck_views.relookup", boom)
+    r = logged_in.post(f"/decks/{deck_id}/relookup.json")
+    assert r.status_code == 502 and r.get_json() == {"ok": False, "error": "Scryfall returned 503 for a card lookup."}
+
+
+def test_relookup_json_needs_login(client):
+    assert client.post("/decks/1/relookup.json").status_code == 302
+
+
+def test_sync_page_lists_all_decks_for_relookup(logged_in):
+    add_deck(logged_in, DUNGEON_DECK, name="Dungeons")
+    page = logged_in.get("/sync").get_data(as_text=True)
+    assert "Re-lookup all decks (1)" in page
+    assert '"name": "Dungeons"' in page

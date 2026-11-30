@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-30 (Re-lookup all)
+- Sync page has a "Re-lookup all decks" button. It looks up each deck's tokens one at a time, shows progress and lists any failures.
+- New `POST /decks/<id>/relookup.json` endpoint (login required) used by the button.
+
 ## 2026-11-30 (Tokens made by tokens)
 - Tokens, dungeons and helpers now bring in the tokens they make. The Initiative adds Treasure and a 4/1 Skeleton, shown as "Seasoned Dungeoneer (via The Initiative)". Hiding the maker on a deck drops what it makes.
 - New migration adds `token.creates`. Existing decks pick this up on their next re-lookup or Moxfield sync of a changed deck.

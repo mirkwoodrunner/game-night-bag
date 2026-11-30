@@ -1,6 +1,7 @@
 from urllib.parse import quote
 
 from flask import Blueprint, current_app, render_template, request
+from sqlalchemy import func
 
 from .importers.moxfield import USERNAME
 from .models import Deck
@@ -20,4 +21,6 @@ def index():
     href = bookmarklet_code(origin, key) if key else None
     synced = Deck.query.filter(Deck.moxfield_id.is_not(None)).order_by(Deck.last_synced_at.desc()).all()
     missing = [d for d in synced if d.moxfield_missing_at]
-    return render_template("sync/index.html", href=href, synced=synced, missing=missing, username=USERNAME)
+    all_decks = [{"id": d.id, "name": d.name} for d in Deck.query.order_by(func.lower(Deck.name))]
+    return render_template("sync/index.html", href=href, synced=synced, missing=missing, username=USERNAME,
+                           all_decks=all_decks)

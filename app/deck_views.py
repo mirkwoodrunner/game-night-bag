@@ -1,4 +1,4 @@
-from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
+from flask import Blueprint, abort, flash, jsonify, redirect, render_template, request, url_for
 from sqlalchemy import func
 
 from .decks import relookup, replace_cards, unresolved_names
@@ -94,6 +94,19 @@ def relookup_tokens(deck_id):
         db.session.rollback()
         flash(str(e), "error")
     return redirect(url_for("decks.detail", deck_id=deck.id))
+
+
+@bp.post("/<int:deck_id>/relookup.json")
+def relookup_tokens_json(deck_id):
+    """One deck per request for the "Re-lookup all decks" button on the Sync page."""
+    deck = _deck_or_404(deck_id)
+    try:
+        unresolved = relookup(deck)
+        db.session.commit()
+    except ScryfallError as e:
+        db.session.rollback()
+        return jsonify(ok=False, error=str(e)), 502
+    return jsonify(ok=True, unresolved=len(unresolved))
 
 
 @bp.post("/<int:deck_id>/tokens/<oracle_id>/hide")

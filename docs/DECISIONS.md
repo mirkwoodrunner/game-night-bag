@@ -127,3 +127,9 @@ Found when Chris pasted a real list.
 - A failure of this extra lookup is logged and skipped so a deck sync never fails over it. It is retried on the next re-lookup.
 - Children of a token hidden on that deck are skipped, since hiding the maker means the deck doesn't make it.
 - Existing decks are not re-looked-up automatically. A "re-lookup all" over ~50 decks could pass gunicorn's 30 second limit, and only a few decks use dungeons or the Initiative.
+
+## Re-lookup all decks (2026-11-30)
+- The browser loops over decks and sends one request per deck, like the Moxfield sync. One server request for all ~50 decks could pass gunicorn's 30 second timeout on the free tier, especially when many Scryfall lookups are due.
+- Alternatives considered: a background job (no worker or queue on the free tier, and the single gunicorn worker would be busy), or only re-looking up decks with tokens that make tokens (needs Scryfall checks first, so not simpler).
+- Covers every deck, not only synced ones. Login-protected like the rest of the app, not on the import API.
+- If the session expires mid-run, the fetch is redirected to the login page. The page detects that and asks to log in again rather than counting every deck as failed.
