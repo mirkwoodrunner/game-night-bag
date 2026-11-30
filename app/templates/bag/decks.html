@@ -1,7 +1,7 @@
 {% extends "base.html" %}
-{% block title %}Pick decks · Game Night Bag{% endblock %}
+{% block title %}Bag decks · Game Night Bag{% endblock %}
 {% block content %}
-<h1>Pick decks</h1>
+<h1>Decks in the bag</h1>
 <input id="filter" type="search" placeholder="Filter by name or commander" aria-label="Filter decks" autocomplete="off">
 <form method="post" class="picker">
   <ul class="list">
@@ -14,7 +14,7 @@
     </li>
     {% endfor %}
   </ul>
-  <div class="save-bar"><button type="submit">Save (<span id="picked">{{ packed | length }}</span> picked)</button></div>
+  <div class="save-bar"><button type="submit">Save (<span id="picked">{{ packed | length }}</span> in bag)</button></div>
 </form>
 <script>
 (() => {

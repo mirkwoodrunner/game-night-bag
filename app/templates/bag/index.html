@@ -1,11 +1,10 @@
 {% extends "base.html" %}
 {% block title %}Bag · Game Night Bag{% endblock %}
 {% block content %}
-<h1>Game night {{ session.date.strftime("%a %b %-d") }}</h1>
-{% if session.notes %}<p class="muted">{{ session.notes }}</p>{% endif %}
+<h1>Bag</h1>
 
 <h2>Decks ({{ decks | length }})</h2>
-{% if not decks %}<p class="muted">No decks packed yet.</p>{% endif %}
+{% if not decks %}<p class="muted">The bag is empty.</p>{% endif %}
 <ul class="list">
   {% for d in decks %}
   <li class="token">
@@ -15,7 +14,7 @@
   </li>
   {% endfor %}
 </ul>
-<a class="button secondary" href="{{ url_for('bag.choose_decks') }}">{{ "Change decks" if decks else "Pick decks" }}</a>
+<a class="button secondary" href="{{ url_for('bag.choose_decks') }}">{{ "Add or remove decks" if decks else "Add decks" }}</a>
 
 {% if decks %}
 <h2 id="tokens">Tokens <span class="muted" id="packed-count" data-total="{{ checklist | length }}">{{ packed_count }} of {{ checklist | length }} packed</span></h2>
@@ -38,8 +37,5 @@
 </ul>
 {% endif %}
 
-<form method="post" action="{{ url_for('bag.end') }}" class="danger-zone" onsubmit="return confirm('End this game night?')">
-  <button type="submit" class="secondary">End game night</button>
-</form>
 <script src="{{ url_for('static', filename='bag.js') }}"></script>
 {% endblock %}
