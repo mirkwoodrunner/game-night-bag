@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-30 (Token list)
+- Bag and deck token lists are sorted alphabetically by token name, then by label.
+- Token lists on the bag, deck and token search pages show a small Scryfall image of each token.
+
 ## 2026-11-30 (Games)
 - Games page. Log a game, see records per deck, and edit or delete games in the history.
 - Removed the unused placeholder template.

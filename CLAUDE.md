@@ -90,7 +90,8 @@ Rules:
 - Phone-first. 44 px tap targets, 16 px inputs, works one-handed at a game table.
 - Pages: Bag (decks in the bag, tokens needed, each with the decks that need it), Decks (list, add, edit, delete, re-lookup tokens), Deck detail (cards, tokens, record, sync status), Sync (bookmarklet, synced and missing decks), Games (log form, history, records per deck).
 - A deck can be deleted only if it has no logged games.
-- Bag. There are no game nights. `/bag` shows the decks in the bag (each with Remove), a link to the picker (`/bag/decks`, checkboxes with a filter box), and the token list. It lists each non-hidden token needed by any deck in the bag once, with the decks that need it, sorted by label. No ticking.
+- Bag. There are no game nights. `/bag` shows the decks in the bag (each with Remove), a link to the picker (`/bag/decks`, checkboxes with a filter box), and the token list. It lists each non-hidden token needed by any deck in the bag once, with the decks that need it, sorted by token name (then label). No ticking.
+- Token lists (bag, deck detail, token search) show the Scryfall `small` image from `Token.image_url` as a thumbnail. Deck token lists are also sorted by token name, then label.
 - Games. `/games` has the log form (deck, with decks in the bag listed first; win, loss or draw as big buttons; pod size 2 to 10, default 4; optional turns 1 to 99; date; who won; notes), a records table per deck (W, L, D, win %, most played first) and the history (newest first, latest 100) with Edit and Delete on each game. After logging, the form keeps that date for the next game.
 - Add a web app manifest so the site can be added to a phone home screen.
 

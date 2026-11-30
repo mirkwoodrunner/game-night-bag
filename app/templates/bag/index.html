@@ -24,7 +24,7 @@
 {% if not tokens %}<p class="muted">These decks need no tokens.</p>{% endif %}
 <ul class="list">
   {% for t, deck_names in tokens %}
-  <li class="needed"><strong>{{ labels[t.oracle_id] }}</strong><span class="muted">{{ deck_names | join(", ") }}</span></li>
+  <li class="needed">{% if t.image_url %}<img class="token-img" src="{{ t.image_url }}" alt="" loading="lazy">{% endif %}<div><strong>{{ labels[t.oracle_id] }}</strong><span class="muted">{{ deck_names | join(", ") }}</span></div></li>
   {% endfor %}
 </ul>
 {% endif %}

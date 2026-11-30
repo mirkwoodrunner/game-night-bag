@@ -76,7 +76,7 @@ def detail(deck_id):
     deck = _deck_or_404(deck_id)
     cards = DeckCard.query.filter_by(deck_id=deck.id).order_by(DeckCard.is_commander.desc(), func.lower(DeckCard.name)).all()
     rows = (db.session.query(DeckToken, Token).join(Token, Token.oracle_id == DeckToken.token_oracle_id)
-            .filter(DeckToken.deck_id == deck.id).order_by(Token.label).all())
+            .filter(DeckToken.deck_id == deck.id).order_by(func.lower(Token.name), func.lower(Token.label)).all())
     labels = display_labels([t for _, t in rows])
     record = dict(db.session.query(Game.result, func.count()).filter(Game.deck_id == deck.id).group_by(Game.result))
     return render_template("decks/detail.html", deck=deck, cards=cards, rows=rows, labels=labels,

@@ -114,3 +114,7 @@ Found when Chris pasted a real list.
 - **Edit and delete.** Chris asked for both. Edit reuses the log form (`games/_form.html`) filled in. Deleting a deck is still refused while it has games, so deleting its games first is the way to remove a deck with history.
 - **History shows the latest 100.** Enough for a long time at one person's pace, and keeps the page light on a phone. No paging yet.
 - **No migration.** The `Game` table already had every field.
+
+## Token list order and images (2026-11-30)
+- Sorted by `Token.name`, then `label`, so all Soldiers sit together whatever their size or color. Sorting by label (the old way) grouped by power/toughness first, which is hard to scan. Helper cards sort by their Scryfall name, so The Initiative appears under "Undercity // The Initiative".
+- Images use the `small` URL already stored in `Token.image_url`, hotlinked from Scryfall's image host (not rate limited). Shown at 73x102 px, half the file's size, so it stays sharp on phone screens. No schema change or refetch needed. Considered `normal` size (bigger download for a thumbnail) and a tap-to-enlarge view (not asked for).

@@ -29,7 +29,7 @@ def remove_deck(deck_id):
 def tokens_needed():
     """One row per token needed by any deck in the bag, with the decks that need it.
 
-    Hidden tokens are left out. Returns (token, [deck names]) sorted by label.
+    Hidden tokens are left out. Returns (token, [deck names]) sorted by token name, then label.
     """
     rows = (db.session.query(Token, Deck.name)
             .join(DeckToken, DeckToken.token_oracle_id == Token.oracle_id)
@@ -41,7 +41,7 @@ def tokens_needed():
     for token, deck_name in rows:
         by_token.setdefault(token.oracle_id, (token, []))[1].append(deck_name)
     items = [(t, sorted(set(names), key=str.lower)) for t, names in by_token.values()]
-    return sorted(items, key=lambda i: i[0].label.lower())
+    return sorted(items, key=lambda i: (i[0].name.lower(), i[0].label.lower()))
 
 
 def decks_with_unresolved_cards():
