@@ -1,11 +1,18 @@
 {% extends "base.html" %}
+{% from "_thumb.html" import thumb %}
 {% block title %}{{ deck.name }} · Game Night Bag{% endblock %}
 {% block content %}
-<h1>{{ deck.name }}</h1>
-<p class="muted">{{ deck.commander or "No commander set" }}</p>
-{% if deck.moxfield_id %}
-<p class="muted">Synced from <a href="{{ deck.moxfield_url }}">Moxfield</a>{% if deck.last_synced_at %} on {{ deck.last_synced_at.strftime("%b %-d, %Y") }}{% endif %}.</p>
-{% endif %}
+<div class="row-between deck-head">
+  <h1>{{ deck.name }}</h1>
+  <a class="button secondary" href="{{ url_for('decks.edit', deck_id=deck.id) }}">Edit</a>
+</div>
+<p class="muted deck-meta">{{ deck.commander or "No commander set" }}{% if deck.moxfield_id %}<br>Synced from <a href="{{ deck.moxfield_url }}">Moxfield</a>{% if deck.last_synced_at %} on {{ deck.last_synced_at.strftime("%b %-d, %Y") }}{% endif %}{% endif %}</p>
+<p class="record">
+  {% if record %}
+  <span class="result win">{{ record.get('win', 0) }} W</span><span class="result loss">{{ record.get('loss', 0) }} L</span><span class="result draw">{{ record.get('draw', 0) }} D</span>
+  {% else %}<span class="muted">No games logged yet.</span>{% endif %}
+</p>
+
 {% if deck.moxfield_missing_at %}
 <div class="flash error stack">
   <p>This deck wasn't in the last Moxfield sync. It may be private, deleted or no longer Commander on Moxfield.</p>
@@ -15,38 +22,42 @@
   </div>
 </div>
 {% endif %}
-<p>Record {{ record.get('win', 0) }} W · {{ record.get('loss', 0) }} L · {{ record.get('draw', 0) }} D</p>
-<div class="actions">
-  <a class="button secondary" href="{{ url_for('decks.edit', deck_id=deck.id) }}">Edit</a>
-  <form method="post" action="{{ url_for('decks.relookup_tokens', deck_id=deck.id) }}"><button type="submit" class="secondary">Re-lookup tokens</button></form>
-</div>
 
 {% if unresolved %}
-<p class="flash error">Not found on Scryfall. {{ unresolved | join(", ") }}</p>
+<p class="flash warn">Not found on Scryfall, so tokens they make are missing. {{ unresolved | join(", ") }}</p>
 {% endif %}
 
-<h2 id="tokens">Tokens</h2>
 {% set visible = rows | rejectattr("0.hidden") | list %}
 {% set hidden = rows | selectattr("0.hidden") | list %}
+<div class="row-between section-head" id="tokens">
+  <h2>Tokens ({{ visible | length }})</h2>
+  <form method="post" action="{{ url_for('decks.relookup_tokens', deck_id=deck.id) }}"><button type="submit" class="secondary">Re-lookup</button></form>
+</div>
 {% if not visible %}<p class="muted">No tokens.</p>{% endif %}
 <ul class="list">
   {% for dt, t in visible %}
-  <li class="token">
-    {% if t.image_url %}<img class="token-img" src="{{ t.image_url }}" alt="" loading="lazy">{% endif %}
+  {# After hiding or removing, land on the row that takes this one's place. #}
+  {% set after = (loop.nextitem or loop.previtem) %}
+  <li class="token" id="token-{{ t.oracle_id }}">
+    {{ thumb(t, labels[t.oracle_id]) }}
     <div>
       <strong>{{ labels[t.oracle_id] }}</strong>
       <span class="muted">{% if dt.source_cards %}{{ dt.source_cards | join(", ") }}{% else %}Added by hand{% endif %}</span>
     </div>
     {% if dt.manual and not dt.source_cards %}
-    <form method="post" action="{{ url_for('decks.remove_token', deck_id=deck.id, oracle_id=t.oracle_id) }}"><button type="submit" class="secondary">Remove</button></form>
+    <form method="post" action="{{ url_for('decks.remove_token', deck_id=deck.id, oracle_id=t.oracle_id) }}">
+      <input type="hidden" name="back_to" value="{{ 'token-' ~ after[1].oracle_id if after else 'tokens' }}">
+      <button type="submit" class="secondary">Remove</button></form>
     {% else %}
-    <form method="post" action="{{ url_for('decks.hide_token', deck_id=deck.id, oracle_id=t.oracle_id) }}"><button type="submit" class="secondary">Hide</button></form>
+    <form method="post" action="{{ url_for('decks.hide_token', deck_id=deck.id, oracle_id=t.oracle_id) }}">
+      <input type="hidden" name="back_to" value="{{ 'token-' ~ after[1].oracle_id if after else 'tokens' }}">
+      <button type="submit" class="secondary">Hide</button></form>
     {% endif %}
   </li>
   {% endfor %}
 </ul>
 
-<form method="get" action="{{ url_for('decks.search_tokens', deck_id=deck.id) }}" class="stack">
+<form method="get" action="{{ url_for('decks.search_tokens', deck_id=deck.id) }}" class="stack add-token">
   <label for="q">Add a token by name</label>
   <div class="inline">
     <input id="q" name="q" placeholder="Soldier, Treasure, The Monarch">
@@ -55,24 +66,28 @@
 </form>
 
 {% if hidden %}
-<details>
+<details id="hidden-tokens">
   <summary>Hidden tokens ({{ hidden | length }})</summary>
   <ul class="list">
     {% for dt, t in hidden %}
     <li class="token">
-      {% if t.image_url %}<img class="token-img" src="{{ t.image_url }}" alt="" loading="lazy">{% endif %}
+      {{ thumb(t, labels[t.oracle_id]) }}
       <div><strong>{{ labels[t.oracle_id] }}</strong><span class="muted">{{ dt.source_cards | join(", ") }}</span></div>
-      <form method="post" action="{{ url_for('decks.unhide_token', deck_id=deck.id, oracle_id=t.oracle_id) }}"><button type="submit" class="secondary">Unhide</button></form>
+      <form method="post" action="{{ url_for('decks.unhide_token', deck_id=deck.id, oracle_id=t.oracle_id) }}">
+        <input type="hidden" name="back_to" value="token-{{ t.oracle_id }}">
+        <button type="submit" class="secondary">Unhide</button></form>
     </li>
     {% endfor %}
   </ul>
 </details>
 {% endif %}
 
-<h2>Cards ({{ cards | sum(attribute="quantity") }})</h2>
-<ul class="cards">
-  {% for c in cards %}
-  <li{% if not c.oracle_id %} class="error"{% endif %}>{{ c.quantity }} {{ c.name }}{% if c.is_commander %} <span class="tag">Commander</span>{% endif %}</li>
-  {% endfor %}
-</ul>
+<details class="card-list">
+  <summary>Cards ({{ cards | sum(attribute="quantity") }}){% if unresolved %} <span class="tag warn">{{ unresolved | length }} not found</span>{% endif %}</summary>
+  <ul class="cards">
+    {% for c in cards %}
+    <li{% if not c.oracle_id %} class="error"{% endif %}>{{ c.quantity }} {{ c.name }}{% if c.is_commander %} <span class="tag">Commander</span>{% endif %}</li>
+    {% endfor %}
+  </ul>
+</details>
 {% endblock %}

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_thumb.html" import thumb %}
 {% block title %}Bag · Game Night Bag{% endblock %}
 {% block content %}
 <h1>Bag</h1>
@@ -25,26 +26,11 @@
 <ul class="list bag-tokens">
   {% for t, deck_names in tokens %}
   <li class="needed">
-    {% if t.image_url %}<button type="button" class="thumb" data-full="{{ t.image_url | replace('/small/', '/normal/') }}" aria-label="Show {{ labels[t.oracle_id] }} larger"><img class="token-img" src="{{ t.image_url }}" alt="" loading="lazy"></button>{% else %}<span class="thumb-blank"></span>{% endif %}
+    {{ thumb(t, labels[t.oracle_id]) }}
     <div><strong>{{ labels[t.oracle_id] }}</strong><span class="muted">{{ deck_names | join(", ") }}</span></div>
   </li>
   {% endfor %}
 </ul>
 
-<dialog id="token-view" class="token-view">
-  <form method="dialog"><button type="submit" class="token-view-close" aria-label="Close"><img alt=""></button></form>
-</dialog>
-<script>
-(() => {
-  const view = document.getElementById("token-view");
-  const img = view.querySelector("img");
-  document.querySelectorAll(".thumb").forEach((b) => b.addEventListener("click", () => {
-    img.src = b.dataset.full;
-    img.alt = b.getAttribute("aria-label").replace(/^Show | larger$/g, "");
-    view.showModal();
-  }));
-  view.addEventListener("click", (e) => { if (e.target === view) view.close(); });  // tap outside the card
-})();
-</script>
 {% endif %}
 {% endblock %}

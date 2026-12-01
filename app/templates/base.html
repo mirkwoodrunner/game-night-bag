@@ -25,6 +25,22 @@
     <a href="{{ url_for(bp ~ '.index') }}"{% if request.blueprint == bp %} aria-current="page"{% endif %}>{{ label }}</a>
     {% endfor %}
   </nav>
+  <dialog id="token-view" class="token-view">
+    <form method="dialog"><button type="submit" class="token-view-close" aria-label="Close"><img alt=""></button></form>
+  </dialog>
+  <script>
+  (() => {
+    // Token thumbnails (see _thumb.html) open the larger image here. Tap anywhere to close.
+    const view = document.getElementById("token-view");
+    const img = view.querySelector("img");
+    document.querySelectorAll(".thumb").forEach((b) => b.addEventListener("click", () => {
+      img.src = b.dataset.full;
+      img.alt = b.getAttribute("aria-label").replace(/^Show | larger$/g, "");
+      view.showModal();
+    }));
+    view.addEventListener("click", (e) => { if (e.target === view) view.close(); });
+  })();
+  </script>
   {% endif %}
 </body>
 </html>

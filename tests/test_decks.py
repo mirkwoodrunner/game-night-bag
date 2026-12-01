@@ -195,3 +195,29 @@ def test_sync_page_lists_all_decks_for_relookup(logged_in):
     page = logged_in.get("/sync").get_data(as_text=True)
     assert "Re-lookup all decks (1)" in page
     assert '"name": "Dungeons"' in page
+
+
+def test_hide_and_unhide_return_to_the_right_row(app, logged_in):
+    add_deck(logged_in)
+    tokens = deck_tokens(app)
+    clue, soldier = tokens["Clue"], tokens["1/1 white Soldier"]
+    deck_id = clue.deck_id
+    r = logged_in.post(f"/decks/{deck_id}/tokens/{clue.token_oracle_id}/hide",
+                       data={"back_to": f"token-{soldier.token_oracle_id}"})
+    assert r.headers["Location"].endswith(f"/decks/{deck_id}#token-{soldier.token_oracle_id}")
+    r = logged_in.post(f"/decks/{deck_id}/tokens/{clue.token_oracle_id}/unhide",
+                       data={"back_to": f"token-{clue.token_oracle_id}"})
+    assert r.headers["Location"].endswith(f"#token-{clue.token_oracle_id}")
+    r = logged_in.post(f"/decks/{deck_id}/tokens/{clue.token_oracle_id}/hide", data={"back_to": "javascript:x"})
+    assert r.headers["Location"].endswith(f"/decks/{deck_id}#tokens")  # odd values fall back to the list
+
+
+def test_deck_page_layout(app, logged_in):
+    add_deck(logged_in)
+    with app.app_context():
+        deck_id = Deck.query.one().id
+    page = logged_in.get(f"/decks/{deck_id}").get_data(as_text=True)
+    assert page.index('id="tokens"') < page.index('class="card-list"')  # tokens before cards
+    assert '<details class="card-list">' in page  # cards start folded
+    assert "1 not found" in page  # Not A Real Card, shown on the folded summary
+    assert 'name="back_to" value="token-' in page

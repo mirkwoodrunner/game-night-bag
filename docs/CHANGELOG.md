@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-01 (Deck page)
+- Compact header. Deck name with an Edit button, commander and sync status below, and the record as green, red and grey W, L and D badges ("No games logged yet" when empty).
+- Tokens come straight after, with Re-lookup next to the Tokens heading. The card list is folded under "Cards (N)", which shows how many cards weren't found.
+- Hiding or removing a token lands on the row that takes its place. Unhiding or adding a token lands on that token. Before, all four went to the top of the token list.
+- Token thumbnails on the deck and token search pages are 48 px wide and enlarge on tap, like the Bag. The thumbnail and the large view are shared (`_thumb.html` and a dialog in `base.html`).
+- The "not found on Scryfall" notice uses the gold warning style.
+
 ## 2026-12-01 (Bag page)
 - Decks in the bag show as a row of tappable names, each linking to its deck page, with one Edit button for the picker. The per-deck Remove buttons and the `POST /bag/decks/<id>/remove` route are gone. Removing a deck is done in the picker.
 - The token list comes right after, with smaller thumbnails (48 px wide). Tapping a thumbnail shows the token at Scryfall's `normal` size. Tap outside it to close.

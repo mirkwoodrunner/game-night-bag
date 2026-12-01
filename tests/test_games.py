@@ -68,7 +68,9 @@ def test_records(logged_in, decks):
     assert table.index("Alpha") < table.index("Bravo")  # most played first
     assert "<td>2</td><td>1</td><td>0</td><td>67%</td>" in table
     assert "<td>0</td><td>0</td><td>1</td><td>0%</td>" in table
-    assert "2 W · 1 L · 0 D" in logged_in.get(f"/decks/{decks['a']}").get_data(as_text=True)
+    deck_page = logged_in.get(f"/decks/{decks['a']}").get_data(as_text=True)
+    assert '<span class="result win">2 W</span><span class="result loss">1 L</span><span class="result draw">0 D</span>' in deck_page
+    assert "No games logged yet" in logged_in.get(f"/decks/{decks['c']}").get_data(as_text=True)
 
 
 def test_edit_game(app, logged_in, decks):

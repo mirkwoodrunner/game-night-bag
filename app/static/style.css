@@ -24,7 +24,7 @@ h2 { font-size: 1.2rem; margin: 24px 0 8px; }
 .list li > a { display: flex; flex-direction: column; padding: 10px 0; min-height: 44px; color: var(--fg); text-decoration: none; }
 .token { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; }
 .token > div { display: flex; flex-direction: column; flex: 1; min-width: 0; }
-.token-img { width: 73px; height: 102px; flex: none; border-radius: 4px; object-fit: cover; background: #262932; }
+.token-img { width: 48px; height: 67px; display: block; flex: none; border-radius: 4px; object-fit: cover; background: #262932; }
 .cards { padding-left: 0; list-style: none; columns: 2 220px; }
 .cards li { padding: 2px 0; break-inside: avoid; }
 .cards li.error { color: var(--error); }
@@ -87,7 +87,6 @@ details[open] > summary::before { content: "▾"; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 8px 0 0; }
 .chips a { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 14px; border-radius: 22px; background: #262932; color: var(--fg); text-decoration: none; }
 .bag-tokens .needed { min-height: 56px; }
-.bag-tokens .token-img { width: 48px; height: 67px; }
 .thumb { padding: 0; background: none; min-height: 0; border-radius: 4px; flex: none; line-height: 0; }
 .thumb::after { content: ""; position: absolute; inset: -6px; }
 .thumb { position: relative; }
@@ -96,3 +95,13 @@ details[open] > summary::before { content: "▾"; }
 .token-view-close { padding: 0; background: none; min-height: 0; display: block; }
 .token-view img { width: 100%; height: auto; display: block; border-radius: 4.75% / 3.5%; }
 .thumb-blank { width: 48px; flex: none; }
+.deck-head h1 { min-width: 0; overflow-wrap: anywhere; }
+.deck-meta { margin: 4px 0 8px; }
+.record { display: flex; gap: 6px; margin: 0 0 16px; }
+.record .result { font-size: 0.9rem; padding: 4px 10px; margin: 0; }
+.section-head { margin: 24px 0 8px; }
+.section-head h2 { margin: 0; }
+.token { scroll-margin-top: 16px; }
+.add-token { margin-top: 12px; }
+.card-list { margin-top: 24px; }
+.card-list summary { font-size: 1.2rem; font-weight: bold; }

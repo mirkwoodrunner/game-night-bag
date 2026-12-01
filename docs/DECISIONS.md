@@ -152,3 +152,9 @@ Found when Chris pasted a real list.
 - The large view swaps `/small/` for `/normal/` in the stored Scryfall image URL instead of storing a second URL. Scryfall's image URLs have used this layout for years, but it isn't a documented promise. If it changes, the large view shows the small image stretched, and nothing else breaks.
 - The per-deck Remove buttons were dropped, with their route, because the picker already does the same job and the buttons were easy to hit by accident with no undo.
 - Alternatives considered: keep Remove behind a confirm (one more prompt for a rare action), or put tokens in a grid of images only (labels like "1/1 white Soldier" matter more than art when telling similar tokens apart).
+
+## Deck page layout (2026-12-01)
+- Tokens are what Chris checks on a deck page, so they move up and the 100-card list folds away. The fold shows a "N not found" badge so missing cards are still visible without opening it.
+- Edit sits by the deck name and Re-lookup by the Tokens heading, instead of a separate button row. No overflow menu, since there are only two actions.
+- Returning to the right row. Each Hide or Remove form sends `back_to`, the id of the next row (or the previous one for the last row), worked out in the template with `loop.nextitem`. The server only accepts `tokens` or `token-<id>` and falls back to `#tokens`, so the value can't redirect anywhere else. Anchoring to the hidden token itself was rejected, because it moves into the folded Hidden list and browsers differ on opening a fold for an anchor.
+- Alternatives considered: hide tokens with JS and no page reload (a second code path to keep in sync with the server), or saving scroll position in the browser (breaks when the row above disappears).
