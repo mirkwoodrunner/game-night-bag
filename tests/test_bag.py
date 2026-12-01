@@ -6,7 +6,7 @@ from app.models import BagDeck, Deck, DeckCard, DeckToken, Token
 
 @pytest.fixture
 def decks(app):
-    """Two decks sharing a Treasure token, one hidden Clue, one unresolved card."""
+    """Two decks sharing a Treasure token, Bravo with a Clue and an unresolved card."""
     with app.app_context():
         db.session.add_all([Token(oracle_id="t-treasure", label="Treasure", name="Treasure"),
                             Token(oracle_id="t-clue", label="Clue", name="Clue"),
@@ -15,10 +15,10 @@ def decks(app):
         db.session.add_all([a, b, c])
         db.session.flush()
         db.session.add_all([
-            DeckToken(deck_id=a.id, token_oracle_id="t-treasure", source_cards=["Dockside"], manual=False, hidden=False),
-            DeckToken(deck_id=b.id, token_oracle_id="t-treasure", source_cards=["Smothering Tithe"], manual=False, hidden=False),
-            DeckToken(deck_id=b.id, token_oracle_id="t-clue", source_cards=["Tracker"], manual=False, hidden=True),
-            DeckToken(deck_id=c.id, token_oracle_id="t-soldier", source_cards=[], manual=True, hidden=False),
+            DeckToken(deck_id=a.id, token_oracle_id="t-treasure", source_cards=["Dockside"]),
+            DeckToken(deck_id=b.id, token_oracle_id="t-treasure", source_cards=["Smothering Tithe"]),
+            DeckToken(deck_id=b.id, token_oracle_id="t-clue", source_cards=["Tracker"]),
+            DeckToken(deck_id=c.id, token_oracle_id="t-soldier", source_cards=["Elspeth"]),
             DeckCard(deck_id=b.id, name="Typo Card", quantity=1, oracle_id=None, is_commander=False),
         ])
         db.session.commit()
@@ -35,13 +35,13 @@ def test_empty_bag(logged_in):
     assert "Add decks" in page
 
 
-def test_token_list_groups_decks_and_skips_hidden(logged_in, decks):
+def test_token_list_groups_decks(logged_in, decks):
     logged_in.post("/bag/decks", data={"deck_id": [decks["a"], decks["b"]]})
     page = logged_in.get("/bag").get_data(as_text=True)
     assert "Alpha, Bravo" in page  # Treasure lists both decks
-    assert "Clue" not in page  # hidden in Bravo
+    assert "Clue" in page
     assert "Soldier" not in page  # Charlie isn't in the bag
-    assert "Tokens (1)" in page
+    assert "Tokens (2)" in page
     assert "Bravo weren" in page  # unresolved warning names the deck
 
 
@@ -82,7 +82,7 @@ def test_tokens_sorted_by_name_with_images(app, logged_in, decks):
     with app.app_context():
         db.session.add_all([Token(oracle_id="t-zombie", label="2/2 black Zombie", name="Zombie", image_url="https://img/zombie.jpg"),
                             Token(oracle_id="t-angel", label="4/4 white Angel", name="Angel")])
-        db.session.add_all([DeckToken(deck_id=decks["a"], token_oracle_id=oid, source_cards=["X"], manual=False, hidden=False)
+        db.session.add_all([DeckToken(deck_id=decks["a"], token_oracle_id=oid, source_cards=["X"])
                             for oid in ("t-zombie", "t-angel", "t-soldier")])
         db.session.commit()
     logged_in.post("/bag/decks", data={"deck_id": [decks["a"]]})

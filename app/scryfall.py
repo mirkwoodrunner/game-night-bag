@@ -56,20 +56,6 @@ class ScryfallClient:
             not_found.extend(body.get("not_found", []))
         return cards, not_found
 
-    def search_tokens(self, name):
-        """Every token, emblem or helper card with exactly this name."""
-        self._throttle()
-        try:
-            r = self.session.get(f"{BASE_URL}/cards/search", headers=self.headers, timeout=30,
-                                 params={"q": f'!"{name}" include:extras', "unique": "cards"})
-        except requests.RequestException as e:
-            raise ScryfallError(f"Could not reach Scryfall: {e}") from e
-        if r.status_code == 404:
-            return []
-        if r.status_code != 200:
-            raise ScryfallError(f"Scryfall returned {r.status_code} for a token search.")
-        return [c for c in r.json().get("data", []) if is_token_like(c)]
-
 
 def default_client():
     return ScryfallClient(current_app.config["SCRYFALL_CONTACT"] or "no contact set")
@@ -83,14 +69,6 @@ def part_is_token(part):
         return True
     type_line = part.get("type_line", "")
     return "Emblem" in type_line or "Dungeon" in type_line or part.get("name") in HELPER_NAMES
-
-
-def is_token_like(card):
-    if card.get("name") in HELPER_NAMES:
-        return True
-    if card.get("layout") in ("token", "double_faced_token", "emblem"):
-        return card.get("type_line") != "Card"
-    return "Dungeon" in card.get("type_line", "")
 
 
 def oracle_id_of(card):

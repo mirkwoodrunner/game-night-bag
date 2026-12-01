@@ -171,19 +171,6 @@ def test_links_pasted_deck_with_same_name(app, client, toph):
         assert Deck.query.one().name == "Toph Modular Eggs"
 
 
-def test_hidden_and_manual_tokens_survive_sync(app, client, toph):
-    post(client, "deck", toph)
-    with app.app_context():
-        dt = DeckToken.query.first()
-        dt.hidden = True
-        hidden_id = dt.token_oracle_id
-        db.session.commit()
-    toph["lastUpdatedAtUtc"] = "2026-11-29T10:00:00.00Z"
-    post(client, "deck", toph)
-    with app.app_context():
-        assert DeckToken.query.filter_by(token_oracle_id=hidden_id).one().hidden is True
-
-
 def test_finish_flags_missing_and_never_deletes(app, client, toph):
     post(client, "deck", toph)
     r = post(client, "finish", {"seen": ["someOtherDeck"]})

@@ -4,7 +4,7 @@ import pytest
 
 from app.extensions import db
 from app.models import Card, Token
-from app.scryfall import (ScryfallClient, ScryfallError, display_labels, is_token_like, part_is_token,
+from app.scryfall import (ScryfallClient, ScryfallError, display_labels, part_is_token,
                           resolve_names, token_label)
 from tests.fake_scryfall import FakeResponse, FakeScryfall, load
 
@@ -48,12 +48,6 @@ def test_colliding_labels_get_ability_text():
     assert display_labels([a, b, e, c]) == {
         "a": "1/1 white Soldier (Creature)", "b": "1/1 white Soldier (Lifelink)",
         "e": "1/1 white Soldier (Enchantment Creature)", "c": "Clue"}
-
-
-def test_search_filter_drops_checklists():
-    assert not is_token_like({"layout": "token", "type_line": "Card", "name": "Eldritch Moon Checklist"})
-    assert is_token_like({"layout": "token", "type_line": "Card", "name": "The Monarch"})
-    assert is_token_like({"layout": "normal", "type_line": "Card", "name": "Experience"})
 
 
 def test_headers_and_batching():

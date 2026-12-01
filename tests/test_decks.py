@@ -63,41 +63,6 @@ def test_shared_token_lists_both_sources(app, logged_in):
     assert soldier.source_cards == ["Elspeth, Knight-Errant", "Elspeth, Sun's Champion"]
 
 
-def test_hide_survives_relookup(app, logged_in):
-    add_deck(logged_in)
-    clue = deck_tokens(app)["Clue"]
-    logged_in.post(f"/decks/{clue.deck_id}/tokens/{clue.token_oracle_id}/hide")
-    logged_in.post(f"/decks/{clue.deck_id}/relookup")
-    assert deck_tokens(app)["Clue"].hidden is True
-
-
-def test_manual_token_survives_relookup_and_edit(app, logged_in):
-    add_deck(logged_in)
-    with app.app_context():
-        deck_id = Deck.query.one().id
-    r = logged_in.get(f"/decks/{deck_id}/tokens/search?q=The Monarch")
-    assert "The Monarch" in r.get_data(as_text=True)
-    r = logged_in.get(f"/decks/{deck_id}/tokens/search?q=Soldier")
-    page = r.get_data(as_text=True)
-    assert "1/1 white Soldier (Lifelink)" in page  # collisions get ability text
-    with app.app_context():
-        zombie_free = Token.query.filter_by(label="2/2 white Soldier").first()
-        oid = zombie_free.oracle_id
-    logged_in.post(f"/decks/{deck_id}/tokens/add", data={"oracle_id": oid})
-    # Edit the list so no card makes tokens any more.
-    logged_in.post(f"/decks/{deck_id}/edit", data={"name": "Toph", "decklist": "1 Sol Ring"})
-    labels = deck_tokens(app)
-    assert "2/2 white Soldier" in labels and labels["2/2 white Soldier"].manual
-    assert "Clue" not in labels  # auto token with no source is gone
-
-
-def test_remove_only_for_manual_without_source(app, logged_in):
-    add_deck(logged_in)
-    clue = deck_tokens(app)["Clue"]
-    r = logged_in.post(f"/decks/{clue.deck_id}/tokens/{clue.token_oracle_id}/remove")
-    assert r.status_code == 400
-
-
 def test_new_deck_needs_name_and_list(logged_in):
     assert logged_in.post("/decks/new", data={"name": "", "decklist": "1 Sol Ring"}).status_code == 400
 
@@ -133,19 +98,6 @@ def test_tokens_made_by_tokens(app, logged_in):
     assert tokens["Treasure"].source_cards == ["Dockside Extortionist", "Seasoned Dungeoneer (via The Initiative)"]
     assert tokens["4/1 black Skeleton"].source_cards == ["Seasoned Dungeoneer (via The Initiative)"]
     assert not any("Goblin Shaman" in label for label in tokens)  # Goblin Shaman makes Treasure, not the reverse
-
-
-def test_hiding_the_maker_drops_what_it_makes(app, logged_in):
-    add_deck(logged_in, DUNGEON_DECK, name="Dungeons")
-    with app.app_context():
-        deck_id = Deck.query.one().id
-        initiative = Token.query.filter_by(name="Undercity // The Initiative").one().oracle_id
-    logged_in.post(f"/decks/{deck_id}/tokens/{initiative}/hide")
-    logged_in.post(f"/decks/{deck_id}/relookup")
-    tokens = deck_tokens(app)
-    assert tokens["Undercity // The Initiative"].hidden
-    assert "4/1 black Skeleton" not in tokens
-    assert tokens["Treasure"].source_cards == ["Dockside Extortionist"]
 
 
 def test_tokens_cached_before_creates_existed_are_filled_in(app, logged_in, fake_scryfall):
@@ -197,19 +149,39 @@ def test_sync_page_lists_all_decks_for_relookup(logged_in):
     assert '"name": "Dungeons"' in page
 
 
-def test_hide_and_unhide_return_to_the_right_row(app, logged_in):
+def test_relookup_drops_tokens_no_card_makes(app, logged_in):
     add_deck(logged_in)
-    tokens = deck_tokens(app)
-    clue, soldier = tokens["Clue"], tokens["1/1 white Soldier"]
+    with app.app_context():
+        deck = Deck.query.one()
+        DeckCard.query.filter(DeckCard.name != "Sol Ring").delete()
+        db.session.commit()
+        deck_id = deck.id
+    r = logged_in.post(f"/decks/{deck_id}/relookup")
+    assert r.headers["Location"].endswith(f"/decks/{deck_id}#tokens")
+    assert deck_tokens(app) == {}
+
+
+def test_edit_and_token_editing_are_gone(app, logged_in):
+    add_deck(logged_in)
+    clue = deck_tokens(app)["Clue"]
     deck_id = clue.deck_id
-    r = logged_in.post(f"/decks/{deck_id}/tokens/{clue.token_oracle_id}/hide",
-                       data={"back_to": f"token-{soldier.token_oracle_id}"})
-    assert r.headers["Location"].endswith(f"/decks/{deck_id}#token-{soldier.token_oracle_id}")
-    r = logged_in.post(f"/decks/{deck_id}/tokens/{clue.token_oracle_id}/unhide",
-                       data={"back_to": f"token-{clue.token_oracle_id}"})
-    assert r.headers["Location"].endswith(f"#token-{clue.token_oracle_id}")
-    r = logged_in.post(f"/decks/{deck_id}/tokens/{clue.token_oracle_id}/hide", data={"back_to": "javascript:x"})
-    assert r.headers["Location"].endswith(f"/decks/{deck_id}#tokens")  # odd values fall back to the list
+    assert logged_in.get(f"/decks/{deck_id}/edit").status_code == 404
+    assert logged_in.get(f"/decks/{deck_id}/tokens/search?q=Soldier").status_code == 404
+    for action in ("hide", "unhide", "remove"):
+        assert logged_in.post(f"/decks/{deck_id}/tokens/{clue.token_oracle_id}/{action}").status_code in (404, 405)
+
+
+def test_card_type():
+    from app.decks import card_type
+    assert card_type("Artifact Creature — Golem") == "Creature"
+    assert card_type("Land Creature — Forest Dryad") == "Creature"
+    assert card_type("Enchantment Land — Urza's Saga") == "Land"
+    assert card_type("Artifact Land") == "Land"
+    assert card_type("Legendary Planeswalker — Elspeth") == "Planeswalker"
+    assert card_type("Kindred Instant — Faerie") == "Instant"
+    assert card_type("Enchantment — Saga // Enchantment Creature — Goblin Shaman") == "Enchantment"  # front face only
+    assert card_type("Sorcery // Land") == "Sorcery"
+    assert card_type(None) == "Other"
 
 
 def test_deck_page_layout(app, logged_in):
@@ -217,10 +189,17 @@ def test_deck_page_layout(app, logged_in):
     with app.app_context():
         deck_id = Deck.query.one().id
     page = logged_in.get(f"/decks/{deck_id}").get_data(as_text=True)
-    assert page.index('id="tokens"') < page.index('class="card-list"')  # tokens before cards
-    assert '<details class="card-list">' in page  # cards start folded
-    assert "1 not found" in page  # Not A Real Card, shown on the folded summary
-    assert 'name="back_to" value="token-' in page
+    assert '<nav class="section-tabs"' in page
+    assert page.index('id="tokens"') < page.index('id="cards"') < page.index('id="sync"')
+    assert f"/decks/{deck_id}/edit" not in page and "Hide</button>" not in page and "Add a token" not in page
+    groups = [g for g in ("Commander", "Creature", "Planeswalker", "Artifact", "Enchantment", "Not found")
+              if f"<summary>{g} " in page]
+    assert groups == ["Commander", "Creature", "Planeswalker", "Artifact", "Enchantment", "Not found"]
+    assert '<details class="card-group">' in page  # groups start folded
+    assert "1 not found" in page
+    assert 'href="https://scryfall.com/search?q=oracleid%3A' in page
+    assert 'href="https://scryfall.com/search?q=%21%22Not%20A%20Real%20Card%22"' in page
+    assert "Delete deck" in page  # no games yet
 
 
 def test_slow_forms_show_busy_label(app, logged_in):
@@ -229,8 +208,7 @@ def test_slow_forms_show_busy_label(app, logged_in):
     with app.app_context():
         deck_id = Deck.query.one().id
     page = logged_in.get(f"/decks/{deck_id}").get_data(as_text=True)
-    assert 'data-busy="Looking up…"' in page and 'data-busy="Searching…"' in page
-    assert 'data-busy="Looking up cards…"' in logged_in.get(f"/decks/{deck_id}/edit").get_data(as_text=True)
+    assert 'data-busy="Looking up…"' in page
 
 
 def test_deck_list_plurals_and_filter(app, logged_in):

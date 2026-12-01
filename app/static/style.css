@@ -143,14 +143,27 @@ details[open] > summary::before { content: "▾"; }
 .bag-decks h2 { margin: 0; border: 0; padding: 0; }
 
 /* Deck page */
-.deck-head h1 { min-width: 0; overflow-wrap: anywhere; }
+.deck-name { overflow-wrap: anywhere; }
 .deck-meta { margin: var(--space-1) 0 var(--space-3); }
 .record { display: flex; gap: var(--space-3); margin: 0 0 var(--space-4); padding-left: 2px; }
-.add-token { margin-top: var(--space-3); }
-.card-list { margin-top: var(--space-6); border-top: 1px solid var(--fg); }
-.cards { padding-left: 0; list-style: none; columns: 2 220px; }
-.cards li { padding: 2px 0; break-inside: avoid; }
-.cards li.error { color: var(--error); }
+/* Section tabs: Tokens, Cards, Sync. One section shows at a time (script in decks/detail.html). */
+.section-tabs { display: flex; border: 1px solid var(--fg); margin: var(--space-4) 0 0; }
+.section-tabs a { flex: 1; min-height: var(--tap); display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--fg); text-decoration: none; font: 500 var(--label-size) var(--font-label); text-transform: uppercase; letter-spacing: 0.08em; }
+.section-tabs a + a { border-left: 1px solid var(--fg); }
+.section-tabs a span { color: var(--muted); }
+.section-tabs a[aria-current] { background: var(--accent); color: var(--on-accent); }
+.section-tabs a[aria-current] span { color: inherit; }
+.section-tabs a:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.deck-section { scroll-margin-top: var(--space-4); }
+/* Card list, folded by type. */
+.card-group { margin-top: 0; border-bottom: 1px dashed var(--border); }
+.card-group summary { gap: 6px; }
+.card-group .count { color: var(--muted); }
+.cards { padding-left: 0; list-style: none; margin: 0 0 var(--space-3); }
+.cards li { display: flex; align-items: center; gap: var(--space-2); min-height: var(--tap); border-top: 1px dashed var(--border); }
+.cards .qty { font: 500 var(--label-size) var(--font-label); color: var(--muted); min-width: 1.5em; }
+.cards a { color: var(--fg); text-decoration: none; flex: 1; padding: var(--space-2) 0; }
+.cards li.error a { color: var(--error); }
 
 /* Results are rubber stamps: outlined, typewriter type, slightly crooked. */
 .result { display: inline-block; min-width: 3.2em; padding: 1px 6px; margin-right: var(--space-1); text-align: center; background: transparent; border: 1.5px solid currentColor; font: 500 0.8rem var(--font-label); text-transform: uppercase; letter-spacing: 0.06em; transform: rotate(-3deg); }

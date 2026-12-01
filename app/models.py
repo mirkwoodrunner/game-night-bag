@@ -61,8 +61,6 @@ class DeckToken(db.Model):
     deck_id: Mapped[int] = mapped_column(ForeignKey("deck.id", ondelete="CASCADE"), primary_key=True)
     token_oracle_id: Mapped[str] = mapped_column(ForeignKey("token.oracle_id"), primary_key=True)
     source_cards: Mapped[list] = mapped_column(JSON, default=list)
-    manual: Mapped[bool] = mapped_column(Boolean, default=False)
-    hidden: Mapped[bool] = mapped_column(Boolean, default=False)
 
 
 class BagDeck(db.Model):
