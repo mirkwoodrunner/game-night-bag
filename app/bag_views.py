@@ -27,10 +27,3 @@ def choose_decks():
     in_bag = {d.id for d in bag.decks_in_bag()}
     decks = Deck.query.order_by(func.lower(Deck.name)).all()
     return render_template("bag/decks.html", decks=decks, in_bag=in_bag)
-
-
-@bp.post("/decks/<int:deck_id>/remove")
-def remove_deck(deck_id):
-    bag.remove_deck(deck_id)
-    db.session.commit()
-    return redirect(url_for("bag.index"))

@@ -21,11 +21,6 @@ def set_decks(deck_ids):
     db.session.flush()
 
 
-def remove_deck(deck_id):
-    BagDeck.query.filter_by(deck_id=deck_id).delete()
-    db.session.flush()
-
-
 def tokens_needed():
     """One row per token needed by any deck in the bag, with the decks that need it.
 

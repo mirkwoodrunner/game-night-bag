@@ -3,29 +3,48 @@
 {% block content %}
 <h1>Bag</h1>
 
-<h2>Decks ({{ decks | length }})</h2>
-{% if not decks %}<p class="muted">The bag is empty.</p>{% endif %}
-<ul class="list">
-  {% for d in decks %}
-  <li class="token">
-    <div><a href="{{ url_for('decks.detail', deck_id=d.id) }}"><strong>{{ d.name }}</strong></a>
-      <span class="muted">{{ d.commander or "" }}</span></div>
-    <form method="post" action="{{ url_for('bag.remove_deck', deck_id=d.id) }}"><button type="submit" class="secondary">Remove</button></form>
+{% if not decks %}
+<p class="muted">The bag is empty.</p>
+<a class="button" href="{{ url_for('bag.choose_decks') }}">Add decks</a>
+{% else %}
+<div class="bag-decks">
+  <div class="row-between">
+    <h2>Decks ({{ decks | length }})</h2>
+    <a class="button secondary" href="{{ url_for('bag.choose_decks') }}">Edit</a>
+  </div>
+  <ul class="chips">
+    {% for d in decks %}<li><a href="{{ url_for('decks.detail', deck_id=d.id) }}">{{ d.name }}</a></li>{% endfor %}
+  </ul>
+</div>
+
+<h2 id="tokens">Tokens ({{ tokens | length }})</h2>
+{% if unresolved %}
+<p class="flash warn">Some cards in {{ unresolved | join(", ") }} weren't found on Scryfall, so tokens may be missing. Check those deck pages.</p>
+{% endif %}
+{% if not tokens %}<p class="muted">These decks need no tokens.</p>{% endif %}
+<ul class="list bag-tokens">
+  {% for t, deck_names in tokens %}
+  <li class="needed">
+    {% if t.image_url %}<button type="button" class="thumb" data-full="{{ t.image_url | replace('/small/', '/normal/') }}" aria-label="Show {{ labels[t.oracle_id] }} larger"><img class="token-img" src="{{ t.image_url }}" alt="" loading="lazy"></button>{% else %}<span class="thumb-blank"></span>{% endif %}
+    <div><strong>{{ labels[t.oracle_id] }}</strong><span class="muted">{{ deck_names | join(", ") }}</span></div>
   </li>
   {% endfor %}
 </ul>
-<a class="button secondary" href="{{ url_for('bag.choose_decks') }}">{{ "Add or remove decks" if decks else "Add decks" }}</a>
 
-{% if decks %}
-<h2 id="tokens">Tokens ({{ tokens | length }})</h2>
-{% if unresolved %}
-<p class="flash error">Some cards in {{ unresolved | join(", ") }} weren't found on Scryfall, so tokens may be missing. Check those deck pages.</p>
-{% endif %}
-{% if not tokens %}<p class="muted">These decks need no tokens.</p>{% endif %}
-<ul class="list">
-  {% for t, deck_names in tokens %}
-  <li class="needed">{% if t.image_url %}<img class="token-img" src="{{ t.image_url }}" alt="" loading="lazy">{% endif %}<div><strong>{{ labels[t.oracle_id] }}</strong><span class="muted">{{ deck_names | join(", ") }}</span></div></li>
-  {% endfor %}
-</ul>
+<dialog id="token-view" class="token-view">
+  <form method="dialog"><button type="submit" class="token-view-close" aria-label="Close"><img alt=""></button></form>
+</dialog>
+<script>
+(() => {
+  const view = document.getElementById("token-view");
+  const img = view.querySelector("img");
+  document.querySelectorAll(".thumb").forEach((b) => b.addEventListener("click", () => {
+    img.src = b.dataset.full;
+    img.alt = b.getAttribute("aria-label").replace(/^Show | larger$/g, "");
+    view.showModal();
+  }));
+  view.addEventListener("click", (e) => { if (e.target === view) view.close(); });  // tap outside the card
+})();
+</script>
 {% endif %}
 {% endblock %}

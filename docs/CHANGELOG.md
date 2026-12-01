@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-01 (Bag page)
+- Decks in the bag show as a row of tappable names, each linking to its deck page, with one Edit button for the picker. The per-deck Remove buttons and the `POST /bag/decks/<id>/remove` route are gone. Removing a deck is done in the picker.
+- The token list comes right after, with smaller thumbnails (48 px wide). Tapping a thumbnail shows the token at Scryfall's `normal` size. Tap outside it to close.
+- The "cards not found" notice on the bag uses a gold warning style instead of the red error style.
+
 ## 2026-12-01 (Games form)
 - The log form fits on one phone screen. Deck, result and players come first. Date, turns, who won and notes sit under a "More" toggle that shows the date, highlighted when it isn't today.
 - Players is a row of buttons (3, 4, 5, 6, Other), default 4. Other opens a box for 2 to 10.

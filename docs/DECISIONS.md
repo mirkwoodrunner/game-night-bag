@@ -146,3 +146,9 @@ Found when Chris pasted a real list.
 - Players uses buttons for 3 to 6 and an "Other" box for 2 to 10. The form posts `pod_size=other` plus `pod_size_other`, and the server reads the box only then. A plain number in `pod_size` still works. The box shows with CSS `:has()`, and browsers without `:has()` always show it.
 - The default date is set by a few lines of JS from the phone's clock. Render runs on UTC, so `date.today()` on the server is tomorrow after 6 pm Central. The server value stays as the fallback without JS. After logging, the redirect still carries the date the game was logged under.
 - Alternatives considered: a stepper for players (more taps for the common case), a separate quick-log page (one more page to maintain), or storing a time zone setting (more moving parts than reading the phone's date).
+
+## Bag page layout (2026-12-01)
+- At the table the token list is what matters, so the decks shrink to a row of names and the tokens follow straight after. Small thumbnails keep more tokens on screen. A tap shows the full card when the label isn't enough to find the physical token.
+- The large view swaps `/small/` for `/normal/` in the stored Scryfall image URL instead of storing a second URL. Scryfall's image URLs have used this layout for years, but it isn't a documented promise. If it changes, the large view shows the small image stretched, and nothing else breaks.
+- The per-deck Remove buttons were dropped, with their route, because the picker already does the same job and the buttons were easy to hit by accident with no undo.
+- Alternatives considered: keep Remove behind a confirm (one more prompt for a rare action), or put tokens in a grid of images only (labels like "1/1 white Soldier" matter more than art when telling similar tokens apart).
