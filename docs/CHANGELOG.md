@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-01 (Ink and stamp look)
+- New look across every page. Large serif headings and deck and token names (Instrument Serif), numbered typewriter section labels like "01 — TOKENS" on a thin rule (IBM Plex Mono), Figtree for body text, square corners, dashed list rules and outlined secondary buttons.
+- Win, loss and draw show as tilted outlined stamps, on the deck page, in game history and on the picked result button.
+- Vermilion is the main button color. Errors, losses and Delete use crimson, and Delete buttons are outlined so they don't look like the main button.
+- Fonts are stored in the app (56 KB total, `app/static/fonts`, with OFL license files).
+- The browser theme color and the app manifest colors match the new background.
+
 ## 2026-12-01 (Busy buttons and style cleanup)
 - Slow buttons show they're working. Saving a deck shows "Looking up cards…", Re-lookup shows "Looking up…" and token search shows "Searching…". The button is disabled until the page changes, so it can't be tapped twice. Going Back resets it.
 - The Decks list has a filter box once there are more than 5 decks. It shares its code with the bag picker's filter.

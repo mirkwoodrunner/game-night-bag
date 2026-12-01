@@ -164,3 +164,12 @@ Found when Chris pasted a real list.
 - The filter box is one script in `base.html` too. An input with `data-filter="<list selector>"` hides rows whose `data-search` doesn't contain the text. The Decks list only shows the box above 5 decks, where scrolling stops being quicker.
 - Colors, spacing, the 44 px tap size and thumbnail size are CSS variables at the top of `style.css`. Warning and accent share a gold for now, but have separate names so they can split later.
 - Alternatives considered: a CSS framework or build step (against the no-framework rule), or a spinner graphic instead of changing the button text (text says what's happening and needs no asset).
+
+## Ink and stamp look (2026-12-01)
+- Chosen by Chris from three mocked-up directions (Tabletop, Scoreboard, Ink and stamp) after the plain dark theme felt generic. The look comes from type and rules rather than color: serif display, typewriter labels, thin bone rules, square corners.
+- Vermilion main color versus the "red only for errors and delete" rule. Errors, losses and Delete moved to a crimson-pink, a clearly different hue, and Delete buttons are outlined while main buttons are filled, so they differ in shape too.
+- Typewriter labels are 14 px (`--label-size`), not the 12 to 13 px of the mockup, so they stay readable at a dim table.
+- Instrument Serif's "1" looks like "l", which made "1/1 Soldier" read as "l/l Soldier". A font face named "Ink Digits" maps only digits and "/" to IBM Plex Mono through `unicode-range`, and comes first in the display font list.
+- Fonts are self-hosted, not loaded from Google Fonts. No outside request on each page load, no privacy question, and they work offline once cached. All three are SIL Open Font License, and the license files ship next to them as the license requires. The files are Google Fonts' Latin subsets, so accented letters outside Latin-1 fall back to system fonts.
+- The Moxfield bookmarklet's progress box keeps its own inline dark style. It runs on moxfield.com, not in the app, and sync is the critical feature, so it was left untouched.
+- Alternatives considered: Tabletop (felt green, paper-card token rows) and Scoreboard (black and lime, condensed caps). Kept as screenshots in the session only.

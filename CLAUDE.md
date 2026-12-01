@@ -89,7 +89,7 @@ Rules:
 ## UI
 
 - Phone-first. 44 px tap targets, 16 px inputs, works one-handed at a game table.
-- Styles. Colors, spacing, tap size and thumbnail size are CSS variables at the top of `app/static/style.css`. Red is for errors and delete only. Warnings are gold.
+- Styles. The look is "Ink and stamp": bone on near-black, Instrument Serif headings and names, IBM Plex Mono for labels, section numbers and tabs, Figtree for body text, square corners, thin rules, results as tilted outlined stamps. Colors, fonts, spacing, tap size and thumbnail size are CSS variables at the top of `app/static/style.css`. Vermilion is the main action color. Crimson is for errors, losses and delete only, and delete buttons are outlined. Warnings are gold. Fonts are stored in `app/static/fonts` with their OFL license files, never loaded from Google. Digits and `/` in serif text use the mono font, because Instrument Serif's 1 looks like l.
 - Shared page scripts in `base.html`. A form with `data-busy="…"` shows that text and disables its button while submitting (use it on anything that calls Scryfall). An input with `data-filter="<list selector>"` filters that list's `data-search` rows. Decks and the bag picker use it.
 - Navigation is a fixed bottom tab bar (Bag, Decks, Games, Sync) with the current tab marked by `aria-current`. Log out is at the bottom of the Sync page.
 - Pages: Bag (decks in the bag, tokens needed, each with the decks that need it), Decks (list, add, edit, delete, re-lookup tokens), Deck detail (cards, tokens, record, sync status), Sync (bookmarklet, synced and missing decks, Re-lookup all decks), Games (log form, history, records per deck).
