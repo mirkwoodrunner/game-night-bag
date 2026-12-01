@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-01 (Unnumbered headings)
+- Section headings no longer start with a number like "01 —". They are plain typewriter labels on the thin rule.
+
 ## 2026-12-01 (Deck page tabs and card types)
 - The deck page has section tabs under the header (Tokens, Cards, Sync). One section shows at a time and the choice stays in the address (`#cards`), so Re-lookup returns to Tokens.
 - The card list is grouped by type (Commander, Creature, Planeswalker, Battle, Instant, Sorcery, Artifact, Enchantment, Land, Other, Not found). Each group is folded with its card count. Every card links to Scryfall.
