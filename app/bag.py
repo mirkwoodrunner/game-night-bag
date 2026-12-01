@@ -24,13 +24,12 @@ def set_decks(deck_ids):
 def tokens_needed():
     """One row per token needed by any deck in the bag, with the decks that need it.
 
-    Hidden tokens are left out. Returns (token, [deck names]) sorted by token name, then label.
+    Returns (token, [deck names]) sorted by token name, then label.
     """
     rows = (db.session.query(Token, Deck.name)
             .join(DeckToken, DeckToken.token_oracle_id == Token.oracle_id)
             .join(Deck, Deck.id == DeckToken.deck_id)
             .join(BagDeck, BagDeck.deck_id == Deck.id)
-            .filter(DeckToken.hidden.is_(False))
             .all())
     by_token = {}
     for token, deck_name in rows:

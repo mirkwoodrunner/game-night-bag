@@ -48,11 +48,3 @@ class FakeScryfall:
                 card = None if "/" in ident["name"] else self.by_key.get(lookup_key(ident["name"]))
             (data.append(card) if card else not_found.append(ident))
         return FakeResponse(200, {"object": "list", "data": data, "not_found": not_found})
-
-    def get(self, url, params=None, **kw):
-        self.calls.append(("GET", url, params))
-        files = {'!"Soldier" include:extras': "search_soldier.json", '!"The Monarch" include:extras': "search_monarch.json"}
-        f = files.get(params["q"])
-        if not f:
-            return FakeResponse(404, load("search_nothing.json"))
-        return FakeResponse(200, load(f))

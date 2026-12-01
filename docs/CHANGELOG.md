@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-01 (Unnumbered headings)
+- Section headings no longer start with a number like "01 —". They are plain typewriter labels on the thin rule.
+
+## 2026-12-01 (Deck page tabs and card types)
+- The deck page has section tabs under the header (Tokens, Cards, Sync). One section shows at a time and the choice stays in the address (`#cards`), so Re-lookup returns to Tokens.
+- The card list is grouped by type (Commander, Creature, Planeswalker, Battle, Instant, Sorcery, Artifact, Enchantment, Land, Other, Not found). Each group is folded with its card count. Every card links to Scryfall.
+- The deck Edit page is gone. A synced deck's list is replaced on every sync anyway. Add deck (paste) stays. Delete deck moved to the Sync tab.
+- Token hiding, hand-added tokens and the token search page are gone. A deck's tokens are exactly what its cards make. The migration deletes tokens no card makes and shows hidden ones again. The Bag now lists formerly hidden tokens too.
+
 ## 2026-12-01 (Ink and stamp look)
 - New look across every page. Large serif headings and deck and token names (Instrument Serif), numbered typewriter section labels like "01 — TOKENS" on a thin rule (IBM Plex Mono), Figtree for body text, square corners, dashed list rules and outlined secondary buttons.
 - Win, loss and draw show as tilted outlined stamps, on the deck page, in game history and on the picked result button.
