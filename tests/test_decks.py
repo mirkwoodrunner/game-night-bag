@@ -221,3 +221,24 @@ def test_deck_page_layout(app, logged_in):
     assert '<details class="card-list">' in page  # cards start folded
     assert "1 not found" in page  # Not A Real Card, shown on the folded summary
     assert 'name="back_to" value="token-' in page
+
+
+def test_slow_forms_show_busy_label(app, logged_in):
+    assert 'data-busy="Looking up cards…"' in logged_in.get("/decks/new").get_data(as_text=True)
+    add_deck(logged_in)
+    with app.app_context():
+        deck_id = Deck.query.one().id
+    page = logged_in.get(f"/decks/{deck_id}").get_data(as_text=True)
+    assert 'data-busy="Looking up…"' in page and 'data-busy="Searching…"' in page
+    assert 'data-busy="Looking up cards…"' in logged_in.get(f"/decks/{deck_id}/edit").get_data(as_text=True)
+
+
+def test_deck_list_plurals_and_filter(app, logged_in):
+    add_deck(logged_in, text="Commander\n1 Toph, the First Metalbender", name="Solo")
+    page = logged_in.get("/decks/").get_data(as_text=True)
+    assert "1 card · 0 tokens" in page
+    assert 'data-filter=".deck-list"' not in page  # no filter box for a short list
+    for i in range(5):
+        add_deck(logged_in, text="1 Sol Ring", name=f"Deck {i}")
+    page = logged_in.get("/decks/").get_data(as_text=True)
+    assert 'data-filter=".deck-list"' in page and 'data-search="solo toph, the first metalbender"' in page

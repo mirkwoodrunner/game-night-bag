@@ -158,3 +158,9 @@ Found when Chris pasted a real list.
 - Edit sits by the deck name and Re-lookup by the Tokens heading, instead of a separate button row. No overflow menu, since there are only two actions.
 - Returning to the right row. Each Hide or Remove form sends `back_to`, the id of the next row (or the previous one for the last row), worked out in the template with `loop.nextitem`. The server only accepts `tokens` or `token-<id>` and falls back to `#tokens`, so the value can't redirect anywhere else. Anchoring to the hidden token itself was rejected, because it moves into the folded Hidden list and browsers differ on opening a fold for an anchor.
 - Alternatives considered: hide tokens with JS and no page reload (a second code path to keep in sync with the server), or saving scroll position in the browser (breaks when the row above disappears).
+
+## Busy buttons, shared filter and style tokens (2026-12-01)
+- Busy buttons use one script in `base.html` that acts on any form with `data-busy="…"`. The button is disabled in a `setTimeout` after the submit starts, since some browsers drop a submit whose button is disabled during the event. A `pageshow` handler resets it, because Back can restore the page from the browser's cache with the button still disabled.
+- The filter box is one script in `base.html` too. An input with `data-filter="<list selector>"` hides rows whose `data-search` doesn't contain the text. The Decks list only shows the box above 5 decks, where scrolling stops being quicker.
+- Colors, spacing, the 44 px tap size and thumbnail size are CSS variables at the top of `style.css`. Warning and accent share a gold for now, but have separate names so they can split later.
+- Alternatives considered: a CSS framework or build step (against the no-framework rule), or a spinner graphic instead of changing the button text (text says what's happening and needs no asset).

@@ -3,7 +3,7 @@
 {% block title %}Add token · Game Night Bag{% endblock %}
 {% block content %}
 <h1>Add token to {{ deck.name }}</h1>
-<form method="get" class="inline">
+<form method="get" class="inline" data-busy="Searching…">
   <input name="q" value="{{ q }}" aria-label="Token name">
   <button type="submit">Search</button>
 </form>
@@ -20,5 +20,5 @@
   </li>
   {% endfor %}
 </ul>
-<a class="button secondary" href="{{ url_for('decks.detail', deck_id=deck.id) }}#tokens">Back to deck</a>
+<div class="actions section-head"><a class="button secondary" href="{{ url_for('decks.detail', deck_id=deck.id) }}#tokens">Back to deck</a></div>
 {% endblock %}

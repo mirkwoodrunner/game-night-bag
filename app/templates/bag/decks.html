@@ -2,7 +2,7 @@
 {% block title %}Bag decks · Game Night Bag{% endblock %}
 {% block content %}
 <h1>Decks in the bag</h1>
-<input id="filter" type="search" placeholder="Filter by name or commander" aria-label="Filter decks" autocomplete="off">
+<input class="filter" type="search" placeholder="Filter by name or commander" aria-label="Filter decks" autocomplete="off" data-filter=".picker">
 <form method="post" class="picker">
   <ul class="list">
     {% for d in decks %}
@@ -18,12 +18,6 @@
 </form>
 <script>
 (() => {
-  const filter = document.getElementById("filter");
-  const rows = [...document.querySelectorAll("[data-search]")];
-  filter.addEventListener("input", () => {
-    const q = filter.value.trim().toLowerCase();
-    rows.forEach((r) => { r.hidden = q && !r.dataset.search.includes(q); });
-  });
   const picked = document.getElementById("picked");
   document.querySelector(".picker").addEventListener("change", () => {
     picked.textContent = document.querySelectorAll(".picker input:checked").length;

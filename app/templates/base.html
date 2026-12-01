@@ -42,5 +42,31 @@
   })();
   </script>
   {% endif %}
+  <script>
+  (() => {
+    // Forms marked data-busy="Looking up cards…" disable their button while the server works, so it isn't tapped twice.
+    document.querySelectorAll("form[data-busy]").forEach((form) => form.addEventListener("submit", () => {
+      const button = form.querySelector("button[type=submit], button:not([type])");
+      if (!button) return;
+      button.dataset.label = button.textContent;
+      button.textContent = form.dataset.busy;
+      setTimeout(() => { button.disabled = true; });  // after the submit has started
+    }));
+    // Going Back to a page restores it as it was left, with the button still busy. Reset it.
+    window.addEventListener("pageshow", () => document.querySelectorAll("button[data-label]").forEach((b) => {
+      b.textContent = b.dataset.label;
+      b.disabled = false;
+      delete b.dataset.label;
+    }));
+    // A search box with data-filter hides list rows whose data-search doesn't contain the text.
+    document.querySelectorAll("input[data-filter]").forEach((box) => {
+      const rows = [...document.querySelectorAll(box.dataset.filter + " [data-search]")];
+      box.addEventListener("input", () => {
+        const q = box.value.trim().toLowerCase();
+        rows.forEach((r) => { r.hidden = q && !r.dataset.search.includes(q); });
+      });
+    });
+  })();
+  </script>
 </body>
 </html>

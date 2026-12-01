@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-01 (Busy buttons and style cleanup)
+- Slow buttons show they're working. Saving a deck shows "Looking up cards…", Re-lookup shows "Looking up…" and token search shows "Searching…". The button is disabled until the page changes, so it can't be tapped twice. Going Back resets it.
+- The Decks list has a filter box once there are more than 5 decks. It shares its code with the bag picker's filter.
+- "1 token" and "1 card" instead of "1 tokens" and "1 cards".
+- The stylesheet is grouped by page, with every color, spacing step, tap size and thumbnail size defined once at the top.
+- Red now means error or delete only. Warnings ("Gone from Moxfield", "not found") are gold.
+- The token search page's "Back to deck" button passes the accessibility check (it was flagged as a link mixed into text).
+
 ## 2026-12-01 (Deck page)
 - Compact header. Deck name with an Edit button, commander and sync status below, and the record as green, red and grey W, L and D badges ("No games logged yet" when empty).
 - Tokens come straight after, with Re-lookup next to the Tokens heading. The card list is folded under "Cards (N)", which shows how many cards weren't found.

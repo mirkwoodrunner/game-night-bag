@@ -31,7 +31,7 @@
 {% set hidden = rows | selectattr("0.hidden") | list %}
 <div class="row-between section-head" id="tokens">
   <h2>Tokens ({{ visible | length }})</h2>
-  <form method="post" action="{{ url_for('decks.relookup_tokens', deck_id=deck.id) }}"><button type="submit" class="secondary">Re-lookup</button></form>
+  <form method="post" action="{{ url_for('decks.relookup_tokens', deck_id=deck.id) }}" data-busy="Looking up…"><button type="submit" class="secondary">Re-lookup</button></form>
 </div>
 {% if not visible %}<p class="muted">No tokens.</p>{% endif %}
 <ul class="list">
@@ -57,7 +57,7 @@
   {% endfor %}
 </ul>
 
-<form method="get" action="{{ url_for('decks.search_tokens', deck_id=deck.id) }}" class="stack add-token">
+<form method="get" action="{{ url_for('decks.search_tokens', deck_id=deck.id) }}" class="stack add-token" data-busy="Searching…">
   <label for="q">Add a token by name</label>
   <div class="inline">
     <input id="q" name="q" placeholder="Soldier, Treasure, The Monarch">
