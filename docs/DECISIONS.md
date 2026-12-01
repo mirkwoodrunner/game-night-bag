@@ -133,3 +133,43 @@ Found when Chris pasted a real list.
 - Alternatives considered: a background job (no worker or queue on the free tier, and the single gunicorn worker would be busy), or only re-looking up decks with tokens that make tokens (needs Scryfall checks first, so not simpler).
 - Covers every deck, not only synced ones. Login-protected like the rest of the app, not on the import API.
 - If the session expires mid-run, the fetch is redirected to the login page. The page detects that and asks to log in again rather than counting every deck as failed.
+
+## Bottom tab bar (2026-12-01)
+- The app is used one-handed at a table, and the top of a phone screen is the hardest place to reach. A fixed bottom bar puts every page one thumb tap away.
+- Sync became a tab instead of a button on Decks, so it's reachable from anywhere. Log out moved to the Sync page because it's rarely used and was easy to hit by mistake as a full tab.
+- The bar uses `env(safe-area-inset-bottom)` with `viewport-fit=cover` so it clears the iPhone home indicator. Not tested on a real device yet.
+- The bag picker's sticky Save bar now sits just above the tab bar instead of under it.
+- Alternatives considered: keep a sticky top bar and only add an active state (smaller change, still out of thumb reach), or a hamburger menu (hides the four pages behind an extra tap).
+
+## Games form layout (2026-12-01)
+- Only deck, result and players are needed for most games, so those stay on the first screen and the rest folds under "More". The folded label shows the date so a game logged the next day isn't saved under the wrong date by accident. A date other than today shows in gold.
+- Players uses buttons for 3 to 6 and an "Other" box for 2 to 10. The form posts `pod_size=other` plus `pod_size_other`, and the server reads the box only then. A plain number in `pod_size` still works. The box shows with CSS `:has()`, and browsers without `:has()` always show it.
+- The default date is set by a few lines of JS from the phone's clock. Render runs on UTC, so `date.today()` on the server is tomorrow after 6 pm Central. The server value stays as the fallback without JS. After logging, the redirect still carries the date the game was logged under.
+- Alternatives considered: a stepper for players (more taps for the common case), a separate quick-log page (one more page to maintain), or storing a time zone setting (more moving parts than reading the phone's date).
+
+## Bag page layout (2026-12-01)
+- At the table the token list is what matters, so the decks shrink to a row of names and the tokens follow straight after. Small thumbnails keep more tokens on screen. A tap shows the full card when the label isn't enough to find the physical token.
+- The large view swaps `/small/` for `/normal/` in the stored Scryfall image URL instead of storing a second URL. Scryfall's image URLs have used this layout for years, but it isn't a documented promise. If it changes, the large view shows the small image stretched, and nothing else breaks.
+- The per-deck Remove buttons were dropped, with their route, because the picker already does the same job and the buttons were easy to hit by accident with no undo.
+- Alternatives considered: keep Remove behind a confirm (one more prompt for a rare action), or put tokens in a grid of images only (labels like "1/1 white Soldier" matter more than art when telling similar tokens apart).
+
+## Deck page layout (2026-12-01)
+- Tokens are what Chris checks on a deck page, so they move up and the 100-card list folds away. The fold shows a "N not found" badge so missing cards are still visible without opening it.
+- Edit sits by the deck name and Re-lookup by the Tokens heading, instead of a separate button row. No overflow menu, since there are only two actions.
+- Returning to the right row. Each Hide or Remove form sends `back_to`, the id of the next row (or the previous one for the last row), worked out in the template with `loop.nextitem`. The server only accepts `tokens` or `token-<id>` and falls back to `#tokens`, so the value can't redirect anywhere else. Anchoring to the hidden token itself was rejected, because it moves into the folded Hidden list and browsers differ on opening a fold for an anchor.
+- Alternatives considered: hide tokens with JS and no page reload (a second code path to keep in sync with the server), or saving scroll position in the browser (breaks when the row above disappears).
+
+## Busy buttons, shared filter and style tokens (2026-12-01)
+- Busy buttons use one script in `base.html` that acts on any form with `data-busy="…"`. The button is disabled in a `setTimeout` after the submit starts, since some browsers drop a submit whose button is disabled during the event. A `pageshow` handler resets it, because Back can restore the page from the browser's cache with the button still disabled.
+- The filter box is one script in `base.html` too. An input with `data-filter="<list selector>"` hides rows whose `data-search` doesn't contain the text. The Decks list only shows the box above 5 decks, where scrolling stops being quicker.
+- Colors, spacing, the 44 px tap size and thumbnail size are CSS variables at the top of `style.css`. Warning and accent share a gold for now, but have separate names so they can split later.
+- Alternatives considered: a CSS framework or build step (against the no-framework rule), or a spinner graphic instead of changing the button text (text says what's happening and needs no asset).
+
+## Ink and stamp look (2026-12-01)
+- Chosen by Chris from three mocked-up directions (Tabletop, Scoreboard, Ink and stamp) after the plain dark theme felt generic. The look comes from type and rules rather than color: serif display, typewriter labels, thin bone rules, square corners.
+- Vermilion main color versus the "red only for errors and delete" rule. Errors, losses and Delete moved to a crimson-pink, a clearly different hue, and Delete buttons are outlined while main buttons are filled, so they differ in shape too.
+- Typewriter labels are 14 px (`--label-size`), not the 12 to 13 px of the mockup, so they stay readable at a dim table.
+- Instrument Serif's "1" looks like "l", which made "1/1 Soldier" read as "l/l Soldier". A font face named "Ink Digits" maps only digits and "/" to IBM Plex Mono through `unicode-range`, and comes first in the display font list.
+- Fonts are self-hosted, not loaded from Google Fonts. No outside request on each page load, no privacy question, and they work offline once cached. All three are SIL Open Font License, and the license files ship next to them as the license requires. The files are Google Fonts' Latin subsets, so accented letters outside Latin-1 fall back to system fonts.
+- The Moxfield bookmarklet's progress box keeps its own inline dark style. It runs on moxfield.com, not in the app, and sync is the critical feature, so it was left untouched.
+- Alternatives considered: Tabletop (felt green, paper-card token rows) and Scoreboard (black and lime, condensed caps). Kept as screenshots in the session only.

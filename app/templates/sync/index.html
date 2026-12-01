@@ -79,4 +79,8 @@
     <span class="muted">Last synced {{ d.last_synced_at.strftime("%b %-d, %Y %H:%M UTC") if d.last_synced_at else "never" }}</span></a></li>
   {% endfor %}
 </ul>
+
+<form method="post" action="{{ url_for('auth.logout') }}" class="danger-zone">
+  <button type="submit" class="secondary">Log out</button>
+</form>
 {% endblock %}

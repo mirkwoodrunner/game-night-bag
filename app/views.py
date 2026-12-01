@@ -20,8 +20,8 @@ def manifest():
         "short_name": "Bag",
         "start_url": "/bag",
         "display": "standalone",
-        "background_color": "#1b1d23",
-        "theme_color": "#1b1d23",
+        "background_color": "#131211",
+        "theme_color": "#131211",
         "icons": [
             {"src": url_for("static", filename="icon-192.png"), "sizes": "192x192", "type": "image/png"},
             {"src": url_for("static", filename="icon-512.png"), "sizes": "512x512", "type": "image/png"},

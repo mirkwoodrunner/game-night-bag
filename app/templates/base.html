@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1b1d23">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#131211">
   <title>{% block title %}Game Night Bag{% endblock %}</title>
   <link rel="manifest" href="{{ url_for('views.manifest') }}">
   <link rel="icon" href="{{ url_for('static', filename='icon-192.png') }}">
@@ -12,12 +12,6 @@
 </head>
 <body>
   {% if session.logged_in %}
-  <nav class="tabs">
-    <a href="{{ url_for('bag.index') }}">Bag</a>
-    <a href="{{ url_for('decks.index') }}">Decks</a>
-    <a href="{{ url_for('games.index') }}">Games</a>
-    <form method="post" action="{{ url_for('auth.logout') }}"><button type="submit">Log out</button></form>
-  </nav>
   {% endif %}
   <main>
     {% for category, message in get_flashed_messages(with_categories=true) %}
@@ -25,5 +19,54 @@
     {% endfor %}
     {% block content %}{% endblock %}
   </main>
+  {% if session.logged_in %}
+  <nav class="tabs" aria-label="Main">
+    {% for bp, label in [("bag", "Bag"), ("decks", "Decks"), ("games", "Games"), ("sync", "Sync")] %}
+    <a href="{{ url_for(bp ~ '.index') }}"{% if request.blueprint == bp %} aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </nav>
+  <dialog id="token-view" class="token-view">
+    <form method="dialog"><button type="submit" class="token-view-close" aria-label="Close"><img alt=""></button></form>
+  </dialog>
+  <script>
+  (() => {
+    // Token thumbnails (see _thumb.html) open the larger image here. Tap anywhere to close.
+    const view = document.getElementById("token-view");
+    const img = view.querySelector("img");
+    document.querySelectorAll(".thumb").forEach((b) => b.addEventListener("click", () => {
+      img.src = b.dataset.full;
+      img.alt = b.getAttribute("aria-label").replace(/^Show | larger$/g, "");
+      view.showModal();
+    }));
+    view.addEventListener("click", (e) => { if (e.target === view) view.close(); });
+  })();
+  </script>
+  {% endif %}
+  <script>
+  (() => {
+    // Forms marked data-busy="Looking up cards…" disable their button while the server works, so it isn't tapped twice.
+    document.querySelectorAll("form[data-busy]").forEach((form) => form.addEventListener("submit", () => {
+      const button = form.querySelector("button[type=submit], button:not([type])");
+      if (!button) return;
+      button.dataset.label = button.textContent;
+      button.textContent = form.dataset.busy;
+      setTimeout(() => { button.disabled = true; });  // after the submit has started
+    }));
+    // Going Back to a page restores it as it was left, with the button still busy. Reset it.
+    window.addEventListener("pageshow", () => document.querySelectorAll("button[data-label]").forEach((b) => {
+      b.textContent = b.dataset.label;
+      b.disabled = false;
+      delete b.dataset.label;
+    }));
+    // A search box with data-filter hides list rows whose data-search doesn't contain the text.
+    document.querySelectorAll("input[data-filter]").forEach((box) => {
+      const rows = [...document.querySelectorAll(box.dataset.filter + " [data-search]")];
+      box.addEventListener("input", () => {
+        const q = box.value.trim().toLowerCase();
+        rows.forEach((r) => { r.hidden = q && !r.dataset.search.includes(q); });
+      });
+    });
+  })();
+  </script>
 </body>
 </html>

@@ -65,3 +65,17 @@ def test_logout(logged_in):
     assert logged_in.get("/bag").status_code == 200
     logged_in.post("/logout")
     assert logged_in.get("/bag").status_code == 302
+
+
+def test_nav_marks_current_tab_and_sync_has_logout(logged_in):
+    html = logged_in.get("/games").get_data(as_text=True)
+    assert '<a href="/games" aria-current="page">Games</a>' in html
+    assert '<a href="/sync">Sync</a>' in html
+    assert 'action="/logout"' not in html
+    sync = logged_in.get("/sync").get_data(as_text=True)
+    assert 'action="/logout"' in sync
+    assert '<a href="/sync" aria-current="page">Sync</a>' in sync
+
+
+def test_nav_hidden_when_logged_out(client):
+    assert 'class="tabs"' not in client.get("/login").get_data(as_text=True)

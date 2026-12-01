@@ -1,0 +1,4 @@
+{# Token thumbnail. Tapping it shows Scryfall's larger image in the dialog from base.html. #}
+{% macro thumb(t, label) -%}
+{% if t.image_url %}<button type="button" class="thumb" data-full="{{ t.image_url | replace('/small/', '/normal/') }}" aria-label="Show {{ label }} larger"><img class="token-img" src="{{ t.image_url }}" alt="" loading="lazy"></button>{% else %}<span class="thumb-blank"></span>{% endif %}
+{%- endmacro %}

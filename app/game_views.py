@@ -50,7 +50,10 @@ def _read_form(f):
         game_date = date.fromisoformat(f.get("date", ""))
         deck = db.session.get(Deck, int(f.get("deck_id", "")))
         result = f.get("result")
-        pod_size = _int_or_none(f.get("pod_size"), 2, 10)
+        pod_raw = f.get("pod_size")
+        if pod_raw == "other":  # the Players buttons cover 3 to 6, "Other" has its own box
+            pod_raw = f.get("pod_size_other")
+        pod_size = _int_or_none(pod_raw, 2, 10)
         turn_count = _int_or_none(f.get("turn_count"), 1, 99)
         if deck is None or result not in RESULTS or pod_size is None:
             raise ValueError
@@ -67,11 +70,17 @@ def index():
     bag_decks, other_decks = _deck_choices()
     history = (db.session.query(Game, Deck.name).join(Deck, Deck.id == Game.deck_id)
                .order_by(Game.date.desc(), Game.created_at.desc()).limit(HISTORY_LIMIT).all())
-    form_date = request.args.get("date") or date.today().isoformat()
+    try:
+        form_date = date.fromisoformat(request.args.get("date", ""))
+        default_date = False
+    except ValueError:
+        form_date = date.today()
+        default_date = True  # the page swaps in the phone's own date
     return render_template("games/index.html",
                            bag_decks=bag_decks, other_decks=other_decks,
                            records=deck_records(), history=history, form_date=form_date,
-                           total_games=Game.query.count(), history_limit=HISTORY_LIMIT)
+                           total_games=Game.query.count(), history_limit=HISTORY_LIMIT,
+                           today=date.today(), default_date=default_date)
 
 
 @bp.post("")
@@ -100,7 +109,8 @@ def edit(game_id):
         flash("Game updated.", "ok")
         return redirect(url_for("games.index"))
     bag_decks, other_decks = _deck_choices()
-    return render_template("games/edit.html", game=game, bag_decks=bag_decks, other_decks=other_decks)
+    return render_template("games/edit.html", game=game, bag_decks=bag_decks, other_decks=other_decks,
+                           today=date.today())
 
 
 @bp.post("/<int:game_id>/delete")

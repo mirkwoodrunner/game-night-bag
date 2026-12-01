@@ -1,8 +1,9 @@
 {% extends "base.html" %}
+{% from "_thumb.html" import thumb %}
 {% block title %}Add token · Game Night Bag{% endblock %}
 {% block content %}
 <h1>Add token to {{ deck.name }}</h1>
-<form method="get" class="inline">
+<form method="get" class="inline" data-busy="Searching…">
   <input name="q" value="{{ q }}" aria-label="Token name">
   <button type="submit">Search</button>
 </form>
@@ -10,7 +11,7 @@
 <ul class="list">
   {% for t in results %}
   <li class="token">
-    {% if t.image_url %}<img class="token-img" src="{{ t.image_url }}" alt="" loading="lazy">{% endif %}
+    {{ thumb(t, labels[t.oracle_id]) }}
     <div><strong>{{ labels[t.oracle_id] }}</strong><span class="muted">{{ t.type_line }}</span></div>
     <form method="post" action="{{ url_for('decks.add_token', deck_id=deck.id) }}">
       <input type="hidden" name="oracle_id" value="{{ t.oracle_id }}">
@@ -19,5 +20,5 @@
   </li>
   {% endfor %}
 </ul>
-<a class="button secondary" href="{{ url_for('decks.detail', deck_id=deck.id) }}#tokens">Back to deck</a>
+<div class="actions section-head"><a class="button secondary" href="{{ url_for('decks.detail', deck_id=deck.id) }}#tokens">Back to deck</a></div>
 {% endblock %}

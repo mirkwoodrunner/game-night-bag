@@ -50,7 +50,7 @@ def test_add_and_remove_decks(app, logged_in, decks):
     logged_in.post("/bag/decks", data={"deck_id": [decks["b"], decks["c"], 99999]})  # unknown id ignored
     with app.app_context():
         assert {b.deck_id for b in BagDeck.query} == {decks["b"], decks["c"]}
-    logged_in.post(f"/bag/decks/{decks['c']}/remove")
+    logged_in.post("/bag/decks", data={"deck_id": [decks["b"]]})
     with app.app_context():
         assert {b.deck_id for b in BagDeck.query} == {decks["b"]}
     page = logged_in.get("/bag").get_data(as_text=True)
@@ -94,3 +94,16 @@ def test_tokens_sorted_by_name_with_images(app, logged_in, decks):
     deck_page = logged_in.get(f"/decks/{decks['a']}").get_data(as_text=True)
     assert deck_page.index("Angel") < deck_page.index("Soldier") < deck_page.index("Treasure") < deck_page.index("Zombie")
     assert 'src="https://img/zombie.jpg"' in deck_page
+
+
+def test_bag_shows_decks_as_links_and_tokens_with_large_view(app, logged_in, decks):
+    with app.app_context():
+        db.session.add(Token(oracle_id="t-zombie", label="2/2 black Zombie", name="Zombie",
+                             image_url="https://cards.scryfall.io/small/front/z/z/zombie.jpg?1"))
+        db.session.add(DeckToken(deck_id=decks["a"], token_oracle_id="t-zombie", source_cards=["X"]))
+        db.session.commit()
+    logged_in.post("/bag/decks", data={"deck_id": [decks["a"]]})
+    page = logged_in.get("/bag").get_data(as_text=True)
+    assert f'href="/decks/{decks["a"]}">Alpha</a>' in page
+    assert "/remove" not in page  # decks are removed in the picker
+    assert 'data-full="https://cards.scryfall.io/normal/front/z/z/zombie.jpg?1"' in page

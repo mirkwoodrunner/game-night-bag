@@ -1,5 +1,45 @@
 # Changelog
 
+## 2026-12-01 (Ink and stamp look)
+- New look across every page. Large serif headings and deck and token names (Instrument Serif), numbered typewriter section labels like "01 — TOKENS" on a thin rule (IBM Plex Mono), Figtree for body text, square corners, dashed list rules and outlined secondary buttons.
+- Win, loss and draw show as tilted outlined stamps, on the deck page, in game history and on the picked result button.
+- Vermilion is the main button color. Errors, losses and Delete use crimson, and Delete buttons are outlined so they don't look like the main button.
+- Fonts are stored in the app (56 KB total, `app/static/fonts`, with OFL license files).
+- The browser theme color and the app manifest colors match the new background.
+
+## 2026-12-01 (Busy buttons and style cleanup)
+- Slow buttons show they're working. Saving a deck shows "Looking up cards…", Re-lookup shows "Looking up…" and token search shows "Searching…". The button is disabled until the page changes, so it can't be tapped twice. Going Back resets it.
+- The Decks list has a filter box once there are more than 5 decks. It shares its code with the bag picker's filter.
+- "1 token" and "1 card" instead of "1 tokens" and "1 cards".
+- The stylesheet is grouped by page, with every color, spacing step, tap size and thumbnail size defined once at the top.
+- Red now means error or delete only. Warnings ("Gone from Moxfield", "not found") are gold.
+- The token search page's "Back to deck" button passes the accessibility check (it was flagged as a link mixed into text).
+
+## 2026-12-01 (Deck page)
+- Compact header. Deck name with an Edit button, commander and sync status below, and the record as green, red and grey W, L and D badges ("No games logged yet" when empty).
+- Tokens come straight after, with Re-lookup next to the Tokens heading. The card list is folded under "Cards (N)", which shows how many cards weren't found.
+- Hiding or removing a token lands on the row that takes its place. Unhiding or adding a token lands on that token. Before, all four went to the top of the token list.
+- Token thumbnails on the deck and token search pages are 48 px wide and enlarge on tap, like the Bag. The thumbnail and the large view are shared (`_thumb.html` and a dialog in `base.html`).
+- The "not found on Scryfall" notice uses the gold warning style.
+
+## 2026-12-01 (Bag page)
+- Decks in the bag show as a row of tappable names, each linking to its deck page, with one Edit button for the picker. The per-deck Remove buttons and the `POST /bag/decks/<id>/remove` route are gone. Removing a deck is done in the picker.
+- The token list comes right after, with smaller thumbnails (48 px wide). Tapping a thumbnail shows the token at Scryfall's `normal` size. Tap outside it to close.
+- The "cards not found" notice on the bag uses a gold warning style instead of the red error style.
+
+## 2026-12-01 (Games form)
+- The log form fits on one phone screen. Deck, result and players come first. Date, turns, who won and notes sit under a "More" toggle that shows the date, highlighted when it isn't today.
+- Players is a row of buttons (3, 4, 5, 6, Other), default 4. Other opens a box for 2 to 10.
+- Win, loss and draw turn green, red and grey when picked.
+- The Log button sticks to the bottom of the screen while the form is in view.
+- Fix. A new game's date now comes from the phone, not the server. The server runs on UTC, so evening games in the US defaulted to the next day.
+- Collapsible sections show an arrow.
+
+## 2026-12-01 (Bottom nav)
+- The tab bar moved from the top of the screen to a fixed bar at the bottom, in thumb reach. Tabs are Bag, Decks, Games and Sync. The current tab is highlighted.
+- Log out moved from the tab bar to the bottom of the Sync page. The Sync button on the Decks page is gone, since Sync is now a tab.
+- The viewport allows full-screen layout (`viewport-fit=cover`) and the bar pads for the iPhone home indicator.
+
 ## 2026-11-30 (Re-lookup all)
 - Sync page has a "Re-lookup all decks" button. It looks up each deck's tokens one at a time, shows progress and lists any failures.
 - New `POST /decks/<id>/relookup.json` endpoint (login required) used by the button.

@@ -68,7 +68,9 @@ def test_records(logged_in, decks):
     assert table.index("Alpha") < table.index("Bravo")  # most played first
     assert "<td>2</td><td>1</td><td>0</td><td>67%</td>" in table
     assert "<td>0</td><td>0</td><td>1</td><td>0%</td>" in table
-    assert "2 W · 1 L · 0 D" in logged_in.get(f"/decks/{decks['a']}").get_data(as_text=True)
+    deck_page = logged_in.get(f"/decks/{decks['a']}").get_data(as_text=True)
+    assert '<span class="result win">2 W</span><span class="result loss">1 L</span><span class="result draw">0 D</span>' in deck_page
+    assert "No games logged yet" in logged_in.get(f"/decks/{decks['c']}").get_data(as_text=True)
 
 
 def test_edit_game(app, logged_in, decks):
@@ -120,3 +122,34 @@ def test_delete_game_then_deck_can_be_deleted(app, logged_in, decks):
 
 def test_empty_state(logged_in):
     assert "No games logged yet" in logged_in.get("/games").get_data(as_text=True)
+
+
+@pytest.mark.parametrize("other,expected", [("2", 2), ("8", 8), ("10", 10)])
+def test_other_pod_size(app, logged_in, decks, other, expected):
+    log(logged_in, deck_id=decks["a"], pod_size="other", pod_size_other=other)
+    with app.app_context():
+        assert Game.query.one().pod_size == expected
+
+
+@pytest.mark.parametrize("other", ["", "1", "11", "abc"])
+def test_bad_other_pod_size_rejected(app, logged_in, decks, other):
+    log(logged_in, deck_id=decks["a"], pod_size="other", pod_size_other=other)
+    with app.app_context():
+        assert Game.query.count() == 0
+
+
+def test_form_defaults_four_players_and_phone_date(logged_in, decks):
+    page = logged_in.get("/games").get_data(as_text=True)
+    assert 'name="pod_size" value="4" checked' in page
+    assert 'data-default-date="1"' in page  # the browser fills in the phone's date
+    kept = logged_in.get("/games?date=2026-12-05").get_data(as_text=True)
+    assert 'data-default-date' not in kept and 'value="2026-12-05"' in kept
+
+
+def test_edit_shows_other_pod_size(app, logged_in, decks):
+    log(logged_in, deck_id=decks["a"], pod_size="other", pod_size_other="8")
+    with app.app_context():
+        game_id = Game.query.one().id
+    page = logged_in.get(f"/games/{game_id}/edit").get_data(as_text=True)
+    assert 'value="other" checked' in page and 'name="pod_size_other" type="number" inputmode="numeric" min="2" max="10" value="8"' in page
+    assert '<details class="more" open>' in page

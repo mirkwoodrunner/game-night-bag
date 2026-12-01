@@ -3,20 +3,18 @@
 {% block content %}
 <div class="row-between">
   <h1>Decks</h1>
-  <div class="actions">
-    <a class="button secondary" href="{{ url_for('sync.index') }}">Sync</a>
-    <a class="button" href="{{ url_for('decks.new') }}">Add deck</a>
-  </div>
+  <a class="button" href="{{ url_for('decks.new') }}">Add deck</a>
 </div>
 {% if not decks %}
 <p class="muted">No decks yet. Sync from Moxfield or add one by pasting a decklist.</p>
 {% endif %}
-<ul class="list">
+{% if decks | length > 5 %}<input class="filter" type="search" placeholder="Filter by name or commander" aria-label="Filter decks" autocomplete="off" data-filter=".deck-list">{% endif %}
+<ul class="list deck-list">
   {% for d in decks %}
-  <li>
+  <li data-search="{{ (d.name ~ ' ' ~ (d.commander or '')) | lower }}">
     <a href="{{ url_for('decks.detail', deck_id=d.id) }}">
       <strong>{{ d.name }}{% if d.moxfield_missing_at %} <span class="tag warn">Gone from Moxfield</span>{% endif %}</strong>
-      <span class="muted">{{ d.commander or "No commander" }} · {{ card_counts.get(d.id, 0) }} cards · {{ token_counts.get(d.id, 0) }} tokens</span>
+      <span class="muted">{{ d.commander or "No commander" }} · {% set nc = card_counts.get(d.id, 0) %}{% set nt = token_counts.get(d.id, 0) %}{{ nc }} card{{ "" if nc == 1 else "s" }} · {{ nt }} token{{ "" if nt == 1 else "s" }}</span>
     </a>
   </li>
   {% endfor %}

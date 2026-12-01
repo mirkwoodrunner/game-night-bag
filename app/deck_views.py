@@ -1,3 +1,5 @@
+import re
+
 from flask import Blueprint, abort, flash, jsonify, redirect, render_template, request, url_for
 from sqlalchemy import func
 
@@ -119,11 +121,19 @@ def unhide_token(deck_id, oracle_id):
     return _set_hidden(deck_id, oracle_id, False)
 
 
+def _back_to_tokens(deck_id, anchor=None):
+    """Deck page, scrolled to a token row (from the form's back_to) or the token list."""
+    anchor = anchor or request.form.get("back_to", "")
+    if not re.fullmatch(r"token-[A-Za-z0-9-]{1,64}", anchor):
+        anchor = "tokens"
+    return redirect(url_for("decks.detail", deck_id=deck_id) + "#" + anchor)
+
+
 def _set_hidden(deck_id, oracle_id, hidden):
     dt = db.session.get(DeckToken, (deck_id, oracle_id)) or abort(404)
     dt.hidden = hidden
     db.session.commit()
-    return redirect(url_for("decks.detail", deck_id=deck_id) + "#tokens")
+    return _back_to_tokens(deck_id)
 
 
 @bp.post("/<int:deck_id>/tokens/<oracle_id>/remove")
@@ -134,7 +144,7 @@ def remove_token(deck_id, oracle_id):
         abort(400)
     db.session.delete(dt)
     db.session.commit()
-    return redirect(url_for("decks.detail", deck_id=deck_id) + "#tokens")
+    return _back_to_tokens(deck_id)
 
 
 @bp.get("/<int:deck_id>/tokens/search")
@@ -164,7 +174,7 @@ def add_token(deck_id):
         dt.manual = True
         dt.hidden = False
     db.session.commit()
-    return redirect(url_for("decks.detail", deck_id=deck.id) + "#tokens")
+    return _back_to_tokens(deck.id, f"token-{oracle_id}")
 
 
 @bp.post("/<int:deck_id>/delete")
