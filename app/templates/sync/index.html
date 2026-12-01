@@ -19,6 +19,50 @@
 <p class="muted">The bookmark holds your import key. Anyone with it can add decks here, but can't read anything or log in. If it leaks, change IMPORT_KEY on Render and drag a new one.</p>
 {% endif %}
 
+<h2>Re-lookup all decks</h2>
+<p>Looks up the tokens for every deck again, one deck at a time. Use it after a token rule changes. Keep this page open until it finishes.</p>
+<button type="button" id="relookup-all" {% if not all_decks %}disabled{% endif %}>Re-lookup all decks ({{ all_decks | length }})</button>
+<p id="relookup-status" class="muted" aria-live="polite"></p>
+<ul id="relookup-problems" class="list"></ul>
+<script>
+(() => {
+  const decks = {{ all_decks | tojson }};
+  const button = document.getElementById("relookup-all");
+  const status = document.getElementById("relookup-status");
+  const problems = document.getElementById("relookup-problems");
+  const problem = (name, text) => {
+    const li = document.createElement("li");
+    li.className = "error";
+    li.textContent = `${name}. ${text}`;
+    problems.append(li);
+  };
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    problems.replaceChildren();
+    let failed = 0;
+    for (const [i, d] of decks.entries()) {
+      status.textContent = `${i + 1} of ${decks.length}. ${d.name}`;
+      try {
+        const res = await fetch(`/decks/${d.id}/relookup.json`, {method: "POST", headers: {Accept: "application/json"}});
+        if (res.redirected || !(res.headers.get("Content-Type") || "").includes("json")) {
+          status.textContent = "You were logged out. Log in again and restart.";
+          button.disabled = false;
+          return;
+        }
+        const body = await res.json();
+        if (!body.ok) { failed++; problem(d.name, body.error); }
+        else if (body.unresolved) problem(d.name, `${body.unresolved} card(s) not found on Scryfall.`);
+      } catch (e) {
+        failed++;
+        problem(d.name, "Request failed. " + e.message);
+      }
+    }
+    status.textContent = failed ? `Done. ${failed} deck(s) failed, listed below. Run it again to retry.` : `Done. All ${decks.length} decks looked up.`;
+    button.disabled = false;
+  });
+})();
+</script>
+
 {% if missing %}
 <h2>No longer on Moxfield</h2>
 <p>These synced decks weren't in the last sync. Open each one to delete it or keep it as a normal deck.</p>
