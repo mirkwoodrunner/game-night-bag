@@ -1,10 +1,11 @@
-:root { --bg: #1b1d23; --fg: #eceff4; --muted: #9aa3b2; --accent: #e0a63a; --error: #ff7b72; }
+:root { --bg: #1b1d23; --fg: #eceff4; --muted: #9aa3b2; --accent: #e0a63a; --error: #ff7b72; --nav-h: 60px; --safe-bottom: env(safe-area-inset-bottom, 0px); }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, sans-serif; }
-main { padding: 16px; max-width: 640px; margin: 0 auto; }
-.tabs { display: flex; gap: 4px; padding: 8px; position: sticky; top: 0; background: var(--bg); border-bottom: 1px solid #333; }
-.tabs a, .tabs button { flex: 1; min-height: 44px; display: flex; align-items: center; justify-content: center; color: var(--fg); text-decoration: none; background: none; border: 0; font: inherit; }
-.tabs form { flex: 1; display: flex; }
+main { padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(var(--nav-h) + var(--safe-bottom) + 24px); max-width: 640px; margin: 0 auto; }
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; justify-content: center; gap: 4px; padding: 6px 8px calc(6px + var(--safe-bottom)); background: #15171c; border-top: 1px solid #333; }
+.tabs a { flex: 1; max-width: 160px; min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 8px; color: var(--muted); text-decoration: none; font-weight: 600; }
+.tabs a[aria-current="page"] { color: var(--accent); background: #262932; }
+.tabs a:focus-visible { outline: 2px solid var(--fg); }
 .stack { display: flex; flex-direction: column; gap: 8px; }
 input, select, textarea { font-size: 16px; min-height: 44px; padding: 8px; border-radius: 6px; border: 1px solid #444; background: #262932; color: var(--fg); }
 button { min-height: 44px; font-size: 16px; padding: 8px 16px; border-radius: 6px; border: 0; background: var(--accent); color: #111; }
@@ -46,7 +47,7 @@ ol li { margin: 6px 0; }
 .pick { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 0; }
 .pick input { width: 24px; height: 24px; min-height: 0; flex: none; }
 #filter { width: 100%; margin-bottom: 8px; }
-.save-bar { position: sticky; bottom: 0; padding: 12px 0; background: var(--bg); }
+.save-bar { position: sticky; bottom: calc(var(--nav-h) + var(--safe-bottom)); padding: 12px 0; background: var(--bg); }
 .save-bar button { width: 100%; }
 [hidden] { display: none !important; }
 h2 .muted { font-size: 0.9rem; font-weight: normal; }

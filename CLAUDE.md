@@ -89,6 +89,7 @@ Rules:
 ## UI
 
 - Phone-first. 44 px tap targets, 16 px inputs, works one-handed at a game table.
+- Navigation is a fixed bottom tab bar (Bag, Decks, Games, Sync) with the current tab marked by `aria-current`. Log out is at the bottom of the Sync page.
 - Pages: Bag (decks in the bag, tokens needed, each with the decks that need it), Decks (list, add, edit, delete, re-lookup tokens), Deck detail (cards, tokens, record, sync status), Sync (bookmarklet, synced and missing decks, Re-lookup all decks), Games (log form, history, records per deck).
 - A deck can be deleted only if it has no logged games.
 - Re-lookup all decks. A button on `/sync` runs a re-lookup for every deck, one `POST /decks/<id>/relookup.json` per deck from the browser, so each request stays under gunicorn's 30 second timeout. It shows progress, lists failed decks and decks with unfound cards, and can be run again to retry.

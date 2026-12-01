@@ -3,10 +3,7 @@
 {% block content %}
 <div class="row-between">
   <h1>Decks</h1>
-  <div class="actions">
-    <a class="button secondary" href="{{ url_for('sync.index') }}">Sync</a>
-    <a class="button" href="{{ url_for('decks.new') }}">Add deck</a>
-  </div>
+  <a class="button" href="{{ url_for('decks.new') }}">Add deck</a>
 </div>
 {% if not decks %}
 <p class="muted">No decks yet. Sync from Moxfield or add one by pasting a decklist.</p>

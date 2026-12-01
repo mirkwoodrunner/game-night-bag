@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-01 (Bottom nav)
+- The tab bar moved from the top of the screen to a fixed bar at the bottom, in thumb reach. Tabs are Bag, Decks, Games and Sync. The current tab is highlighted.
+- Log out moved from the tab bar to the bottom of the Sync page. The Sync button on the Decks page is gone, since Sync is now a tab.
+- The viewport allows full-screen layout (`viewport-fit=cover`) and the bar pads for the iPhone home indicator.
+
 ## 2026-11-30 (Re-lookup all)
 - Sync page has a "Re-lookup all decks" button. It looks up each deck's tokens one at a time, shows progress and lists any failures.
 - New `POST /decks/<id>/relookup.json` endpoint (login required) used by the button.

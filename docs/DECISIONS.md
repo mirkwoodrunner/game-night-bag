@@ -133,3 +133,10 @@ Found when Chris pasted a real list.
 - Alternatives considered: a background job (no worker or queue on the free tier, and the single gunicorn worker would be busy), or only re-looking up decks with tokens that make tokens (needs Scryfall checks first, so not simpler).
 - Covers every deck, not only synced ones. Login-protected like the rest of the app, not on the import API.
 - If the session expires mid-run, the fetch is redirected to the login page. The page detects that and asks to log in again rather than counting every deck as failed.
+
+## Bottom tab bar (2026-12-01)
+- The app is used one-handed at a table, and the top of a phone screen is the hardest place to reach. A fixed bottom bar puts every page one thumb tap away.
+- Sync became a tab instead of a button on Decks, so it's reachable from anywhere. Log out moved to the Sync page because it's rarely used and was easy to hit by mistake as a full tab.
+- The bar uses `env(safe-area-inset-bottom)` with `viewport-fit=cover` so it clears the iPhone home indicator. Not tested on a real device yet.
+- The bag picker's sticky Save bar now sits just above the tab bar instead of under it.
+- Alternatives considered: keep a sticky top bar and only add an active state (smaller change, still out of thumb reach), or a hamburger menu (hides the four pages behind an extra tap).
