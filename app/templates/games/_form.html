@@ -1,4 +1,6 @@
-<form method="post" class="stack" action="{{ action }}">
+{% set pod = game.pod_size if game else 4 %}
+{% set game_date = game.date if game else form_date %}
+<form method="post" class="stack game-form" action="{{ action }}"{% if default_date %} data-default-date="1"{% endif %}>
   <label for="deck_id">Deck</label>
   <select id="deck_id" name="deck_id" required>
     <option value="">Choose a deck</option>
@@ -12,29 +14,58 @@
     </optgroup>
   </select>
 
-  <fieldset class="segmented">
+  <fieldset class="segmented result-pick">
     <legend>Result</legend>
     {% for r in ("win", "loss", "draw") %}
     <label><input type="radio" name="result" value="{{ r }}" required{% if game and game.result == r %} checked{% endif %}><span>{{ r | capitalize }}</span></label>
     {% endfor %}
   </fieldset>
 
-  <div class="row-2">
-    <div class="stack">
-      <label for="pod_size">Pod size</label>
-      <input id="pod_size" name="pod_size" type="number" inputmode="numeric" min="2" max="10" value="{{ game.pod_size if game else 4 }}" required>
-    </div>
-    <div class="stack">
-      <label for="turn_count">Turns (optional)</label>
-      <input id="turn_count" name="turn_count" type="number" inputmode="numeric" min="1" max="99" value="{{ game.turn_count if game and game.turn_count else '' }}">
-    </div>
+  <fieldset class="segmented pod-pick">
+    <legend>Players</legend>
+    {% for n in (3, 4, 5, 6) %}
+    <label><input type="radio" name="pod_size" value="{{ n }}"{% if pod == n %} checked{% endif %}><span>{{ n }}</span></label>
+    {% endfor %}
+    <label><input type="radio" name="pod_size" value="other"{% if pod not in (3, 4, 5, 6) %} checked{% endif %}><span>Other</span></label>
+  </fieldset>
+  <div class="pod-other stack">
+    <label for="pod_size_other">How many players (2 to 10)</label>
+    <input id="pod_size_other" name="pod_size_other" type="number" inputmode="numeric" min="2" max="10" value="{{ pod if pod not in (3, 4, 5, 6) else '' }}">
   </div>
 
-  <label for="date">Date</label>
-  <input id="date" name="date" type="date" value="{{ game.date.isoformat() if game else form_date }}" required>
-  <label for="winner_note">Who won (optional)</label>
-  <input id="winner_note" name="winner_note" placeholder="Sam with Atraxa" value="{{ game.winner_note or '' if game else '' }}">
-  <label for="notes">Notes (optional)</label>
-  <textarea id="notes" name="notes" rows="2">{{ game.notes or '' if game else '' }}</textarea>
-  <button type="submit">{{ submit_label }}</button>
+  <details class="more"{% if game %} open{% endif %}>
+    <summary>More <span class="muted">· <strong class="date-label{% if game_date != today %} warn-text{% endif %}">{{ "Today" if game_date == today else game_date.strftime("%a %b %-d") }}</strong>, turns, who won, notes</span></summary>
+    <div class="stack">
+      <label for="date">Date</label>
+      <input id="date" name="date" type="date" value="{{ game_date.isoformat() }}" required>
+      <label for="turn_count">Turns (optional)</label>
+      <input id="turn_count" name="turn_count" type="number" inputmode="numeric" min="1" max="99" value="{{ game.turn_count if game and game.turn_count else '' }}">
+      <label for="winner_note">Who won (optional)</label>
+      <input id="winner_note" name="winner_note" placeholder="Sam with Atraxa" value="{{ game.winner_note or '' if game else '' }}">
+      <label for="notes">Notes (optional)</label>
+      <textarea id="notes" name="notes" rows="2">{{ game.notes or '' if game else '' }}</textarea>
+    </div>
+  </details>
+
+  <div class="save-bar"><button type="submit">{{ submit_label }}</button></div>
 </form>
+<script>
+(() => {
+  // The server runs on UTC, so its "today" is tomorrow on a US evening. Use the phone's date instead.
+  const form = document.currentScript.previousElementSibling;
+  const input = form.querySelector("#date");
+  const label = form.querySelector(".date-label");
+  const pad = (n) => String(n).padStart(2, "0");
+  const d = new Date();
+  const today = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  if (form.dataset.defaultDate === "1") input.value = today;
+  const show = () => {
+    if (input.value === today) { label.textContent = "Today"; label.classList.remove("warn-text"); return; }
+    const picked = new Date(input.value + "T12:00:00");
+    label.textContent = isNaN(picked) ? "No date" : picked.toLocaleDateString(undefined, {weekday: "short", month: "short", day: "numeric"});
+    label.classList.add("warn-text");
+  };
+  input.addEventListener("change", show);
+  show();
+})();
+</script>

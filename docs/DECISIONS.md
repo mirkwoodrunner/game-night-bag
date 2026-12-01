@@ -140,3 +140,9 @@ Found when Chris pasted a real list.
 - The bar uses `env(safe-area-inset-bottom)` with `viewport-fit=cover` so it clears the iPhone home indicator. Not tested on a real device yet.
 - The bag picker's sticky Save bar now sits just above the tab bar instead of under it.
 - Alternatives considered: keep a sticky top bar and only add an active state (smaller change, still out of thumb reach), or a hamburger menu (hides the four pages behind an extra tap).
+
+## Games form layout (2026-12-01)
+- Only deck, result and players are needed for most games, so those stay on the first screen and the rest folds under "More". The folded label shows the date so a game logged the next day isn't saved under the wrong date by accident. A date other than today shows in gold.
+- Players uses buttons for 3 to 6 and an "Other" box for 2 to 10. The form posts `pod_size=other` plus `pod_size_other`, and the server reads the box only then. A plain number in `pod_size` still works. The box shows with CSS `:has()`, and browsers without `:has()` always show it.
+- The default date is set by a few lines of JS from the phone's clock. Render runs on UTC, so `date.today()` on the server is tomorrow after 6 pm Central. The server value stays as the fallback without JS. After logging, the redirect still carries the date the game was logged under.
+- Alternatives considered: a stepper for players (more taps for the common case), a separate quick-log page (one more page to maintain), or storing a time zone setting (more moving parts than reading the phone's date).

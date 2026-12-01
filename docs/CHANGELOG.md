@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-01 (Games form)
+- The log form fits on one phone screen. Deck, result and players come first. Date, turns, who won and notes sit under a "More" toggle that shows the date, highlighted when it isn't today.
+- Players is a row of buttons (3, 4, 5, 6, Other), default 4. Other opens a box for 2 to 10.
+- Win, loss and draw turn green, red and grey when picked.
+- The Log button sticks to the bottom of the screen while the form is in view.
+- Fix. A new game's date now comes from the phone, not the server. The server runs on UTC, so evening games in the US defaulted to the next day.
+- Collapsible sections show an arrow.
+
 ## 2026-12-01 (Bottom nav)
 - The tab bar moved from the top of the screen to a fixed bar at the bottom, in thumb reach. Tabs are Bag, Decks, Games and Sync. The current tab is highlighted.
 - Log out moved from the tab bar to the bottom of the Sync page. The Sync button on the Decks page is gone, since Sync is now a tab.

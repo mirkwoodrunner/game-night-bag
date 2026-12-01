@@ -65,3 +65,19 @@ select { font-size: 16px; min-height: 44px; padding: 8px; border-radius: 6px; bo
 .records th:first-child, .records td:first-child { text-align: left; }
 .result { display: inline-block; min-width: 3.2em; font-size: 0.8rem; padding: 1px 6px; border-radius: 4px; margin-right: 4px; text-align: center; }
 .result.win { background: #2f6b3a; } .result.loss { background: #8b2f2a; } .result.draw { background: #555b6b; }
+.pod-pick span { min-height: 48px; font-size: 17px; }
+.pod-other { display: none; }
+.game-form:has(.pod-pick input[value="other"]:checked) .pod-other { display: flex; }
+.result-pick label:nth-child(2) input:checked + span { background: #2f6b3a; color: #fff; }
+.result-pick label:nth-child(3) input:checked + span { background: #8b2f2a; color: #fff; }
+.result-pick label:nth-child(4) input:checked + span { background: #555b6b; color: #fff; }
+.more { margin-top: 4px; }
+.more summary { gap: 6px; flex-wrap: wrap; }
+.more[open] summary { margin-bottom: 8px; }
+.warn-text { color: var(--accent); }
+.game-form .save-bar { margin-top: 4px; }
+@supports not selector(:has(*)) { .pod-other { display: flex; } }
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "▸"; color: var(--muted); width: 1em; }
+details[open] > summary::before { content: "▾"; }
